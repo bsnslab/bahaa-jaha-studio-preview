@@ -1486,12 +1486,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. BAHAA'S WORLD STICKY FOOTER — 3 DISTINCT NON-SPIN SCROLL MOTIONS + 3D PARALLAX
-     - 01 Studio: Cinematic Dolly-In + Step Forward & Friendly Wave
-     - 02 Orbit: Anti-Gravity Levitation Rise + 3 World Artifacts Converging
-     - 03 Lean: Confident Side-Step & Settle Against Giant BAHAA JAHA
+     9. AUTOPILOT-STYLE FULL-BLEED CINEMATIC WORLD FOOTER (MOUSE + SCROLL PARALLAX)
      ------------------------------------------------------------------------ */
   var footEl = document.getElementById('bj-footer');
+  var footWorldImg = document.getElementById('bj-ft-world-img');
   var backTopBtn = document.getElementById('bj-back-top');
 
   if (backTopBtn) {
@@ -1501,114 +1499,44 @@
     });
   }
 
-  if (footEl) {
-    var worldBtns = Array.prototype.slice.call(footEl.querySelectorAll('[data-set-world]'));
-    var studioBg = document.getElementById('bj-ft-studio-bg');
-    var giantMark = document.getElementById('bj-ft-giant-mark');
-    var waveChar = footEl.querySelector('.bj-fw-char--wave');
-    var orbitLayer = footEl.querySelector('.bj-fw-orbit');
-    var leanChar = footEl.querySelector('.bj-fw-char--lean');
-    var footMouseX = 0;
-    var footMouseY = 0;
-    var footRevealP = 1;
+  if (footEl && footWorldImg && !reduceMotion) {
+    var fwX = 0;
+    var fwY = 0;
+    var fwScrollY = 0;
 
-    function setFooterWorld(w) {
-      if (w !== 'studio' && w !== 'orbit' && w !== 'lean') w = 'studio';
-      footEl.setAttribute('data-world', w);
-      worldBtns.forEach(function (b) {
-        var act = b.getAttribute('data-set-world') === w;
-        b.classList.toggle('is-active', act);
-        b.setAttribute('aria-selected', act ? 'true' : 'false');
-      });
-      try { localStorage.setItem('bj_footer_world', w); } catch (e) {}
-      renderFooterWorld();
-    }
-
-    var savedWorld = 'studio';
-    try {
-      var sw = localStorage.getItem('bj_footer_world');
-      if (sw === 'studio' || sw === 'orbit' || sw === 'lean') savedWorld = sw;
-    } catch (e) {}
-    setFooterWorld(savedWorld);
-
-    worldBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setFooterWorld(btn.getAttribute('data-set-world'));
-      });
-    });
-
-    function renderFooterWorld() {
-      if (reduceMotion) return;
-      var w = footEl.getAttribute('data-world') || 'studio';
-      var eP = easeOutCubic(footRevealP);
-      var inv = 1 - eP;
-      var mx = footMouseX;
-      var my = footMouseY;
-
-      if (w === 'studio') {
-        if (studioBg) {
-          var bgScale = 1.09 - 0.09 * eP;
-          studioBg.style.transform = 'translate3d(' + (-mx * 10).toFixed(1) + 'px, ' + (-my * 6).toFixed(1) + 'px, 0) scale(' + bgScale.toFixed(4) + ')';
-        }
-        if (waveChar) {
-          var wy = inv * 54 + 14;
-          var ws = 0.90 + 0.10 * eP;
-          var wrot = inv * -3.5 + mx * 2.2;
-          waveChar.style.transform = 'translate3d(' + (mx * 16).toFixed(1) + 'px, ' + (wy + my * 8).toFixed(1) + 'px, 0) scale(' + ws.toFixed(4) + ') rotate(' + wrot.toFixed(2) + 'deg)';
-        }
-        if (giantMark) {
-          giantMark.style.transform = 'translate3d(' + (-mx * 6).toFixed(1) + 'px, ' + (-16 + inv * 8).toFixed(2) + '%, 0) scale(0.96)';
-        }
-      } else if (w === 'orbit') {
-        if (orbitLayer) {
-          var oy = inv * 72;
-          var os = 0.92 + 0.08 * eP;
-          orbitLayer.style.transform = 'translate3d(' + (mx * 14).toFixed(1) + 'px, ' + (oy + my * 10).toFixed(1) + 'px, 0) scale(' + os.toFixed(4) + ')';
-        }
-        if (giantMark) {
-          giantMark.style.transform = 'translate3d(' + (-mx * 8).toFixed(1) + 'px, ' + (-my * 5).toFixed(1) + 'px, 0) scale(' + (0.94 + 0.04 * eP).toFixed(4) + ')';
-        }
-      } else if (w === 'lean') {
-        if (leanChar) {
-          var lx = inv * 48 + mx * 16;
-          var ly = inv * 24 + 14 + my * 6;
-          var lrot = inv * 3.0 + mx * 1.6;
-          leanChar.style.transform = 'translate3d(' + lx.toFixed(1) + 'px, ' + ly.toFixed(1) + 'px, 0) rotate(' + lrot.toFixed(2) + 'deg)';
-        }
-        if (giantMark) {
-          giantMark.style.transform = 'translate3d(' + (-mx * 8).toFixed(1) + 'px, 0, 0) scale(' + (0.94 + 0.06 * eP).toFixed(4) + ')';
-        }
-      }
-    }
-
-    function onFootScroll() {
-      var docH = document.documentElement.scrollHeight || document.body.scrollHeight;
-      var vh = window.innerHeight || 900;
-      var distFromBottom = docH - (window.scrollY + vh);
-      var footH = footEl.offsetHeight || vh;
-      footRevealP = clamp01(1 - distFromBottom / Math.max(1, footH));
-      if (distFromBottom < vh * 1.4) {
-        renderFooterWorld();
-      }
+    function applyFootParallax() {
+      footWorldImg.style.transform =
+        'translate3d(' + fwX.toFixed(1) + 'px, ' + (fwY + fwScrollY).toFixed(1) + 'px, 0) scale(1.06)';
     }
 
     if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
       footEl.addEventListener('mousemove', function (e) {
         var r = footEl.getBoundingClientRect();
-        footMouseX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
-        footMouseY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
-        renderFooterWorld();
+        var nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+        var ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+        fwX = -nx * 18;
+        fwY = -ny * 10;
+        applyFootParallax();
       }, { passive: true });
+
       footEl.addEventListener('mouseleave', function () {
-        footMouseX = 0;
-        footMouseY = 0;
-        renderFooterWorld();
+        fwX = 0;
+        fwY = 0;
+        applyFootParallax();
       });
     }
 
-    window.addEventListener('scroll', onFootScroll, { passive: true });
-    window.addEventListener('resize', onFootScroll, { passive: true });
-    onFootScroll();
+    if (!isTouchDevice) {
+      window.addEventListener('scroll', function () {
+        var r = footEl.getBoundingClientRect();
+        var vh = window.innerHeight || 900;
+        if (r.top < vh && r.bottom > 0) {
+          var prog = clamp01((vh - r.top) / Math.max(1, vh + r.height));
+          fwScrollY = (prog - 0.5) * -32;
+          applyFootParallax();
+        }
+      }, { passive: true });
+    }
   }
 
   /* ------------------------------------------------------------------------
