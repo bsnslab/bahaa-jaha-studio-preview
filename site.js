@@ -1876,10 +1876,10 @@
     var ftHoverY = 0;
 
     function ftPad2(n) { return n < 10 ? '0' + n : '' + n; }
-    function ftUrl(idx) { return asset('assets/footer-sit/s_' + ftPad2(idx) + '.webp?v=sit2'); }
+    function ftUrl(idx) { return asset('assets/footer-sit/s_' + ftPad2(idx) + '.webp?v=sit4k'); }
 
     function resizeFootCanvas() {
-      var dpr = Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       var rect = (footSticky || footEl).getBoundingClientRect();
       var w = Math.max(320, Math.round(rect.width || window.innerWidth || 1440));
       var h = Math.max(320, Math.round(isTouchDevice ? ftLockedH : (rect.height || window.innerHeight || 900)));
