@@ -133,6 +133,26 @@ img, video, svg { display: block; max-width: 100%; }
   pointer-events: none;
 }
 
+/* Progressive Feathered Optical Blur Behind Header — ZERO box, ZERO border, ZERO hard edge! */
+.bj-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 118px;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 44%, rgba(0, 0, 0, 0.45) 72%, transparent 100%);
+}
+
+/* Disable header blur inside difference-blend brand reel so mix-blend-mode stays razor-crisp */
+body.is-diff-header .bj-header::before {
+  opacity: 0;
+}
+
 .bj-header-right,
 .bj-header-left {
   pointer-events: auto;
@@ -1883,9 +1903,22 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
   gap: 8px 24px;
   padding-top: 16px;
   border-top: 0.5px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--font-en);
   font-size: 12px;
   font-weight: 400;
-  color: rgba(242, 242, 244, 0.42);
+  letter-spacing: -0.01em;
+  color: rgba(242, 242, 244, 0.46);
+}
+
+.bj-ft-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-en);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(242, 242, 244, 0.52);
 }
 
 .bj-ft-top {
