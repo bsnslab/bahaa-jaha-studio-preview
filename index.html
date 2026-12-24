@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="./assets/brand-reel/b_000.webp?v=brand3" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="./assets/brand-reel-mob/b_000.webp?v=brand3" media="(max-width: 767px)" />
   <link rel="preload" as="image" href="./assets/logos/bahaa-jaha-wordmark-master.svg" />
-  <link rel="stylesheet" href="./site.css?v=v2026_tbp29" />
+  <link rel="stylesheet" href="./site.css?v=v2026_tbp30" />
 </head>
 <body>
 
@@ -182,37 +182,67 @@
 
     <!-- =====================================================================
          BELOW-THE-CINEMA CONTINUOUS RISING CURTAIN:
-         1) High-Speed Looping Brand Identities Reel (glides UP OVER the MAVNA staircase & keeps rising straight out!)
-         2) Selected Works & Portfolio Sections rising seamlessly right underneath!
+         1) Full-Screen Looping Showreel -> Shrinks into Centered fromanother.love Gallery -> Sequential Featured Works!
+         2) Service Tracks -> Free Consultation -> Scroll-Driven Dusk Footer!
          ===================================================================== -->
     <div class="bj-cover-sheet" id="bj-cover-sheet">
 
-      <!-- High-Speed Infinite Looping Brand Identities Reel -->
-      <section class="bj-brand-band" id="bj-brand-sheet" aria-label="عرض سريع متكرر للهويات البصرية والشعارات">
-        <canvas
-          id="bj-brand-canvas"
-          class="bj-brand-canvas"
-          role="img"
-          aria-label="عرض سريع متكرر للهويات البصرية والشعارات"
-        ></canvas>
-      </section>
+      <!-- 2. FULL-SCREEN LOOPING REEL -> SHRINK-TO-CENTER -> FROMANOTHER.LOVE FEATURED WORKS SHOWCASE -->
+      <section class="bj-showcase-runway" id="works" data-surface="light" aria-labelledby="bj-sc-main-title">
+        <div class="bj-sc-sticky" id="bj-brand-sheet">
+          <!-- Top/Left Index Rail (01 / 07 — أعمال مختارة) -->
+          <div class="bj-sc-meta-rail" id="bj-sc-meta-rail">
+            <span class="bj-sc-count" id="bj-sc-count" dir="ltr">01 / 07</span>
+            <span class="bj-sc-rule" aria-hidden="true"></span>
+            <span class="bj-sc-kicker">
+              <span class="t-ar">أعمال مختارة</span>
+              <span class="t-en">Selected Works</span>
+            </span>
+          </div>
 
-      <!-- 2. SELECTED WORKS — AUGEN-INSPIRED SWISS OFF-WHITE (#f2f2f4) 5-COL GALLERY -->
-      <section class="bj-section bj-section--light bj-works-sec" id="works" data-surface="light" aria-labelledby="bj-works-title">
-        <div class="bj-container bj-sec-inner">
-          <div class="bj-swiss-head">
-            <div class="bj-swiss-meta">
-              <span class="bj-idx" dir="ltr">0.1</span>
-            </div>
-            <div class="bj-swiss-main">
-              <h2 id="bj-works-title" class="bj-sec-title">
+          <!-- Center Stage Media Frame (Starts 100vw x 100vh Full Screen -> Shrinks via clip-path into Centered 4:3 Gallery Frame!) -->
+          <div class="bj-sc-frame-wrap" id="bj-sc-frame">
+            <!-- Slide 0: Live 35-Cut V3-Tight36 Infinite Looping Showreel -->
+            <canvas
+              id="bj-brand-canvas"
+              class="bj-brand-canvas bj-sc-slide is-active"
+              data-sc-media="0"
+              role="img"
+              aria-label="عرض سريع متكرر لأعمال بهاء جاها"
+            ></canvas>
+            <!-- Slides 1..6: Populated dynamically by site.js from flagship PROJECTS -->
+            <div class="bj-sc-media-stack" id="bj-sc-media-stack"></div>
+          </div>
+
+          <!-- Overlapping Color-Inverting Titles Layer (Exact fromanother.love mix-blend-mode: difference!) -->
+          <div class="bj-sc-titles-layer" id="bj-sc-titles-layer">
+            <div class="bj-sc-titles" id="bj-sc-titles">
+              <h2 id="bj-sc-main-title" class="bj-sc-title is-active" data-sc-title="0">
                 <span class="t-ar">أعمال مختارة</span>
                 <span class="t-en">Selected Works</span>
               </h2>
             </div>
           </div>
 
-          <div class="bj-works-grid" id="bj-works-grid"></div>
+          <!-- Opposite Side: Disciplines Stack (Exact fromanother.love right column) -->
+          <div class="bj-sc-disc-wrap" id="bj-sc-disc-wrap">
+            <div class="bj-sc-disc" id="bj-sc-disc"></div>
+          </div>
+
+          <!-- Far Edge: Clickable Mini-Thumbnail Rail + Sliding Active Indicator -->
+          <div class="bj-sc-thumbs-wrap" id="bj-sc-thumbs-wrap">
+            <div class="bj-sc-thumbs" id="bj-sc-thumbs" role="tablist" aria-label="الأعمال المختارة"></div>
+          </div>
+
+          <!-- Bottom Center Action Bar (with Mobile Prev/Next controls) -->
+          <div class="bj-sc-bottom" id="bj-sc-bottom">
+            <button type="button" class="bj-sc-arrow" id="bj-sc-prev" aria-label="المشروع السابق">→</button>
+            <button type="button" class="bj-sc-cta" id="bj-sc-cta">
+              <span class="t-ar">تصفح المشاريع ↓</span>
+              <span class="t-en">Scroll to Explore ↓</span>
+            </button>
+            <button type="button" class="bj-sc-arrow" id="bj-sc-next" aria-label="المشروع التالي">←</button>
+          </div>
         </div>
       </section>
 
@@ -445,6 +475,6 @@
     </div>
   </aside>
 
-  <script src="./site.js?v=v2026_tbp29" defer></script>
+  <script src="./site.js?v=v2026_tbp30" defer></script>
 </body>
 </html>

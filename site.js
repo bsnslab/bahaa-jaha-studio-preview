@@ -321,6 +321,7 @@
     renderWorks(activeFilter);
     renderHeroStrip();
     syncClosingWhatsApp();
+    if (typeof syncShowcaseLang === 'function') syncShowcaseLang();
     if (typeof syncBookerLang === 'function') syncBookerLang();
     if (callbackInput) {
       callbackInput.setAttribute(
@@ -993,17 +994,30 @@
     var pExpand = clamp01((pOpen - 0.50) / 0.50);  // Width bloom second half of the continuous glide
     var pWalk = clamp01((mP - 0.52) / 0.48);       // Courtyard -> Staircase (w_000 .. w_138)
 
-    // Measure live position of the naturally-scrolling High-Speed Looping Brand Band
+    // Measure live position of the Rising Full-Screen Reel -> Shrink-to-Center -> Featured Works Showcase
+    var worksShowcaseEl = document.getElementById('works');
+    var hasShowcase = !!(worksShowcaseEl && worksShowcaseEl.classList.contains('bj-showcase-runway'));
+    var scRect = hasShowcase ? worksShowcaseEl.getBoundingClientRect() : null;
     var brandRect = brandSheet ? brandSheet.getBoundingClientRect() : null;
-    var brandCoverP = brandRect ? clamp01((vh - brandRect.top) / Math.max(1, vh)) : 0;
-    var brandNearOrVisible = brandRect ? (brandRect.top < vh * 1.35 && brandRect.bottom > -vh * 0.2) : false;
+    var entryTop = scRect ? scRect.top : (brandRect ? brandRect.top : vh * 2);
+    var brandCoverP = clamp01((vh - entryTop) / Math.max(1, vh));
+    var showcaseP = scRect ? clamp01(-scRect.top / Math.max(1, worksShowcaseEl.offsetHeight - vh)) : 0;
+    var brandNearOrVisible = scRect
+      ? (scRect.top < vh * 1.35 && scRect.bottom > -vh * 0.2 && showcaseP < 0.32)
+      : (brandRect ? (brandRect.top < vh * 1.35 && brandRect.bottom > -vh * 0.2) : false);
+
+    // Drive Shrink-to-Center & Sequential Featured Works on every frame!
+    if (hasShowcase && typeof updateShowcase === 'function') {
+      updateShowcase(showcaseP, vw, vh);
+    }
 
     // Header Auto-Contrast Across the ENTIRE Page:
-    // - Black ink on pure white Manifesto AND every pure white gallery section (#works, #why)
-    // - Ivory ink over dark Hero, dark MAVNA villa, and pure black sections (#services, #process, #start, footer)
-    // - Automatic difference blend while the High-Speed Brand Band passes behind the top header!
-    var brandAtHeader = brandRect ? (brandRect.top <= 42 && brandRect.bottom > 42) : false;
-    var aboveBrand = brandRect ? (brandRect.top > 42) : (rect.bottom > 34);
+    // - Automatic difference blend ONLY while the full-screen looping reel fills the top edge (showcaseP < 0.05)
+    // - Crisp black ink as soon as the reel shrinks into the centered #f2f2f4 gallery (showcaseP >= 0.05) and across all light sections!
+    var brandAtHeader = scRect
+      ? (scRect.top <= 42 && scRect.bottom > 42 && showcaseP < 0.055)
+      : (brandRect ? (brandRect.top <= 42 && brandRect.bottom > 42) : false);
+    var aboveBrand = scRect ? (scRect.top > 42) : (brandRect ? (brandRect.top > 42) : (rect.bottom > 34));
     var onWhiteRunway = aboveBrand && isStageWhite && (pExpand < 0.55);
     var onLightSection = false;
     if (!aboveBrand && !brandAtHeader) {
@@ -1019,11 +1033,11 @@
     document.body.classList.toggle('is-on-white', onWhiteRunway || onLightSection);
     document.body.classList.toggle('is-diff-header', brandAtHeader);
 
-    // Run high-speed continuous Brand Reel loop whenever the band is approaching or visible in viewport!
+    // Run high-speed continuous Showreel loop whenever approaching or on Slide 0!
     setBrandLoopRunning(brandNearOrVisible);
 
-    // Smoothly flatten rounded top corners of the rising Brand Band as it glides from bottom over the staircase -> full screen
-    if (brandSheet) {
+    // Smoothly flatten rounded top corners of the rising curtain as it arrives full-screen over the staircase
+    if (brandSheet && !hasShowcase) {
       var rRad = 24 * (1 - smoothstep(0.55, 1.0, brandCoverP));
       brandSheet.style.borderRadius = rRad > 0.2 ? (rRad.toFixed(1) + 'px ' + rRad.toFixed(1) + 'px 0 0') : '0px';
     }
@@ -1230,7 +1244,196 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. SELECTED WORKS GRID + INSTANT FILTER TABS
+     5B. FROMANOTHER.LOVE SHRINK-TO-CENTER -> SEQUENTIAL FEATURED WORKS SHOWCASE
+     ------------------------------------------------------------------------ */
+  var showcaseRunwayEl = document.getElementById('works');
+  var isShowcaseMode = !!(showcaseRunwayEl && showcaseRunwayEl.classList.contains('bj-showcase-runway'));
+  var updateShowcase = null;
+  var syncShowcaseLang = null;
+
+  if (isShowcaseMode) {
+    var scFrameEl = document.getElementById('bj-sc-frame');
+    var scMediaStack = document.getElementById('bj-sc-media-stack');
+    var scTitlesWrap = document.getElementById('bj-sc-titles');
+    var scDiscEl = document.getElementById('bj-sc-disc');
+    var scThumbsEl = document.getElementById('bj-sc-thumbs');
+    var scCountEl = document.getElementById('bj-sc-count');
+    var scCtaEl = document.getElementById('bj-sc-cta');
+    var scPrevBtn = document.getElementById('bj-sc-prev');
+    var scNextBtn = document.getElementById('bj-sc-next');
+
+    var featuredIds = ['crown-prince-facade', 'forma-studio', 'mavna-majlis', 'make-odd', 'villa-courtyard-pool', 'phvse-bsnslab'];
+    var featuredList = featuredIds.map(function (id) {
+      return PROJECTS.find(function (p) { return p.id === id; });
+    }).filter(Boolean);
+
+    var scTotal = 1 + featuredList.length; // 0 = Live Looping Showreel ("أعمال مختارة"), 1..6 = Flagship Projects
+    var scActiveIdx = -1;
+    var scMediaEls = [];
+    var scTitleEls = [];
+    var scThumbEls = [];
+
+    function buildShowcaseDOM() {
+      if (scMediaStack) {
+        scMediaStack.innerHTML = featuredList.map(function (p, i) {
+          return (
+            '<div class="bj-sc-media-item" data-sc-media="' + (i + 1) + '">' +
+              '<img src="' + asset(p.cover) + '" alt="' + p.titleAr + '" loading="eager" decoding="async" />' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (scTitlesWrap) {
+        var htmlTitles =
+          '<h2 id="bj-sc-main-title" class="bj-sc-title is-active" data-sc-title="0">' +
+            '<span class="t-ar">أعمال مختارة</span>' +
+            '<span class="t-en">Selected Works</span>' +
+          '</h2>';
+        featuredList.forEach(function (p, i) {
+          htmlTitles +=
+            '<h3 class="bj-sc-title" data-sc-title="' + (i + 1) + '">' +
+              '<span class="t-ar">' + p.titleAr + '</span>' +
+              '<span class="t-en">' + p.titleEn + '</span>' +
+            '</h3>';
+        });
+        scTitlesWrap.innerHTML = htmlTitles;
+      }
+
+      if (scThumbsEl) {
+        var thumbsHtml =
+          '<button type="button" class="bj-sc-thumb is-active" data-sc-jump="0" aria-label="أعمال مختارة">' +
+            '<img src="' + asset('assets/brand-reel/b_015.webp?v=brand3') + '" alt="" loading="lazy" decoding="async" />' +
+          '</button>';
+        featuredList.forEach(function (p, i) {
+          thumbsHtml +=
+            '<button type="button" class="bj-sc-thumb" data-sc-jump="' + (i + 1) + '" aria-label="' + p.titleAr + '">' +
+              '<img src="' + asset(p.cover) + '" alt="" loading="lazy" decoding="async" />' +
+            '</button>';
+        });
+        scThumbsEl.innerHTML = thumbsHtml;
+      }
+
+      scMediaEls = [brandCanvas].concat(Array.prototype.slice.call(scMediaStack ? scMediaStack.querySelectorAll('.bj-sc-media-item') : []));
+      scTitleEls = Array.prototype.slice.call(scTitlesWrap ? scTitlesWrap.querySelectorAll('.bj-sc-title') : []);
+      scThumbEls = Array.prototype.slice.call(scThumbsEl ? scThumbsEl.querySelectorAll('.bj-sc-thumb') : []);
+    }
+
+    function applyShowcaseIndex(idx, force) {
+      idx = Math.max(0, Math.min(scTotal - 1, idx));
+      if (idx === scActiveIdx && !force) return;
+      scActiveIdx = idx;
+
+      var isAr = currentLang() === 'ar';
+      scMediaEls.forEach(function (el, i) { if (el) el.classList.toggle('is-active', i === idx); });
+      scTitleEls.forEach(function (el, i) { el.classList.toggle('is-active', i === idx); });
+      scThumbEls.forEach(function (el, i) {
+        el.classList.toggle('is-active', i === idx);
+        el.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+
+      if (scCountEl) {
+        scCountEl.textContent = '0' + (idx + 1) + ' / 0' + scTotal;
+      }
+
+      if (scDiscEl) {
+        var tags = idx === 0
+          ? (isAr ? ['العمارة والواجهات', 'الهويات والتغليف', 'الأنظمة الذكية'] : ['Architecture & Facades', 'Brand Identities', 'AI Systems'])
+          : (isAr ? [featuredList[idx - 1].catAr].concat(featuredList[idx - 1].tagsAr || []) : [featuredList[idx - 1].catEn].concat(featuredList[idx - 1].tagsEn || []));
+        scDiscEl.innerHTML = tags.slice(0, 3).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      }
+
+      if (scCtaEl) {
+        scCtaEl.innerHTML = idx === 0
+          ? (isAr ? 'تصفح المشاريع ↓' : 'Scroll to Explore ↓')
+          : (isAr ? 'عرض تفاصيل المشروع ←' : 'View Project Details →');
+      }
+    }
+
+    function scrollToShowcaseSlide(idx) {
+      idx = Math.max(0, Math.min(scTotal - 1, idx));
+      var vh = isTouchDevice ? lockedStickyH : window.innerHeight || 900;
+      var runway = Math.max(1, showcaseRunwayEl.offsetHeight - vh);
+      var baseTop = showcaseRunwayEl.getBoundingClientRect().top + window.scrollY;
+      var targetP = idx === 0 ? 0.19 : (0.25 + ((idx - 0.5) / featuredList.length) * 0.75);
+      window.scrollTo({ top: Math.round(baseTop + targetP * runway), behavior: reduceMotion ? 'instant' : 'smooth' });
+    }
+
+    updateShowcase = function (p, vw, vh) {
+      var shrinkT = reduceMotion ? 1 : easeInOutCubic(clamp01(p / 0.16));
+
+      if (scFrameEl) {
+        var isDesk = vw >= 900;
+        var targetW = isDesk ? Math.min(vw * 0.43, 620) : Math.min(vw * 0.86, 460);
+        var targetH = isDesk ? Math.min(vh * 0.56, 470) : Math.min(vh * 0.39, 340);
+        var targetTop = isDesk ? ((vh - targetH) * 0.5) : Math.max(134, Math.round(vh * 0.19));
+        var targetBot = Math.max(0, vh - targetTop - targetH);
+
+        var side = ((vw - targetW) * 0.5) * shrinkT;
+        var top = targetTop * shrinkT;
+        var bot = targetBot * shrinkT;
+        var rad = (isDesk ? 4 : 6) * shrinkT;
+
+        var clip = 'inset(' + top.toFixed(1) + 'px ' + side.toFixed(1) + 'px ' + bot.toFixed(1) + 'px ' + side.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
+        scFrameEl.style.clipPath = clip;
+        scFrameEl.style.webkitClipPath = clip;
+        scFrameEl.style.setProperty('--sc-w', targetW.toFixed(1) + 'px');
+        scFrameEl.style.setProperty('--sc-h', targetH.toFixed(1) + 'px');
+        scFrameEl.style.setProperty('--sc-top', targetTop.toFixed(1) + 'px');
+        scFrameEl.style.setProperty('--sc-rad', (isDesk ? 4 : 6) + 'px');
+      }
+
+      if (brandSheet) {
+        brandSheet.classList.toggle('is-chrome-in', shrinkT > 0.52);
+      }
+
+      var idx = 0;
+      if (p >= 0.25) {
+        idx = Math.min(scTotal - 1, 1 + Math.floor(((p - 0.25) / 0.75) * featuredList.length));
+      }
+      applyShowcaseIndex(idx, false);
+    };
+
+    syncShowcaseLang = function () {
+      applyShowcaseIndex(Math.max(0, scActiveIdx), true);
+    };
+
+    buildShowcaseDOM();
+    applyShowcaseIndex(0, true);
+
+    if (scThumbsEl) {
+      scThumbsEl.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-sc-jump]');
+        if (!btn) return;
+        scrollToShowcaseSlide(parseInt(btn.getAttribute('data-sc-jump'), 10));
+      });
+    }
+
+    if (scPrevBtn) scPrevBtn.addEventListener('click', function () { scrollToShowcaseSlide(scActiveIdx - 1); });
+    if (scNextBtn) scNextBtn.addEventListener('click', function () { scrollToShowcaseSlide(scActiveIdx + 1); });
+
+    function handleShowcaseOpen() {
+      if (scActiveIdx <= 0) {
+        scrollToShowcaseSlide(1);
+      } else if (featuredList[scActiveIdx - 1]) {
+        openDrawer(featuredList[scActiveIdx - 1].id);
+      }
+    }
+
+    if (scCtaEl) scCtaEl.addEventListener('click', handleShowcaseOpen);
+    if (scFrameEl) scFrameEl.addEventListener('click', handleShowcaseOpen);
+
+    // Clicking nav "الأعمال" jumps straight to the settled centered "أعمال مختارة" frame!
+    document.querySelectorAll('a[href="#works"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        scrollToShowcaseSlide(0);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. SELECTED WORKS GRID + INSTANT FILTER TABS (USED ON SUBPAGES /developers /brands /partners)
      ------------------------------------------------------------------------ */
   var activeFilter = 'all';
   var worksGridEl = document.getElementById('bj-works-grid');
