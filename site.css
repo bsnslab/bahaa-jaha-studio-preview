@@ -41,6 +41,8 @@
 }
 
 :root {
+  --cinema-bg: #000000;
+  --cinema-bg-time: 0.8s;
   --bg: #000000;
   --surface: #0b0b0d;
   --surface-2: #121216;
@@ -160,11 +162,11 @@ body.is-diff-header .bj-header::before {
 
 .bj-nav-link {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
-  transition: color 650ms cubic-bezier(0.165, 0.84, 0.44, 1), text-shadow 650ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: color var(--cinema-bg-time) ease-in-out, text-shadow var(--cinema-bg-time) ease-in-out;
 }
 
 .bj-morph-logo img {
-  transition: filter 650ms cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: filter var(--cinema-bg-time) ease-in-out;
 }
 
 /* Smooth Architectural Ink Inversion (fromanother.love easeOutQuart 650ms — zero harsh snap!) */
@@ -282,7 +284,7 @@ body.is-diff-header .bj-morph-logo img {
   font-size: 13.5px;
   font-weight: 400;
   color: rgba(245, 243, 238, 0.72);
-  transition: color 200ms var(--ease);
+  transition: color var(--cinema-bg-time) ease-in-out, text-shadow var(--cinema-bg-time) ease-in-out;
 }
 
 .bj-nav-link:hover {
@@ -300,7 +302,7 @@ body.is-diff-header .bj-morph-logo img {
   font-size: 12px;
   font-weight: 400;
   color: rgba(245, 243, 238, 0.8);
-  transition: border-color 200ms var(--ease), color 200ms var(--ease), background 200ms var(--ease);
+  transition: border-color var(--cinema-bg-time) ease-in-out, color var(--cinema-bg-time) ease-in-out, background var(--cinema-bg-time) ease-in-out;
 }
 
 .bj-lang-btn:hover {
@@ -354,6 +356,7 @@ body.is-diff-header .bj-morph-logo img {
   height: 36px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
+  transition: border-color var(--cinema-bg-time) ease-in-out;
 }
 
 .bj-mob-btn span {
@@ -361,6 +364,7 @@ body.is-diff-header .bj-morph-logo img {
   height: 1.5px;
   background: var(--ivory);
   display: block;
+  transition: background-color var(--cinema-bg-time) ease-in-out;
 }
 
 @media (min-width: 900px) {
@@ -488,11 +492,12 @@ body.is-diff-header .bj-morph-logo img {
   filter: drop-shadow(0 14px 48px rgba(0, 0, 0, 0.85));
 }
 
-/* Unified Cinema Runway (Dark 3D Hero -> Smooth #000->#FFF -> White Manifesto -> Nonstop Portal -> MAVNA Staircase) */
+/* Unified Cinema Runway (Exact madeinhaus.com 0.8s ease-in-out liquid background-color melt: #000000 <-> #FFFFFF) */
 .bj-tbp-runway {
   position: relative;
   height: 10200px;
-  background: #000000;
+  background-color: var(--cinema-bg);
+  transition: background-color var(--cinema-bg-time) ease-in-out;
   z-index: 1;
 }
 
@@ -502,21 +507,31 @@ body.is-diff-header .bj-morph-logo img {
   }
 }
 
-/* Top Dark 3D Hero Layer — smoothly crossfades opacity 1 -> 0 over #FFFFFF underneath (exact fromanother.love!) */
+/* Transparent Hero Foreground Layer — rides on the shared --cinema-bg canvas (ZERO muddy gray mid-scroll freeze!) */
 .bj-dark-hero {
   position: absolute;
   inset: 0;
   z-index: 12;
-  background: #000000;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 550ms ease-in-out 180ms, visibility 0s linear 0s;
   will-change: opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
 }
 
-/* Whisper-subtle anti-banding film grain during #000 -> #FFF crossfade (exact fromanother.love detail!) */
+.bj-dark-hero.is-stage-white {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 420ms ease-in-out 0s, visibility 0s linear 420ms;
+}
+
+/* Whisper-subtle anti-banding film grain during #000 -> #FFF melt */
 .bj-grain-overlay {
   position: absolute;
   inset: 0;
@@ -532,7 +547,8 @@ body.is-diff-header .bj-morph-logo img {
   top: 0;
   height: 100vh;
   width: 100%;
-  background: #000000;
+  background-color: var(--cinema-bg);
+  transition: background-color var(--cinema-bg-time) ease-in-out;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -920,7 +936,8 @@ html[data-lang="en"] .bj-beat-bold {
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: #ffffff;
+  background-color: var(--cinema-bg);
+  transition: background-color var(--cinema-bg-time) ease-in-out;
   color: #1d1d1f;
   opacity: 1;
   pointer-events: auto;
@@ -935,7 +952,8 @@ html[data-lang="en"] .bj-beat-bold {
   justify-content: center;
   padding: 96px 0;
   overflow: hidden;
-  background: #ffffff;
+  background-color: var(--cinema-bg);
+  transition: background-color var(--cinema-bg-time) ease-in-out;
   isolation: isolate;
 }
 

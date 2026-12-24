@@ -885,7 +885,7 @@
       logoSubEl.style.filter = subFade < 0.98 ? 'blur(' + ((1 - subFade) * 6).toFixed(1) + 'px)' : 'none';
     }
 
-    // 2) DARK 3D FIGURINE SPIN + SMOOTH SHRINK & BLUR DISSOLVE + FROMANOTHER.LOVE UNIFORM #000 -> #FFF CROSSFADE!
+    // 2) DARK 3D FIGURINE SPIN + SMOOTH SHRINK & BLUR DISSOLVE + EXACT MADEINHAUS.COM 0.8s EASE-IN-OUT LIQUID COLOR MELT!
     var pSpin = clamp01(p / BLOOM_END);
     var spinFrame = reduceMotion ? 0 : (pSpin * FRAME_COUNT * TOTAL_ROTATIONS);
     var spinIdx = ((Math.round(spinFrame) % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
@@ -896,22 +896,22 @@
     if (spinStage && !reduceMotion) {
       var dollyIn = 0.95 + 0.08 * easeOutCubic(clamp01(hP / 0.24)); // 0.95 -> 1.03 as logo docks
       var breath = Math.sin(pSpin * Math.PI * 2) * 0.01;
-      var tShrink = smoothstep(0.0, 0.56, tB); // Figurine shrinks into depth & dissolves cleanly with soft optical blur
-      var figScale = (dollyIn + breath) * (1.0 - 0.34 * easeInOutCubic(tShrink));
-      var figBlur = easeInOutCubic(tShrink) * 28.0;
-      var figOp = 1.0 - smoothstep(0.14, 0.58, tB);
+      var tShrink = smoothstep(0.0, 0.42, tB); // Figurine shrinks into depth & dissolves cleanly inside pure #000000 BEFORE background melts!
+      var figScale = (dollyIn + breath) * (1.0 - 0.30 * easeInOutCubic(tShrink));
+      var figBlur = easeInOutCubic(tShrink) * 24.0;
+      var figOp = 1.0 - smoothstep(0.08, 0.39, tB);
 
       spinStage.style.transform = 'scale(' + figScale.toFixed(4) + ')';
       spinStage.style.filter = figBlur > 0.2 ? ('blur(' + figBlur.toFixed(1) + 'px)') : 'none';
       spinStage.style.opacity = figOp.toFixed(3);
     }
 
-    // Exact fromanother.love smooth uniform alpha crossfade of top #000000 layer -> reveals pure #FFFFFF underneath (ZERO flash!)
-    var darkOp = reduceMotion ? (tB >= 0.5 ? 0 : 1) : (1.0 - easeInOutCubic(clamp01((tB - 0.18) / 0.62)));
+    // Exact madeinhaus.com time-based liquid color melt: single discrete threshold swap -> CSS 0.8s ease-in-out!
+    // Never freezes in muddy gray if user pauses scroll; melts background, header & logo in 100% unison!
+    var isStageWhite = tB >= 0.38;
+    html.style.setProperty('--cinema-bg', isStageWhite ? '#ffffff' : '#000000');
     if (darkHeroEl) {
-      darkHeroEl.style.opacity = darkOp.toFixed(3);
-      darkHeroEl.style.visibility = darkOp <= 0.004 ? 'hidden' : 'visible';
-      darkHeroEl.style.pointerEvents = darkOp <= 0.05 ? 'none' : 'auto';
+      darkHeroEl.classList.toggle('is-stage-white', isStageWhite);
     }
 
     // 3) 4 MONUMENTAL SINGLE-LINE STATEMENTS (ALL 4 DISSOLVE SOFTLY BEFORE FACE!)
@@ -998,7 +998,7 @@
     // - Automatic difference blend while the High-Speed Brand Band passes behind the top header!
     var brandAtHeader = brandRect ? (brandRect.top <= 42 && brandRect.bottom > 42) : false;
     var aboveBrand = brandRect ? (brandRect.top > 42) : (rect.bottom > 34);
-    var onWhiteRunway = aboveBrand && (darkOp < 0.45) && (pExpand < 0.55);
+    var onWhiteRunway = aboveBrand && isStageWhite && (pExpand < 0.55);
     var onLightSection = false;
     if (!aboveBrand && !brandAtHeader) {
       var lightSecs = document.querySelectorAll('[data-surface="light"]');
@@ -1042,7 +1042,7 @@
 
     // Manifesto arrival -> luminous difference blend as portal glides behind -> fade as full screen opens
     if (quoteContent) {
-      var textArrive = smoothstep(0.62, 0.96, tB);
+      var textArrive = smoothstep(0.45, 0.82, tB);
       var blendActive = mP >= 0.282 && pExpand < 0.85;
       quoteContent.classList.toggle('is-blend-diff', blendActive);
 
@@ -1097,7 +1097,7 @@
     }
 
     if (quoteDots) {
-      var dotsOp = smoothstep(0.62, 0.90, tB) * (1.0 - smoothstep(0.18, 0.72, pExpand));
+      var dotsOp = smoothstep(0.45, 0.78, tB) * (1.0 - smoothstep(0.18, 0.72, pExpand));
       quoteDots.style.opacity = dotsOp.toFixed(2);
     }
 
