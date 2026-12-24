@@ -1486,11 +1486,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. NADNOVA-STYLE STICKY FOOTER SPINNING 3D FIGURINE (SCROLL + IDLE + DRAG!)
+     9. BAHAA'S WORLD STICKY FOOTER — 3 DISTINCT NON-SPIN SCROLL MOTIONS + 3D PARALLAX
+     - 01 Studio: Cinematic Dolly-In + Step Forward & Friendly Wave
+     - 02 Orbit: Anti-Gravity Levitation Rise + 3 World Artifacts Converging
+     - 03 Lean: Confident Side-Step & Settle Against Giant BAHAA JAHA
      ------------------------------------------------------------------------ */
   var footEl = document.getElementById('bj-footer');
-  var footCanvas = document.getElementById('bj-foot-spin-canvas');
-  var footFigEl = document.getElementById('bj-ft-fig');
   var backTopBtn = document.getElementById('bj-back-top');
 
   if (backTopBtn) {
@@ -1500,135 +1501,114 @@
     });
   }
 
-  if (footCanvas && footEl) {
-    var FOOT_FRAMES = 60;
-    var footImgs = new Array(FOOT_FRAMES);
-    var footPreloaded = false;
-    var footDrawnIdx = -1;
-    var footCtx = footCanvas.getContext('2d');
-    var footRaf = 0;
-    var footActive = false;
-    var footLastTs = 0;
-    var footIdleAngle = 0;   // Smooth gentle continuous turntable spin (frames)
-    var footDragOffset = 0;  // Interactive pointer drag offset (frames)
-    var footScrollSpin = 0;  // Direct scroll-driven spin as the white curtain lifts off the footer!
-    var footDragging = false;
-    var footDragX = 0;
+  if (footEl) {
+    var worldBtns = Array.prototype.slice.call(footEl.querySelectorAll('[data-set-world]'));
+    var studioBg = document.getElementById('bj-ft-studio-bg');
+    var giantMark = document.getElementById('bj-ft-giant-mark');
+    var waveChar = footEl.querySelector('.bj-fw-char--wave');
+    var orbitLayer = footEl.querySelector('.bj-fw-orbit');
+    var leanChar = footEl.querySelector('.bj-fw-char--lean');
+    var footMouseX = 0;
+    var footMouseY = 0;
+    var footRevealP = 1;
 
-    function footUrl(i) {
-      var s = i < 10 ? '0' + i : '' + i;
-      return asset('assets/spin-dark-alpha/f_' + s + '.webp?v=alpha1');
+    function setFooterWorld(w) {
+      if (w !== 'studio' && w !== 'orbit' && w !== 'lean') w = 'studio';
+      footEl.setAttribute('data-world', w);
+      worldBtns.forEach(function (b) {
+        var act = b.getAttribute('data-set-world') === w;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      try { localStorage.setItem('bj_footer_world', w); } catch (e) {}
+      renderFooterWorld();
     }
 
-    function drawFootFrame(idx) {
-      idx = ((Math.round(idx) % FOOT_FRAMES) + FOOT_FRAMES) % FOOT_FRAMES;
-      if (idx === footDrawnIdx) return;
-      var img = footImgs[idx];
-      if (!img || !img.complete || !img.naturalWidth) {
-        for (var d = 1; d < FOOT_FRAMES; d++) {
-          var f = footImgs[(idx + d) % FOOT_FRAMES];
-          if (f && f.complete && f.naturalWidth) { img = f; break; }
-          var b = footImgs[(idx - d + FOOT_FRAMES) % FOOT_FRAMES];
-          if (b && b.complete && b.naturalWidth) { img = b; break; }
+    var savedWorld = 'studio';
+    try {
+      var sw = localStorage.getItem('bj_footer_world');
+      if (sw === 'studio' || sw === 'orbit' || sw === 'lean') savedWorld = sw;
+    } catch (e) {}
+    setFooterWorld(savedWorld);
+
+    worldBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setFooterWorld(btn.getAttribute('data-set-world'));
+      });
+    });
+
+    function renderFooterWorld() {
+      if (reduceMotion) return;
+      var w = footEl.getAttribute('data-world') || 'studio';
+      var eP = easeOutCubic(footRevealP);
+      var inv = 1 - eP;
+      var mx = footMouseX;
+      var my = footMouseY;
+
+      if (w === 'studio') {
+        if (studioBg) {
+          var bgScale = 1.09 - 0.09 * eP;
+          studioBg.style.transform = 'translate3d(' + (-mx * 10).toFixed(1) + 'px, ' + (-my * 6).toFixed(1) + 'px, 0) scale(' + bgScale.toFixed(4) + ')';
+        }
+        if (waveChar) {
+          var wy = inv * 54 + 14;
+          var ws = 0.90 + 0.10 * eP;
+          var wrot = inv * -3.5 + mx * 2.2;
+          waveChar.style.transform = 'translate3d(' + (mx * 16).toFixed(1) + 'px, ' + (wy + my * 8).toFixed(1) + 'px, 0) scale(' + ws.toFixed(4) + ') rotate(' + wrot.toFixed(2) + 'deg)';
+        }
+        if (giantMark) {
+          giantMark.style.transform = 'translate3d(' + (-mx * 6).toFixed(1) + 'px, ' + (-16 + inv * 8).toFixed(2) + '%, 0) scale(0.96)';
+        }
+      } else if (w === 'orbit') {
+        if (orbitLayer) {
+          var oy = inv * 72;
+          var os = 0.92 + 0.08 * eP;
+          orbitLayer.style.transform = 'translate3d(' + (mx * 14).toFixed(1) + 'px, ' + (oy + my * 10).toFixed(1) + 'px, 0) scale(' + os.toFixed(4) + ')';
+        }
+        if (giantMark) {
+          giantMark.style.transform = 'translate3d(' + (-mx * 8).toFixed(1) + 'px, ' + (-my * 5).toFixed(1) + 'px, 0) scale(' + (0.94 + 0.04 * eP).toFixed(4) + ')';
+        }
+      } else if (w === 'lean') {
+        if (leanChar) {
+          var lx = inv * 48 + mx * 16;
+          var ly = inv * 24 + 14 + my * 6;
+          var lrot = inv * 3.0 + mx * 1.6;
+          leanChar.style.transform = 'translate3d(' + lx.toFixed(1) + 'px, ' + ly.toFixed(1) + 'px, 0) rotate(' + lrot.toFixed(2) + 'deg)';
+        }
+        if (giantMark) {
+          giantMark.style.transform = 'translate3d(' + (-mx * 8).toFixed(1) + 'px, 0, 0) scale(' + (0.94 + 0.06 * eP).toFixed(4) + ')';
         }
       }
-      if (!img || !footCtx) return;
-      footCtx.clearRect(0, 0, footCanvas.width, footCanvas.height);
-      footCtx.imageSmoothingEnabled = true;
-      footCtx.imageSmoothingQuality = 'high';
-      footCtx.drawImage(img, 0, 0, footCanvas.width, footCanvas.height);
-      footDrawnIdx = idx;
     }
 
-    function preloadFootFrames() {
-      if (footPreloaded) return;
-      footPreloaded = true;
-      function loadOne(i) {
-        if (footImgs[i]) return;
-        var im = new Image();
-        im.decoding = 'async';
-        im.onload = function () {
-          if (footDrawnIdx < 0) drawFootFrame(0);
-        };
-        im.src = footUrl(i);
-        footImgs[i] = im;
-      }
-      loadOne(0);
-      for (var s = 4; s < FOOT_FRAMES; s += 4) loadOne(s);
-      setTimeout(function () {
-        for (var i = 0; i < FOOT_FRAMES; i++) loadOne(i);
-      }, 280);
-    }
-
-    function tickFootSpin(ts) {
-      footRaf = 0;
-      if (!footActive || document.hidden) return;
-      if (!footLastTs) footLastTs = ts;
-      var dt = Math.min(0.1, (ts - footLastTs) / 1000);
-      footLastTs = ts;
-
-      if (!reduceMotion && !footDragging) {
-        // Calm, silky luxury turntable (~8.5s per full 360° spin) PLUS direct scroll spin!
-        footIdleAngle = (footIdleAngle + dt * 7.2) % FOOT_FRAMES;
-      }
-      drawFootFrame(footScrollSpin + footIdleAngle + footDragOffset);
-      if (!reduceMotion) {
-        footRaf = requestAnimationFrame(tickFootSpin);
-      }
-    }
-
-    function syncFootVisibility() {
+    function onFootScroll() {
       var docH = document.documentElement.scrollHeight || document.body.scrollHeight;
       var vh = window.innerHeight || 900;
       var distFromBottom = docH - (window.scrollY + vh);
-      var nearFoot = distFromBottom < vh * 1.85;
-
-      // Drive 1.25 full rotations cleanly as the white #start curtain peels up to uncover the footer!
       var footH = footEl.offsetHeight || vh;
-      var revealP = clamp01(1 - distFromBottom / Math.max(1, footH));
-      footScrollSpin = revealP * FOOT_FRAMES * 1.25;
-
-      if (nearFoot) {
-        preloadFootFrames();
-        if (!footActive) {
-          footActive = true;
-          footLastTs = 0;
-          drawFootFrame(footScrollSpin + footIdleAngle + footDragOffset);
-          if (!footRaf && !reduceMotion) footRaf = requestAnimationFrame(tickFootSpin);
-        } else {
-          drawFootFrame(footScrollSpin + footIdleAngle + footDragOffset);
-        }
-      } else if (footActive) {
-        footActive = false;
-        footLastTs = 0;
-        if (footRaf) {
-          cancelAnimationFrame(footRaf);
-          footRaf = 0;
-        }
+      footRevealP = clamp01(1 - distFromBottom / Math.max(1, footH));
+      if (distFromBottom < vh * 1.4) {
+        renderFooterWorld();
       }
     }
 
-    if (footFigEl) {
-      footFigEl.addEventListener('pointerdown', function (e) {
-        footDragging = true;
-        footDragX = e.clientX;
-        if (footFigEl.setPointerCapture) footFigEl.setPointerCapture(e.pointerId);
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      footEl.addEventListener('mousemove', function (e) {
+        var r = footEl.getBoundingClientRect();
+        footMouseX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+        footMouseY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+        renderFooterWorld();
+      }, { passive: true });
+      footEl.addEventListener('mouseleave', function () {
+        footMouseX = 0;
+        footMouseY = 0;
+        renderFooterWorld();
       });
-      footFigEl.addEventListener('pointermove', function (e) {
-        if (!footDragging) return;
-        var dx = e.clientX - footDragX;
-        footDragX = e.clientX;
-        footDragOffset += dx * 0.22;
-        drawFootFrame(footScrollSpin + footIdleAngle + footDragOffset);
-      });
-      var endDrag = function () { footDragging = false; };
-      footFigEl.addEventListener('pointerup', endDrag);
-      footFigEl.addEventListener('pointercancel', endDrag);
     }
 
-    window.addEventListener('scroll', syncFootVisibility, { passive: true });
-    window.addEventListener('resize', syncFootVisibility, { passive: true });
-    syncFootVisibility();
+    window.addEventListener('scroll', onFootScroll, { passive: true });
+    window.addEventListener('resize', onFootScroll, { passive: true });
+    onFootScroll();
   }
 
   /* ------------------------------------------------------------------------

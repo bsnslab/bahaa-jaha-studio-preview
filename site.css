@@ -1810,10 +1810,77 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
   color: #ffffff;
 }
 
+/* World 01 Full-Bleed Studio Room Backdrop */
+.bj-ft-studio-bg {
+  position: absolute;
+  inset: -4%;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 560ms var(--ease);
+  will-change: transform, opacity;
+}
+
+.bj-footer[data-world="studio"] .bj-ft-studio-bg {
+  opacity: 1;
+}
+
+.bj-ft-studio-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  display: block;
+}
+
+.bj-ft-studio-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.14) 26%, rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0.84) 100%),
+    radial-gradient(ellipse 75% 70% at 50% 48%, transparent 45%, rgba(0, 0, 0, 0.56) 100%);
+}
+
+/* Discreet Preview Switcher Pill inside Footer Top Bar */
+.bj-world-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 0.75px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bj-world-btn {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-en);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(242, 242, 244, 0.62);
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.bj-world-btn:hover {
+  color: #ffffff;
+}
+
+.bj-world-btn.is-active {
+  background: #f2f2f4;
+  color: #0f1012;
+  font-weight: 500;
+}
+
 .bj-ft-stage {
   position: relative;
   margin: auto 0;
-  padding: 20px 0;
+  width: 100%;
+  min-height: clamp(360px, 60vh, 560px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1829,58 +1896,157 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
   display: block;
   opacity: 0.96;
   pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 480ms ease, transform 480ms var(--ease);
 }
 
-.bj-ft-fig {
+/* In World 01 (Studio), giant mark sits subtly mounted higher on the dark studio wall behind Bahaa! */
+.bj-footer[data-world="studio"] .bj-ft-giant-mark {
+  opacity: 0.24;
+  transform: translate3d(0, -16%, 0) scale(0.96);
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65));
+}
+
+/* In World 02 (Orbit), subtle architectural depth behind levitating character & 3 objects */
+.bj-footer[data-world="orbit"] .bj-ft-giant-mark {
+  opacity: 0.16;
+  transform: scale(0.98);
+}
+
+/* World Layers */
+.bj-fw-layer {
   position: absolute;
+  inset: 0;
   z-index: 2;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  height: clamp(310px, 56vh, 520px);
-  aspect-ratio: 540 / 1028;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: grab;
-  touch-action: pan-y;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 480ms var(--ease), visibility 0s linear 480ms;
 }
 
-.bj-ft-fig:active {
-  cursor: grabbing;
+.bj-footer[data-world="studio"] .bj-fw-studio,
+.bj-footer[data-world="orbit"] .bj-fw-orbit,
+.bj-footer[data-world="lean"] .bj-fw-lean {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 520ms var(--ease), visibility 0s linear 0s;
 }
 
-.bj-ft-fig-canvas {
-  position: relative;
-  z-index: 2;
+.bj-fw-char {
   display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.9));
+  width: auto;
+  height: clamp(320px, 56vh, 500px);
+  object-fit: contain;
+  will-change: transform;
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.92));
+}
+
+/* World 01 Wave Pose stands grounded right at desk level */
+.bj-fw-char--wave {
+  height: clamp(310px, 55vh, 490px);
+  transform: translate3d(0, 6%, 0);
+}
+
+/* World 02 Orbit: Levitating Bahaa + 3 Zero-Gravity Discipline Artifacts */
+.bj-fw-char--orbit {
+  position: relative;
+  z-index: 4;
+  height: clamp(290px, 50vh, 450px);
+  animation: bjFloatSlow 6.5s ease-in-out infinite;
+}
+
+.bj-fw-obj {
+  position: absolute;
+  display: block;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.88));
+}
+
+.bj-fw-obj--villa {
+  z-index: 3;
+  height: clamp(120px, 24vh, 230px);
+  left: clamp(2%, 11%, 15%);
+  top: 12%;
+  animation: bjFloatA 7.2s ease-in-out infinite;
+}
+
+.bj-fw-obj--ai {
+  z-index: 3;
+  height: clamp(110px, 21vh, 200px);
+  right: clamp(3%, 12%, 16%);
+  top: 10%;
+  animation: bjFloatB 8.1s ease-in-out infinite;
+}
+
+.bj-fw-obj--brand {
+  z-index: 5;
+  height: clamp(110px, 22vh, 210px);
+  right: clamp(6%, 16%, 20%);
+  bottom: 4%;
+  animation: bjFloatC 6.8s ease-in-out infinite;
+}
+
+/* World 03 Lean Pose positioned cleanly beside/against the giant J of BAHAA JAHA */
+.bj-fw-char--lean {
+  position: relative;
+  z-index: 3;
+  height: clamp(310px, 55vh, 500px);
+  transform: translate3d(4%, 4%, 0);
 }
 
 .bj-ft-floor {
   position: absolute;
   z-index: 1;
-  bottom: 2%;
+  bottom: 4%;
   left: 50%;
   transform: translateX(-50%);
-  width: 78%;
-  height: 18px;
+  width: 240px;
+  height: 20px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(200, 184, 154, 0.14) 48%, transparent 75%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.96) 0%, rgba(200, 184, 154, 0.16) 46%, transparent 74%);
   pointer-events: none;
+}
+
+.bj-ft-floor--lean {
+  transform: translateX(-40%);
+}
+
+@keyframes bjFloatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+
+@keyframes bjFloatA {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(-3deg); }
+  50% { transform: translate3d(6px, -16px, 0) rotate(1.5deg); }
+}
+
+@keyframes bjFloatB {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(4deg); }
+  50% { transform: translate3d(-8px, -12px, 0) rotate(-2deg); }
+}
+
+@keyframes bjFloatC {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(-5deg); }
+  50% { transform: translate3d(5px, -14px, 0) rotate(2deg); }
 }
 
 @media (max-width: 639px) {
   .bj-footer {
     min-height: 100vh;
-    padding: 80px 0 24px;
+    padding: 78px 0 24px;
   }
   .bj-ft-bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
     padding-bottom: 14px;
   }
   .bj-ft-socials {
@@ -1888,10 +2054,25 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
     gap: 5px 9px;
   }
   .bj-ft-stage {
-    padding: 36px 0;
+    min-height: 54vh;
   }
-  .bj-ft-fig {
-    height: clamp(300px, 50vh, 410px);
+  .bj-fw-char {
+    height: clamp(270px, 46vh, 380px);
+  }
+  .bj-fw-obj--villa {
+    height: 108px;
+    left: -2%;
+    top: 4%;
+  }
+  .bj-fw-obj--ai {
+    height: 94px;
+    right: -1%;
+    top: 6%;
+  }
+  .bj-fw-obj--brand {
+    height: 98px;
+    right: 2%;
+    bottom: 2%;
   }
 }
 

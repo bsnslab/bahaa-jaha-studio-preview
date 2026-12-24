@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="./assets/brand-reel/b_000.webp?v=brand2" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="./assets/brand-reel-mob/b_000.webp?v=brand2" media="(max-width: 767px)" />
   <link rel="preload" as="image" href="./assets/logos/bahaa-jaha-wordmark-master.svg" />
-  <link rel="stylesheet" href="./site.css?v=v2026_tbp19" />
+  <link rel="stylesheet" href="./site.css?v=v2026_tbp20" />
 </head>
 <body>
 
@@ -431,15 +431,29 @@
 
     </div>
 
-    <!-- 5. PURE ARTWORK STICKY REVEAL FOOTER — UNIFIED ENGLISH ACROSS AR & EN -->
-    <footer class="bj-footer" id="bj-footer" data-surface="dark" dir="ltr">
+    <!-- 5. BAHAA'S WORLD STICKY REVEAL FOOTER — ALL 3 LIVE CONCEPTS (01 STUDIO · 02 ORBIT · 03 LEAN) -->
+    <footer class="bj-footer" id="bj-footer" data-surface="dark" data-world="studio" dir="ltr">
       <div class="bj-ft-aura" aria-hidden="true"></div>
+
+      <!-- World 01 Full-Bleed Studio Backdrop (visible only in data-world="studio") -->
+      <div class="bj-ft-studio-bg" id="bj-ft-studio-bg" aria-hidden="true">
+        <img src="./assets/footer-worlds/studio-bg.webp" alt="" loading="lazy" decoding="async" />
+        <div class="bj-ft-studio-vignette"></div>
+      </div>
+
       <div class="bj-container bj-ft-inner">
         <div class="bj-ft-bar">
           <span class="bj-ft-loc">
             <span class="bj-ft-pulse" aria-hidden="true"></span>
             <span>Jeddah · Saudi Arabia</span>
           </span>
+
+          <!-- Discreet Live World Switcher so Bahaa can test all 3 footer concepts with 1 tap! -->
+          <div class="bj-world-switcher" role="tablist" aria-label="Footer World Preview">
+            <button type="button" class="bj-world-btn is-active" data-set-world="studio" role="tab" aria-selected="true">01 Studio</button>
+            <button type="button" class="bj-world-btn" data-set-world="orbit" role="tab" aria-selected="false">02 Orbit</button>
+            <button type="button" class="bj-world-btn" data-set-world="lean" role="tab" aria-selected="false">03 Lean</button>
+          </div>
 
           <nav class="bj-ft-socials" aria-label="Social Links">
             <a href="https://wa.me/966582707520" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -454,24 +468,52 @@
           </nav>
         </div>
 
+        <!-- WORLD STAGE: Switches seamlessly between 01 Studio, 02 Floating World, and 03 Lean on Logo! -->
         <div class="bj-ft-stage" id="bj-ft-stage">
           <img
             src="./assets/logos/bahaa-jaha-wordmark-master.svg"
             alt="BAHAA JAHA"
             class="bj-ft-giant-mark"
+            id="bj-ft-giant-mark"
             width="758"
             height="174"
           />
-          <div class="bj-ft-fig" id="bj-ft-fig">
-            <canvas
-              id="bj-foot-spin-canvas"
-              class="bj-ft-fig-canvas"
-              width="540"
-              height="1028"
-              role="img"
-              aria-label="Bahaa Jaha 3D Figurine"
-            ></canvas>
-            <div class="bj-ft-floor" aria-hidden="true"></div>
+
+          <!-- WORLD 01: Architect's Studio Desk + Warm Wave Greeting -->
+          <div class="bj-fw-layer bj-fw-studio" data-fw="studio">
+            <img
+              src="./assets/footer-worlds/bahaa-wave.webp"
+              alt="Bahaa Jaha waving in his architectural studio"
+              class="bj-fw-char bj-fw-char--wave"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- WORLD 02: Zero-Gravity Floating World (Bahaa + 3 Iconic Discipline Artifacts) -->
+          <div class="bj-fw-layer bj-fw-orbit" data-fw="orbit">
+            <img src="./assets/footer-worlds/obj-villa.webp" alt="" class="bj-fw-obj bj-fw-obj--villa" aria-hidden="true" loading="lazy" decoding="async" />
+            <img src="./assets/footer-worlds/obj-brand.webp" alt="" class="bj-fw-obj bj-fw-obj--brand" aria-hidden="true" loading="lazy" decoding="async" />
+            <img src="./assets/footer-worlds/obj-ai.webp" alt="" class="bj-fw-obj bj-fw-obj--ai" aria-hidden="true" loading="lazy" decoding="async" />
+            <img
+              src="./assets/spin-dark-alpha/f_00.webp?v=alpha1"
+              alt="Bahaa Jaha levitating in his creative universe"
+              class="bj-fw-char bj-fw-char--orbit"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- WORLD 03: Confident Leaning Stance Against Giant BAHAA JAHA -->
+          <div class="bj-fw-layer bj-fw-lean" data-fw="lean">
+            <img
+              src="./assets/footer-worlds/bahaa-lean.webp"
+              alt="Bahaa Jaha leaning confidently beside BAHAA JAHA wordmark"
+              class="bj-fw-char bj-fw-char--lean"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="bj-ft-floor bj-ft-floor--lean" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -501,6 +543,6 @@
     </div>
   </aside>
 
-  <script src="./site.js?v=v2026_tbp19" defer></script>
+  <script src="./site.js?v=v2026_tbp20" defer></script>
 </body>
 </html>
