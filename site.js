@@ -994,30 +994,33 @@
     var pExpand = clamp01((pOpen - 0.50) / 0.50);  // Width bloom second half of the continuous glide
     var pWalk = clamp01((mP - 0.52) / 0.48);       // Courtyard -> Staircase (w_000 .. w_138)
 
-    // Measure live position of the Rising Full-Screen Reel -> Shrink-to-Center -> Featured Works Showcase
-    var worksShowcaseEl = document.getElementById('works');
-    var hasShowcase = !!(worksShowcaseEl && worksShowcaseEl.classList.contains('bj-showcase-runway'));
-    var scRect = hasShowcase ? worksShowcaseEl.getBoundingClientRect() : null;
+    // Measure live position of the Rising Full-Screen Reel -> Shrink-to-Center -> MadeInHaus Giant Title + Passing Cards Showcase
+    var hausWorksEl = document.getElementById('works');
+    var hasHausWorks = !!(hausWorksEl && hausWorksEl.classList.contains('bj-haus-works'));
+    var reelRunwayEl = document.getElementById('bj-haus-reel-runway');
+    var hwRect = hasHausWorks ? hausWorksEl.getBoundingClientRect() : null;
+    var reelRect = reelRunwayEl ? reelRunwayEl.getBoundingClientRect() : null;
     var brandRect = brandSheet ? brandSheet.getBoundingClientRect() : null;
-    var entryTop = scRect ? scRect.top : (brandRect ? brandRect.top : vh * 2);
+    var entryTop = hwRect ? hwRect.top : (brandRect ? brandRect.top : vh * 2);
     var brandCoverP = clamp01((vh - entryTop) / Math.max(1, vh));
-    var showcaseP = scRect ? clamp01(-scRect.top / Math.max(1, worksShowcaseEl.offsetHeight - vh)) : 0;
-    var brandNearOrVisible = scRect
-      ? (scRect.top < vh * 1.35 && scRect.bottom > -vh * 0.2 && showcaseP < 0.32)
+    var reelRunwaySpan = reelRunwayEl ? Math.max(1, reelRunwayEl.offsetHeight - vh) : 1;
+    var reelP = reelRect ? clamp01(-reelRect.top / reelRunwaySpan) : 0;
+    var brandNearOrVisible = reelRect
+      ? (reelRect.top < vh * 1.35 && reelRect.bottom > -vh * 0.2)
       : (brandRect ? (brandRect.top < vh * 1.35 && brandRect.bottom > -vh * 0.2) : false);
 
-    // Drive Shrink-to-Center & Sequential Featured Works on every frame!
-    if (hasShowcase && typeof updateShowcase === 'function') {
-      updateShowcase(showcaseP, vw, vh);
+    // Drive Shrink-to-Center Showreel + MadeInHaus Sticky Giant Title & Passing Cards on every frame!
+    if (hasHausWorks && typeof updateHausWorks === 'function') {
+      updateHausWorks(reelP, vw, vh);
     }
 
     // Header Auto-Contrast Across the ENTIRE Page:
-    // - Automatic difference blend ONLY while the full-screen looping reel fills the top edge (showcaseP < 0.05)
-    // - Crisp black ink as soon as the reel shrinks into the centered #f2f2f4 gallery (showcaseP >= 0.05) and across all light sections!
-    var brandAtHeader = scRect
-      ? (scRect.top <= 42 && scRect.bottom > 42 && showcaseP < 0.055)
+    // - Automatic difference blend ONLY while the full-screen looping reel fills the top edge (reelP < 0.08)
+    // - Crisp black ink as soon as the reel shrinks into the centered card over #f3f3ef!
+    var brandAtHeader = reelRect
+      ? (reelRect.top <= 42 && reelRect.bottom > 42 && reelP < 0.08)
       : (brandRect ? (brandRect.top <= 42 && brandRect.bottom > 42) : false);
-    var aboveBrand = scRect ? (scRect.top > 42) : (brandRect ? (brandRect.top > 42) : (rect.bottom > 34));
+    var aboveBrand = hwRect ? (hwRect.top > 42) : (brandRect ? (brandRect.top > 42) : (rect.bottom > 34));
     var onWhiteRunway = aboveBrand && isStageWhite && (pExpand < 0.55);
     var onLightSection = false;
     if (!aboveBrand && !brandAtHeader) {
@@ -1033,14 +1036,8 @@
     document.body.classList.toggle('is-on-white', onWhiteRunway || onLightSection);
     document.body.classList.toggle('is-diff-header', brandAtHeader);
 
-    // Run high-speed continuous Showreel loop whenever approaching or on Slide 0!
+    // Run continuous 35-cut Showreel loop whenever Card 1 is approaching or visible!
     setBrandLoopRunning(brandNearOrVisible);
-
-    // Smoothly flatten rounded top corners of the rising curtain as it arrives full-screen over the staircase
-    if (brandSheet && !hasShowcase) {
-      var rRad = 24 * (1 - smoothstep(0.55, 1.0, brandCoverP));
-      brandSheet.style.borderRadius = rRad > 0.2 ? (rRad.toFixed(1) + 'px ' + rRad.toFixed(1) + 'px 0 0') : '0px';
-    }
 
     if (reduceMotion) return;
 
@@ -1244,192 +1241,229 @@
   }
 
   /* ------------------------------------------------------------------------
-     5B. FROMANOTHER.LOVE SHRINK-TO-CENTER -> SEQUENTIAL FEATURED WORKS SHOWCASE
+     5B. MADEINHAUS.COM GIANT STICKY TITLE + PASSING ROUNDED CARDS SHOWCASE
+         (Identical vertical scroll experience on Desktop & Mobile!)
      ------------------------------------------------------------------------ */
-  var showcaseRunwayEl = document.getElementById('works');
-  var isShowcaseMode = !!(showcaseRunwayEl && showcaseRunwayEl.classList.contains('bj-showcase-runway'));
-  var updateShowcase = null;
+  var hausWorksRoot = document.getElementById('works');
+  var isHausMode = !!(hausWorksRoot && hausWorksRoot.classList.contains('bj-haus-works'));
+  var updateHausWorks = null;
   var syncShowcaseLang = null;
 
-  if (isShowcaseMode) {
-    var scFrameEl = document.getElementById('bj-sc-frame');
-    var scMediaStack = document.getElementById('bj-sc-media-stack');
-    var scTitlesWrap = document.getElementById('bj-sc-titles');
-    var scDiscEl = document.getElementById('bj-sc-disc');
-    var scThumbsEl = document.getElementById('bj-sc-thumbs');
-    var scCountEl = document.getElementById('bj-sc-count');
-    var scCtaEl = document.getElementById('bj-sc-cta');
-    var scPrevBtn = document.getElementById('bj-sc-prev');
-    var scNextBtn = document.getElementById('bj-sc-next');
+  if (isHausMode) {
+    var hausStickyEl = document.getElementById('bj-haus-sticky');
+    var hausSubEl = document.getElementById('bj-haus-sub');
+    var hausTitleEl = document.getElementById('bj-haus-title');
+    var hausCounterEl = document.getElementById('bj-haus-counter');
+    var hausReelFrameEl = document.getElementById('bj-sc-frame');
+    var hausTrackEl = document.getElementById('bj-haus-track');
+    var hausCursorEl = document.getElementById('bj-haus-cursor');
+    var hausCursorPillEl = document.getElementById('bj-haus-cursor-pill');
 
-    var featuredIds = ['crown-prince-facade', 'forma-studio', 'mavna-majlis', 'make-odd', 'villa-courtyard-pool', 'phvse-bsnslab'];
-    var featuredList = featuredIds.map(function (id) {
-      return PROJECTS.find(function (p) { return p.id === id; });
-    }).filter(Boolean);
-
-    var scTotal = 1 + featuredList.length; // 0 = Live Looping Showreel ("أعمال مختارة"), 1..6 = Flagship Projects
-    var scActiveIdx = -1;
-    var scMediaEls = [];
-    var scTitleEls = [];
-    var scThumbEls = [];
-
-    function buildShowcaseDOM() {
-      if (scMediaStack) {
-        scMediaStack.innerHTML = featuredList.map(function (p, i) {
-          return (
-            '<div class="bj-sc-media-item" data-sc-media="' + (i + 1) + '">' +
-              '<img src="' + asset(p.cover) + '" alt="' + p.titleAr + '" loading="eager" decoding="async" />' +
-            '</div>'
-          );
-        }).join('');
+    var HAUS_SLIDES = [
+      {
+        id: null,
+        subAr: 'عمارة · هويات · أنظمة ذكية',
+        subEn: 'Spaces · Identities · AI',
+        giantAr: 'أعمال<br/>مختارة',
+        giantEn: 'SELECTED<br/>WORKS',
+        pillAr: 'تصفح المشاريع ↓',
+        pillEn: 'EXPLORE WORKS ↓'
+      },
+      {
+        id: 'crown-prince-facade',
+        subAr: 'عمارة وواجهات',
+        subEn: 'Architecture & Facades',
+        giantAr: 'مسكن<br/>ولي العهد',
+        giantEn: 'CROWN<br/>PRINCE',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
+      },
+      {
+        id: 'forma-studio',
+        subAr: 'هويات وتغليف',
+        subEn: 'Brand Identity',
+        giantAr: 'استوديو<br/>فورما',
+        giantEn: 'FORMA<br/>STUDIO',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
+      },
+      {
+        id: 'mavna-majlis',
+        subAr: 'عمارة داخلية ومجلس',
+        subEn: 'Interior Architecture',
+        giantAr: 'فيلا<br/>مافنا',
+        giantEn: 'MAVNA<br/>VILLA',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
+      },
+      {
+        id: 'make-odd',
+        subAr: 'أنظمة ومواقع رقمية',
+        subEn: 'Digital Experience',
+        giantAr: 'ميك<br/>أود',
+        giantEn: 'MAKE<br/>+ ODD',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
+      },
+      {
+        id: 'villa-courtyard-pool',
+        subAr: 'عمارة وواجهات',
+        subEn: 'Residential Villa',
+        giantAr: 'فيلا<br/>الفناء',
+        giantEn: 'COURTYARD<br/>VILLA',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
+      },
+      {
+        id: 'phvse-bsnslab',
+        subAr: 'هويات جريئة و 3D',
+        subEn: 'Venture Brands',
+        giantAr: 'فيز ×<br/>بزنس لاب',
+        giantEn: 'PHVSE ×<br/>BSNS LAB',
+        pillAr: 'عرض المشروع ←',
+        pillEn: 'VIEW PROJECT →'
       }
+    ];
 
-      if (scTitlesWrap) {
-        var htmlTitles =
-          '<h2 id="bj-sc-main-title" class="bj-sc-title is-active" data-sc-title="0">' +
-            '<span class="t-ar">أعمال مختارة</span>' +
-            '<span class="t-en">Selected Works</span>' +
-          '</h2>';
-        featuredList.forEach(function (p, i) {
-          htmlTitles +=
-            '<h3 class="bj-sc-title" data-sc-title="' + (i + 1) + '">' +
-              '<span class="t-ar">' + p.titleAr + '</span>' +
-              '<span class="t-en">' + p.titleEn + '</span>' +
-            '</h3>';
-        });
-        scTitlesWrap.innerHTML = htmlTitles;
-      }
+    var hausTotal = HAUS_SLIDES.length;
+    var hausActiveIdx = 0;
+    var hausSwapTimer = 0;
+    var hausItemEls = [];
 
-      if (scThumbsEl) {
-        var thumbsHtml =
-          '<button type="button" class="bj-sc-thumb is-active" data-sc-jump="0" aria-label="أعمال مختارة">' +
-            '<img src="' + asset('assets/brand-reel/b_015.webp?v=brand3') + '" alt="" loading="lazy" decoding="async" />' +
-          '</button>';
-        featuredList.forEach(function (p, i) {
-          thumbsHtml +=
-            '<button type="button" class="bj-sc-thumb" data-sc-jump="' + (i + 1) + '" aria-label="' + p.titleAr + '">' +
-              '<img src="' + asset(p.cover) + '" alt="" loading="lazy" decoding="async" />' +
-            '</button>';
-        });
-        scThumbsEl.innerHTML = thumbsHtml;
-      }
-
-      scMediaEls = [brandCanvas].concat(Array.prototype.slice.call(scMediaStack ? scMediaStack.querySelectorAll('.bj-sc-media-item') : []));
-      scTitleEls = Array.prototype.slice.call(scTitlesWrap ? scTitlesWrap.querySelectorAll('.bj-sc-title') : []);
-      scThumbEls = Array.prototype.slice.call(scThumbsEl ? scThumbsEl.querySelectorAll('.bj-sc-thumb') : []);
-    }
-
-    function applyShowcaseIndex(idx, force) {
-      idx = Math.max(0, Math.min(scTotal - 1, idx));
-      if (idx === scActiveIdx && !force) return;
-      scActiveIdx = idx;
-
+    function renderHausCards() {
+      if (!hausTrackEl) return;
       var isAr = currentLang() === 'ar';
-      scMediaEls.forEach(function (el, i) { if (el) el.classList.toggle('is-active', i === idx); });
-      scTitleEls.forEach(function (el, i) { el.classList.toggle('is-active', i === idx); });
-      scThumbEls.forEach(function (el, i) {
-        el.classList.toggle('is-active', i === idx);
-        el.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-      });
+      var projMap = {};
+      PROJECTS.forEach(function (p) { projMap[p.id] = p; });
 
-      if (scCountEl) {
-        scCountEl.textContent = '0' + (idx + 1) + ' / 0' + scTotal;
-      }
+      hausTrackEl.innerHTML = HAUS_SLIDES.slice(1).map(function (s, i) {
+        var p = projMap[s.id];
+        if (!p) return '';
+        var slideNum = i + 1;
+        var label = isAr ? p.titleAr : p.titleEn;
+        var pill = isAr ? s.pillAr : s.pillEn;
+        return (
+          '<li class="bj-haus-item" data-haus-idx="' + slideNum + '">' +
+            '<button type="button" class="bj-haus-card" data-open-project="' + p.id + '" data-pill-ar="' + s.pillAr + '" data-pill-en="' + s.pillEn + '" aria-label="' + label + '">' +
+              '<img src="' + asset(p.cover) + '" alt="' + label + '" loading="lazy" decoding="async" />' +
+              '<span class="bj-haus-mob-pill">' + pill + '</span>' +
+            '</button>' +
+          '</li>'
+        );
+      }).join('');
 
-      if (scDiscEl) {
-        var tags = idx === 0
-          ? (isAr ? ['العمارة والواجهات', 'الهويات والتغليف', 'الأنظمة الذكية'] : ['Architecture & Facades', 'Brand Identities', 'AI Systems'])
-          : (isAr ? [featuredList[idx - 1].catAr].concat(featuredList[idx - 1].tagsAr || []) : [featuredList[idx - 1].catEn].concat(featuredList[idx - 1].tagsEn || []));
-        scDiscEl.innerHTML = tags.slice(0, 3).map(function (t) { return '<span>' + t + '</span>'; }).join('');
-      }
-
-      if (scCtaEl) {
-        scCtaEl.innerHTML = idx === 0
-          ? (isAr ? 'تصفح المشاريع ↓' : 'Scroll to Explore ↓')
-          : (isAr ? 'عرض تفاصيل المشروع ←' : 'View Project Details →');
-      }
+      hausItemEls = Array.prototype.slice.call(hausTrackEl.querySelectorAll('.bj-haus-item'));
     }
 
-    function scrollToShowcaseSlide(idx) {
-      idx = Math.max(0, Math.min(scTotal - 1, idx));
-      var vh = isTouchDevice ? lockedStickyH : window.innerHeight || 900;
-      var runway = Math.max(1, showcaseRunwayEl.offsetHeight - vh);
-      var baseTop = showcaseRunwayEl.getBoundingClientRect().top + window.scrollY;
-      var targetP = idx === 0 ? 0.19 : (0.25 + ((idx - 0.5) / featuredList.length) * 0.75);
-      window.scrollTo({ top: Math.round(baseTop + targetP * runway), behavior: reduceMotion ? 'instant' : 'smooth' });
+    function setHausBackdropText(idx) {
+      var s = HAUS_SLIDES[idx] || HAUS_SLIDES[0];
+      var isAr = currentLang() === 'ar';
+      if (hausSubEl) hausSubEl.textContent = isAr ? s.subAr : s.subEn;
+      if (hausTitleEl) hausTitleEl.innerHTML = isAr ? s.giantAr : s.giantEn;
+      if (hausCounterEl) hausCounterEl.textContent = '( ' + (idx + 1) + ' / ' + hausTotal + ' )';
     }
 
-    updateShowcase = function (p, vw, vh) {
-      var shrinkT = reduceMotion ? 1 : easeInOutCubic(clamp01(p / 0.16));
+    function switchHausIndex(nextIdx, immediate) {
+      nextIdx = Math.max(0, Math.min(hausTotal - 1, nextIdx));
+      if (nextIdx === hausActiveIdx && !immediate) return;
+      hausActiveIdx = nextIdx;
 
-      if (scFrameEl) {
-        var isDesk = vw >= 900;
-        var targetW = isDesk ? Math.min(vw * 0.43, 620) : Math.min(vw * 0.86, 460);
-        var targetH = isDesk ? Math.min(vh * 0.56, 470) : Math.min(vh * 0.39, 340);
-        var targetTop = isDesk ? ((vh - targetH) * 0.5) : Math.max(134, Math.round(vh * 0.19));
-        var targetBot = Math.max(0, vh - targetTop - targetH);
+      if (immediate || reduceMotion || !hausStickyEl) {
+        setHausBackdropText(nextIdx);
+        return;
+      }
 
+      clearTimeout(hausSwapTimer);
+      hausStickyEl.classList.add('is-swapping');
+      hausSwapTimer = setTimeout(function () {
+        setHausBackdropText(hausActiveIdx);
+        requestAnimationFrame(function () {
+          hausStickyEl.classList.remove('is-swapping');
+        });
+      }, 170);
+    }
+
+    updateHausWorks = function (reelP, vw, vh) {
+      // 1) Shrink Card 1 (Full-Screen Looping Showreel) smoothly into the EXACT madeinhaus.com card size & position!
+      var shrinkT = reduceMotion ? 1 : easeInOutCubic(clamp01(reelP / 0.82));
+      if (hausReelFrameEl) {
+        var isMob = vw < 768;
+        var targetW = vw >= 1024 ? Math.min(500, vw * 0.37) : (vw >= 768 ? Math.min(440, vw * 0.56) : Math.min(336, vw * 0.74));
+        var targetH = targetW * (2 / 3);
         var side = ((vw - targetW) * 0.5) * shrinkT;
-        var top = targetTop * shrinkT;
-        var bot = targetBot * shrinkT;
-        var rad = (isDesk ? 4 : 6) * shrinkT;
-
-        var clip = 'inset(' + top.toFixed(1) + 'px ' + side.toFixed(1) + 'px ' + bot.toFixed(1) + 'px ' + side.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
-        scFrameEl.style.clipPath = clip;
-        scFrameEl.style.webkitClipPath = clip;
-        scFrameEl.style.setProperty('--sc-w', targetW.toFixed(1) + 'px');
-        scFrameEl.style.setProperty('--sc-h', targetH.toFixed(1) + 'px');
-        scFrameEl.style.setProperty('--sc-top', targetTop.toFixed(1) + 'px');
-        scFrameEl.style.setProperty('--sc-rad', (isDesk ? 4 : 6) + 'px');
+        var targetTop = isMob ? (vh * 0.36) : (vh * 0.44);
+        var targetBot = Math.max(0, vh - targetTop - targetH);
+        var topPx = targetTop * shrinkT;
+        var botPx = targetBot * shrinkT;
+        var rad = 12 * shrinkT;
+        var clip = 'inset(' + topPx.toFixed(1) + 'px ' + side.toFixed(1) + 'px ' + botPx.toFixed(1) + 'px ' + side.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
+        hausReelFrameEl.style.clipPath = clip;
+        hausReelFrameEl.style.webkitClipPath = clip;
       }
 
-      if (brandSheet) {
-        brandSheet.classList.toggle('is-chrome-in', shrinkT > 0.52);
+      // 2) Detect which vertically passing card is approaching/occupying center (exact madeinhaus.com trigger!)
+      var chosen = 0;
+      for (var i = 0; i < hausItemEls.length; i++) {
+        var ir = hausItemEls[i].getBoundingClientRect();
+        if (ir.top < vh * 0.74) {
+          chosen = i + 1;
+        }
       }
-
-      var idx = 0;
-      if (p >= 0.25) {
-        idx = Math.min(scTotal - 1, 1 + Math.floor(((p - 0.25) / 0.75) * featuredList.length));
-      }
-      applyShowcaseIndex(idx, false);
+      switchHausIndex(chosen, false);
     };
 
     syncShowcaseLang = function () {
-      applyShowcaseIndex(Math.max(0, scActiveIdx), true);
+      renderHausCards();
+      setHausBackdropText(hausActiveIdx);
     };
 
-    buildShowcaseDOM();
-    applyShowcaseIndex(0, true);
+    renderHausCards();
+    setHausBackdropText(0);
 
-    if (scThumbsEl) {
-      scThumbsEl.addEventListener('click', function (ev) {
-        var btn = ev.target.closest('[data-sc-jump]');
-        if (!btn) return;
-        scrollToShowcaseSlide(parseInt(btn.getAttribute('data-sc-jump'), 10));
+    // Clicking the shrunk showreel card smoothly scrolls down to Card 2 (first flagship project!)
+    if (hausReelFrameEl) {
+      hausReelFrameEl.addEventListener('click', function () {
+        if (hausItemEls[0]) {
+          hausItemEls[0].scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'center' });
+        }
       });
     }
 
-    if (scPrevBtn) scPrevBtn.addEventListener('click', function () { scrollToShowcaseSlide(scActiveIdx - 1); });
-    if (scNextBtn) scNextBtn.addEventListener('click', function () { scrollToShowcaseSlide(scActiveIdx + 1); });
-
-    function handleShowcaseOpen() {
-      if (scActiveIdx <= 0) {
-        scrollToShowcaseSlide(1);
-      } else if (featuredList[scActiveIdx - 1]) {
-        openDrawer(featuredList[scActiveIdx - 1].id);
-      }
-    }
-
-    if (scCtaEl) scCtaEl.addEventListener('click', handleShowcaseOpen);
-    if (scFrameEl) scFrameEl.addEventListener('click', handleShowcaseOpen);
-
-    // Clicking nav "الأعمال" jumps straight to the settled centered "أعمال مختارة" frame!
+    // Nav "الأعمال" jumps straight to the settled shrunk "أعمال مختارة" frame!
     document.querySelectorAll('a[href="#works"]').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         ev.preventDefault();
-        scrollToShowcaseSlide(0);
+        var reelEl = document.getElementById('bj-haus-reel-runway');
+        if (!reelEl) return;
+        var vh = isTouchDevice ? lockedStickyH : window.innerHeight || 900;
+        var baseTop = reelEl.getBoundingClientRect().top + window.scrollY;
+        var span = Math.max(1, reelEl.offsetHeight - vh);
+        window.scrollTo({ top: Math.round(baseTop + span * 0.85), behavior: reduceMotion ? 'instant' : 'smooth' });
       });
     });
+
+    // Desktop Floating White Pill Cursor over .bj-haus-card (Exact madeinhaus.com!)
+    if (hausCursorEl && hausCursorPillEl && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var hcX = -200, hcY = -200;
+      var hcShow = false;
+      window.addEventListener('pointermove', function (ev) {
+        hcX = ev.clientX;
+        hcY = ev.clientY;
+        var card = ev.target && ev.target.closest ? ev.target.closest('.bj-haus-card') : null;
+        if (card) {
+          var isAr = currentLang() === 'ar';
+          hausCursorPillEl.textContent = card.getAttribute(isAr ? 'data-pill-ar' : 'data-pill-en') || (isAr ? 'عرض المشروع ←' : 'VIEW PROJECT →');
+          if (!hcShow) {
+            hcShow = true;
+            hausCursorEl.classList.add('is-visible');
+          }
+          hausCursorEl.style.transform = 'translate3d(' + hcX.toFixed(0) + 'px, ' + hcY.toFixed(0) + 'px, 0)';
+        } else if (hcShow) {
+          hcShow = false;
+          hausCursorEl.classList.remove('is-visible');
+        }
+      }, { passive: true });
+    }
   }
 
   /* ------------------------------------------------------------------------

@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="./assets/brand-reel/b_000.webp?v=brand3" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="./assets/brand-reel-mob/b_000.webp?v=brand3" media="(max-width: 767px)" />
   <link rel="preload" as="image" href="./assets/logos/bahaa-jaha-wordmark-master.svg" />
-  <link rel="stylesheet" href="./site.css?v=v2026_tbp30" />
+  <link rel="stylesheet" href="./site.css?v=v2026_tbp31" />
 </head>
 <body>
 
@@ -187,62 +187,50 @@
          ===================================================================== -->
     <div class="bj-cover-sheet" id="bj-cover-sheet">
 
-      <!-- 2. FULL-SCREEN LOOPING REEL -> SHRINK-TO-CENTER -> FROMANOTHER.LOVE FEATURED WORKS SHOWCASE -->
-      <section class="bj-showcase-runway" id="works" data-surface="light" aria-labelledby="bj-sc-main-title">
-        <div class="bj-sc-sticky" id="bj-brand-sheet">
-          <!-- Top/Left Index Rail (01 / 07 — أعمال مختارة) -->
-          <div class="bj-sc-meta-rail" id="bj-sc-meta-rail">
-            <span class="bj-sc-count" id="bj-sc-count" dir="ltr">01 / 07</span>
-            <span class="bj-sc-rule" aria-hidden="true"></span>
-            <span class="bj-sc-kicker">
+      <!-- 2. FULL-SCREEN LOOPING REEL -> SHRINK-TO-CENTER -> MADEINHAUS.COM GIANT TITLE + PASSING CARDS SHOWCASE (IDENTICAL DESKTOP & MOBILE!) -->
+      <section class="bj-haus-works" id="works" data-surface="light" aria-labelledby="bj-haus-title">
+        <!-- Sticky Backdrop Layer (z-index: 2 — stays pinned BEHIND the shrinking showreel & all 6 vertically passing project cards!) -->
+        <div class="bj-haus-sticky" id="bj-haus-sticky" aria-live="polite">
+          <div class="bj-haus-stage">
+            <div class="bj-haus-sub-mask">
+              <p class="bj-haus-sub" id="bj-haus-sub">
+                <span class="t-ar">عمارة · هويات · أنظمة ذكية</span>
+                <span class="t-en">Spaces · Identities · AI</span>
+              </p>
+            </div>
+            <h2 class="bj-haus-giant" id="bj-haus-title">
               <span class="t-ar">أعمال مختارة</span>
-              <span class="t-en">Selected Works</span>
-            </span>
+              <span class="t-en">SELECTED WORKS</span>
+            </h2>
           </div>
 
-          <!-- Center Stage Media Frame (Starts 100vw x 100vh Full Screen -> Shrinks via clip-path into Centered 4:3 Gallery Frame!) -->
-          <div class="bj-sc-frame-wrap" id="bj-sc-frame">
-            <!-- Slide 0: Live 35-Cut V3-Tight36 Infinite Looping Showreel -->
-            <canvas
-              id="bj-brand-canvas"
-              class="bj-brand-canvas bj-sc-slide is-active"
-              data-sc-media="0"
-              role="img"
-              aria-label="عرض سريع متكرر لأعمال بهاء جاها"
-            ></canvas>
-            <!-- Slides 1..6: Populated dynamically by site.js from flagship PROJECTS -->
-            <div class="bj-sc-media-stack" id="bj-sc-media-stack"></div>
-          </div>
+          <div class="bj-haus-counter" id="bj-haus-counter" dir="ltr">( 1 / 7 )</div>
+        </div>
 
-          <!-- Overlapping Color-Inverting Titles Layer (Exact fromanother.love mix-blend-mode: difference!) -->
-          <div class="bj-sc-titles-layer" id="bj-sc-titles-layer">
-            <div class="bj-sc-titles" id="bj-sc-titles">
-              <h2 id="bj-sc-main-title" class="bj-sc-title is-active" data-sc-title="0">
-                <span class="t-ar">أعمال مختارة</span>
-                <span class="t-en">Selected Works</span>
-              </h2>
+        <!-- Card 1: Full-Screen Looping Showreel -> Shrinks into Centered MadeInHaus Card -> Scrolls Upward Naturally! -->
+        <div class="bj-haus-reel-runway" id="bj-haus-reel-runway">
+          <div class="bj-haus-reel-sticky" id="bj-brand-sheet">
+            <div class="bj-haus-reel-frame" id="bj-sc-frame">
+              <canvas
+                id="bj-brand-canvas"
+                class="bj-brand-canvas"
+                role="img"
+                aria-label="عرض سريع متكرر لأعمال بهاء جاها"
+              ></canvas>
+              <span class="bj-haus-mob-pill">
+                <span class="t-ar">تصفح المشاريع ↓</span>
+                <span class="t-en">EXPLORE WORKS ↓</span>
+              </span>
             </div>
           </div>
+        </div>
 
-          <!-- Opposite Side: Disciplines Stack (Exact fromanother.love right column) -->
-          <div class="bj-sc-disc-wrap" id="bj-sc-disc-wrap">
-            <div class="bj-sc-disc" id="bj-sc-disc"></div>
-          </div>
+        <!-- Cards 2..7: Vertically Scrolling Rounded Project Cards Passing Dead-Center In Front of Giant Monumental Titles! -->
+        <ul class="bj-haus-track" id="bj-haus-track" aria-label="الأعمال المختارة"></ul>
 
-          <!-- Far Edge: Clickable Mini-Thumbnail Rail + Sliding Active Indicator -->
-          <div class="bj-sc-thumbs-wrap" id="bj-sc-thumbs-wrap">
-            <div class="bj-sc-thumbs" id="bj-sc-thumbs" role="tablist" aria-label="الأعمال المختارة"></div>
-          </div>
-
-          <!-- Bottom Center Action Bar (with Mobile Prev/Next controls) -->
-          <div class="bj-sc-bottom" id="bj-sc-bottom">
-            <button type="button" class="bj-sc-arrow" id="bj-sc-prev" aria-label="المشروع السابق">→</button>
-            <button type="button" class="bj-sc-cta" id="bj-sc-cta">
-              <span class="t-ar">تصفح المشاريع ↓</span>
-              <span class="t-en">Scroll to Explore ↓</span>
-            </button>
-            <button type="button" class="bj-sc-arrow" id="bj-sc-next" aria-label="المشروع التالي">←</button>
-          </div>
+        <!-- Desktop Hover Pill Cursor (Exact madeinhaus.com white bordered pill!) -->
+        <div class="bj-haus-cursor" id="bj-haus-cursor" aria-hidden="true">
+          <span class="bj-haus-cursor-pill" id="bj-haus-cursor-pill">عرض المشروع</span>
         </div>
       </section>
 
@@ -475,6 +463,6 @@
     </div>
   </aside>
 
-  <script src="./site.js?v=v2026_tbp30" defer></script>
+  <script src="./site.js?v=v2026_tbp31" defer></script>
 </body>
 </html>
