@@ -1,0 +1,562 @@
+/* ==========================================================================
+   BAHAA JAHA — 2026 PORTFOLIO HERO (EXACT JONHOWELL.COM SWISS ARCHITECTURE)
+   Pure #000000 void · Iridescent Vinyl Figurine · Muted 2026 + Crisp Portfolio
+   ========================================================================== */
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./assets/fonts/IBMPlexSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('./assets/fonts/IBMPlexSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('./assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('./assets/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('./assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000000;
+  --ink: #e5e5e5;
+  --ink-white: #ffffff;
+  --ink-hover: #737373;
+  --ink-muted: rgba(112, 112, 112, 0.52);
+  --ink-name: rgba(255, 255, 255, 0.34);
+  --accent: #c8b89a;
+  --spark: #d9381e;
+  --ease-ui: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-en: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-en);
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+html[data-lang="ar"] body {
+  font-family: var(--font-ar);
+}
+
+html[data-lang="en"] .t-ar {
+  display: none !important;
+}
+
+html[data-lang="ar"] .t-en {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.jh-page {
+  width: 100%;
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   FIXED TOP SWISS NAVBAR (80px HEIGHT, MAX 1200px CONTAINER)
+   ========================================================================== */
+.jh-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #000000;
+  height: 80px;
+}
+
+.jh-nav-inner {
+  width: 100%;
+  max-width: 1264px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.jh-nav-left {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.jh-mark-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  transition: opacity 200ms var(--ease-ui);
+}
+
+.jh-mark-link:hover {
+  opacity: 0.72;
+}
+
+.jh-mark-svg {
+  display: block;
+}
+
+.jh-nav-identity {
+  justify-self: center;
+}
+
+.jh-nav-name {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink-name);
+  letter-spacing: -0.01em;
+  transition: color 200ms var(--ease-ui);
+}
+
+html[data-lang="ar"] .jh-nav-name {
+  letter-spacing: 0;
+}
+
+.jh-nav-name:hover {
+  color: var(--ink);
+}
+
+.jh-nav-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 36px;
+}
+
+.jh-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.jh-link {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  transition: color 200ms var(--ease-ui);
+}
+
+html[data-lang="ar"] .jh-link {
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+.jh-link:hover {
+  color: var(--ink-hover);
+}
+
+.jh-lang-btn {
+  color: rgba(229, 229, 229, 0.62);
+}
+
+.jh-lang-btn:hover {
+  color: var(--ink-white);
+}
+
+/* Iconic Interactive Mouse-Tracking Blinking Eyes (exact 16x16 sclera + 7x7 pupil) */
+.jh-eyes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  direction: ltr;
+}
+
+.jh-eye {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: height 95ms ease-in-out;
+}
+
+.jh-eyes.is-blinking .jh-eye {
+  height: 1.5px;
+}
+
+.jh-pupil {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #000000;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.jh-mob-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.jh-mob-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* Minimal Mobile Menu */
+.jh-mob-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000000;
+  padding: 28px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-ui), visibility 0s linear 260ms;
+}
+
+.jh-mob-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 260ms var(--ease-ui), visibility 0s linear 0s;
+}
+
+.jh-mob-close {
+  align-self: flex-end;
+  font-size: 15px;
+  color: var(--ink-hover);
+  padding: 8px 4px;
+}
+
+.jh-mob-links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jh-mob-link {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-align: start;
+}
+
+html[data-lang="ar"] .jh-mob-link {
+  letter-spacing: 0;
+}
+
+.jh-mob-lang {
+  margin-top: 12px;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.jh-mob-foot {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+html[data-lang="ar"] .jh-mob-foot {
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   HERO — EXACT JONHOWELL.COM 100SVH FLEX STAGE
+   ========================================================================== */
+.jh-hero {
+  width: 100%;
+  max-width: 1264px;
+  height: 100svh;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: 88px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: #000000;
+}
+
+/* Center Collectible Figurine Stage (flex: 1 0 0, uncropped) */
+.jh-stage {
+  flex: 1 0 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1100px;
+}
+
+.jh-figure-box {
+  position: relative;
+  height: 100%;
+  max-height: min(670px, 71svh);
+  aspect-ratio: 816 / 1552;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.jh-figure-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000000;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 50% 50%, #000 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 94% at 50% 50%, #000 84%, transparent 100%);
+}
+
+/* Bottom Hero Anchor Row (Exact jonhowell.com: Feed ↓  |  2026   Portfolio) */
+.jh-title-bar {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.jh-feed-link {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  padding-bottom: 10px;
+  transition: color 200ms var(--ease-ui);
+}
+
+.jh-feed-link:hover {
+  color: var(--ink-hover);
+}
+
+.jh-title-cluster {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(32px, 7.5vw, 118px);
+}
+
+.jh-year {
+  font-family: var(--font-en);
+  font-size: 80px;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+.jh-portfolio-title {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 80px;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+html[data-lang="ar"] .jh-portfolio-title {
+  font-family: var(--font-ar);
+  font-size: 72px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Clean entrance appear motion (Framer-style crisp settle) */
+[data-appear] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 640ms var(--ease-expo), transform 680ms var(--ease-expo);
+}
+
+body.is-ready [data-appear="1"] { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 40ms; }
+body.is-ready [data-appear="2"] { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 130ms; }
+body.is-ready [data-appear="3"] { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 190ms; }
+body.is-ready [data-appear="4"] { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 250ms; }
+
+/* ==========================================================================
+   RESPONSIVE — TABLET (810-1199px) & MOBILE (<= 809px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .jh-year,
+  .jh-portfolio-title {
+    font-size: 64px;
+  }
+
+  html[data-lang="ar"] .jh-portfolio-title {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 809px) {
+  .jh-nav-wrap {
+    height: 68px;
+  }
+
+  .jh-nav-inner {
+    padding: 0 20px;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+  }
+
+  .jh-nav-identity {
+    justify-self: start;
+    padding-inline-start: 6px;
+  }
+
+  .jh-nav-name {
+    font-size: 14px;
+  }
+
+  .jh-links {
+    display: none;
+  }
+
+  .jh-nav-right {
+    gap: 14px;
+  }
+
+  .jh-mob-toggle {
+    display: inline-flex;
+  }
+
+  .jh-hero {
+    padding: 76px 20px 26px;
+    gap: 16px;
+  }
+
+  .jh-figure-box {
+    max-height: min(500px, 62svh);
+  }
+
+  .jh-title-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .jh-feed-link {
+    font-size: 14px;
+    padding-bottom: 0;
+  }
+
+  .jh-title-cluster {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .jh-year,
+  .jh-portfolio-title {
+    font-size: 44px;
+  }
+
+  html[data-lang="ar"] .jh-portfolio-title {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jh-figure-float,
+  .jh-figure-sheen::before {
+    animation: none !important;
+  }
+
+  [data-appear] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
