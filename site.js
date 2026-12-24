@@ -481,6 +481,8 @@
   // [0.212 .. 0.268]: Cinema Exposure Bloom (3D Figurine shrinks & blurs away -> white light floods screen -> manifesto appears)
   // [0.268 .. 1.000]: Exact onlines.com.ar Word Reveal -> thirdandgrove Portal -> 300-Frame Full-HD MAVNA Walkthrough
   var darkHeroEl = document.getElementById('bj-dark-hero');
+  var heroScrimEl = darkHeroEl ? darkHeroEl.querySelector('.bj-cinema-scrim') : null;
+  var heroAuraEl = document.getElementById('bj-studio-aura');
   var bloomEl = document.getElementById('bj-exposure-bloom');
   var quoteBlock = document.getElementById('manifesto');
   var quoteSticky = document.getElementById('bj-quote-sticky');
@@ -896,22 +898,26 @@
     if (spinStage && !reduceMotion) {
       var dollyIn = 0.95 + 0.08 * easeOutCubic(clamp01(hP / 0.24)); // 0.95 -> 1.03 as logo docks
       var breath = Math.sin(pSpin * Math.PI * 2) * 0.01;
-      var tShrink = smoothstep(0.0, 0.42, tB); // Figurine shrinks into depth & dissolves cleanly inside pure #000000 BEFORE background melts!
-      var figScale = (dollyIn + breath) * (1.0 - 0.30 * easeInOutCubic(tShrink));
-      var figBlur = easeInOutCubic(tShrink) * 24.0;
-      var figOp = 1.0 - smoothstep(0.08, 0.39, tB);
+      var tShrink = smoothstep(0.0, 0.36, tB); // Figurine, scrim & aura vanish completely inside pure #000000 BEFORE background melts!
+      var figScale = (dollyIn + breath) * (1.0 - 0.28 * easeInOutCubic(tShrink));
+      var figBlur = easeInOutCubic(tShrink) * 22.0;
+      var figOp = 1.0 - smoothstep(0.05, 0.34, tB);
 
       spinStage.style.transform = 'scale(' + figScale.toFixed(4) + ')';
       spinStage.style.filter = figBlur > 0.2 ? ('blur(' + figBlur.toFixed(1) + 'px)') : 'none';
       spinStage.style.opacity = figOp.toFixed(3);
+      if (heroScrimEl) heroScrimEl.style.opacity = figOp.toFixed(3);
+      if (heroAuraEl) heroAuraEl.style.opacity = figOp.toFixed(3);
     }
 
-    // Exact madeinhaus.com time-based liquid color melt: single discrete threshold swap -> CSS 0.8s ease-in-out!
-    // Never freezes in muddy gray if user pauses scroll; melts background, header & logo in 100% unison!
-    var isStageWhite = tB >= 0.38;
+    // Velvet perceptual S-curve color melt (0.75s cubic-bezier(0.76,0,0.24,1)) — sweeps cleanly #000 -> #FFF with ZERO scrim split & ZERO text flash!
+    var isStageWhite = tB >= 0.36;
     html.style.setProperty('--cinema-bg', isStageWhite ? '#ffffff' : '#000000');
     if (darkHeroEl) {
       darkHeroEl.classList.toggle('is-stage-white', isStageWhite);
+    }
+    if (quoteBlock) {
+      quoteBlock.classList.toggle('is-stage-white', isStageWhite);
     }
 
     // 3) 4 MONUMENTAL SINGLE-LINE STATEMENTS (ALL 4 DISSOLVE SOFTLY BEFORE FACE!)
@@ -1040,23 +1046,18 @@
       }
     });
 
-    // Manifesto arrival -> luminous difference blend as portal glides behind -> fade as full screen opens
+    // Manifesto arrival (gated cleanly by isStageWhite + 440ms CSS delay so ghost text NEVER flashes light-on-gray!)
     if (quoteContent) {
-      var textArrive = smoothstep(0.45, 0.82, tB);
       var blendActive = mP >= 0.282 && pExpand < 0.85;
       quoteContent.classList.toggle('is-blend-diff', blendActive);
 
       var textOut = smoothstep(0.15, 0.82, pExpand);
-      var textOp = textArrive * (1.0 - textOut);
-      var arrBlur = (1.0 - textArrive) * 10.0;
-      var scIn = 0.96 + 0.04 * easeOutCubic(textArrive);
+      var textOp = isStageWhite ? (1.0 - textOut) : 0;
       var scOut = 1.0 - 0.04 * textOut;
 
       quoteContent.style.opacity = textOp.toFixed(3);
-      quoteContent.style.filter = arrBlur > 0.2 ? ('blur(' + arrBlur.toFixed(1) + 'px)') : 'none';
-      quoteContent.style.transform = (textArrive < 0.999 || textOut > 0.005)
-        ? ('scale(' + (scIn * scOut).toFixed(4) + ')')
-        : 'none';
+      quoteContent.style.filter = 'none';
+      quoteContent.style.transform = textOut > 0.005 ? ('scale(' + scOut.toFixed(4) + ')') : 'none';
     }
 
     // SINGLE CONTINUOUS NONSTOP PORTAL GLIDE (ZERO TWO-STEP PAUSE!)
@@ -1097,7 +1098,7 @@
     }
 
     if (quoteDots) {
-      var dotsOp = smoothstep(0.45, 0.78, tB) * (1.0 - smoothstep(0.18, 0.72, pExpand));
+      var dotsOp = isStageWhite ? (1.0 - smoothstep(0.18, 0.72, pExpand)) : 0;
       quoteDots.style.opacity = dotsOp.toFixed(2);
     }
 
