@@ -3176,7 +3176,7 @@ html[data-lang="en"] .bj-book-h1 {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(86px, 11.5vh, 122px) 20px 0;
+  padding: clamp(74px, 9.5vh, 102px) 20px 0;
   text-align: center;
   pointer-events: none;
   overflow: hidden;
@@ -3188,7 +3188,7 @@ html[data-lang="en"] .bj-book-h1 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.2vh, 14px);
+  gap: clamp(6px, 0.9vh, 12px);
   width: 100%;
   max-width: 1380px;
 }
@@ -3200,17 +3200,17 @@ html[data-lang="en"] .bj-book-h1 {
 
 .bj-haus-sub {
   margin: 0;
-  font-size: clamp(16px, 1.5vw, 21px);
+  font-size: clamp(14.5px, 1.35vw, 19px);
   line-height: 1.25;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: rgba(22, 22, 24, 0.72);
+  color: rgba(22, 22, 24, 0.68);
   transition: opacity 320ms cubic-bezier(0.23, 1, 0.32, 1), transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .bj-haus-giant {
   margin: 0;
-  font-size: clamp(48px, 6.6vw, 94px);
+  font-size: clamp(42px, 5.5vw, 80px);
   line-height: 0.98;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -3221,22 +3221,22 @@ html[data-lang="en"] .bj-book-h1 {
 }
 
 html[data-lang="ar"] .bj-haus-giant {
-  font-size: clamp(46px, 6.2vw, 88px);
-  line-height: 1.08;
+  font-size: clamp(40px, 5.2vw, 76px);
+  line-height: 1.06;
   letter-spacing: -0.015em;
 }
 
 @media (max-width: 767px) {
   .bj-haus-sticky {
-    padding-top: 14vh;
+    padding-top: 10.5vh;
   }
   .bj-haus-sub {
-    font-size: 17px;
+    font-size: 15px;
   }
   .bj-haus-giant,
   html[data-lang="ar"] .bj-haus-giant {
-    font-size: clamp(48px, 14.5vw, 66px);
-    line-height: 1.06;
+    font-size: clamp(38px, 11.4vw, 50px);
+    line-height: 1.05;
   }
 }
 
@@ -3315,28 +3315,28 @@ html[data-lang="ar"] .bj-haus-giant {
 }
 
 .bj-haus-item {
-  height: 100vh;
+  height: 104vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 44vh 20px 0;
+  padding: 36vh 20px 0;
 }
 
 @media (max-width: 767px) {
   .bj-haus-item {
-    height: 82vh;
+    height: 92vh;
     justify-content: flex-start;
-    padding-top: 36vh;
+    padding-top: 31vh;
   }
 }
 
 .bj-haus-card {
   position: relative;
   display: block;
-  width: min(500px, 37vw);
-  aspect-ratio: 3 / 2;
-  border-radius: 12px;
+  width: min(680px, 48vw);
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
   overflow: hidden;
   background: #1a1a1d;
   cursor: pointer;
@@ -3346,14 +3346,15 @@ html[data-lang="ar"] .bj-haus-giant {
 
 @media (max-width: 1023px) {
   .bj-haus-card {
-    width: min(440px, 56vw);
+    width: min(580px, 68vw);
   }
 }
 
 @media (max-width: 767px) {
   .bj-haus-card {
-    width: min(336px, 74vw);
-    border-radius: 12px;
+    width: min(336px, 82vw);
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
   }
 }
 

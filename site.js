@@ -1384,18 +1384,18 @@
     }
 
     updateHausWorks = function (reelP, vw, vh) {
-      // 1) Shrink Card 1 (Full-Screen Looping Showreel) smoothly into the EXACT madeinhaus.com card size & position!
+      // 1) Shrink Card 1 (Full-Screen Looping Showreel) into Wide 16:10 Cinema (Desktop) / Tall 4:5 Poster (Mobile)!
       var shrinkT = reduceMotion ? 1 : easeInOutCubic(clamp01(reelP / 0.82));
       if (hausReelFrameEl) {
         var isMob = vw < 768;
-        var targetW = vw >= 1024 ? Math.min(500, vw * 0.37) : (vw >= 768 ? Math.min(440, vw * 0.56) : Math.min(336, vw * 0.74));
-        var targetH = targetW * (2 / 3);
+        var targetW = vw >= 1024 ? Math.min(680, vw * 0.48) : (vw >= 768 ? Math.min(580, vw * 0.68) : Math.min(336, vw * 0.82));
+        var targetH = isMob ? (targetW * (5 / 4)) : (targetW * (10 / 16));
         var side = ((vw - targetW) * 0.5) * shrinkT;
-        var targetTop = isMob ? (vh * 0.36) : (vh * 0.44);
+        var targetTop = isMob ? (vh * 0.31) : (vh * 0.36);
         var targetBot = Math.max(0, vh - targetTop - targetH);
         var topPx = targetTop * shrinkT;
         var botPx = targetBot * shrinkT;
-        var rad = 12 * shrinkT;
+        var rad = 14 * shrinkT;
         var clip = 'inset(' + topPx.toFixed(1) + 'px ' + side.toFixed(1) + 'px ' + botPx.toFixed(1) + 'px ' + side.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
         hausReelFrameEl.style.clipPath = clip;
         hausReelFrameEl.style.webkitClipPath = clip;
