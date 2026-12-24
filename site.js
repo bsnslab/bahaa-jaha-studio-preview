@@ -310,7 +310,8 @@
       main: { ar: 'بهاء جاها — المكان · الهوية · الأنظمة الذكية', en: 'Bahaa Jaha — Spaces · Identities · AI Systems' },
       developers: { ar: 'بهاء جاها للمطورين العقاريين — واجهات وفلل وهويات تبيع قبل الحفر', en: 'Bahaa Jaha for Developers — Architecture & Brands That Sell Off-Plan' },
       brands: { ar: 'بهاء جاها للمشاريع التجارية — هويات ومكان يرفع قيمة براندك', en: 'Bahaa Jaha for Brands — Bold Identities & Commercial Spaces' },
-      partners: { ar: 'بهاء جاها لشركاء العقار والهندسة — ذراعك الإبداعي والتقني', en: 'Bahaa Jaha for Partners — Creative, 3D & AI Execution Arm' }
+      partners: { ar: 'بهاء جاها لشركاء العقار والهندسة — ذراعك الإبداعي والتقني', en: 'Bahaa Jaha for Partners — Creative, 3D & AI Execution Arm' },
+      book: { ar: 'بهاء جاها — احجز استشارة مجانية', en: 'Bahaa Jaha — Book a Free Consultation' }
     };
     var tm = titleMap[crmRoute] || titleMap.main;
     document.title = next === 'ar' ? tm.ar : tm.en;
@@ -320,6 +321,7 @@
     renderWorks(activeFilter);
     renderHeroStrip();
     syncClosingWhatsApp();
+    if (typeof syncBookerLang === 'function') syncBookerLang();
     if (callbackInput) {
       callbackInput.setAttribute(
         'placeholder',
@@ -1483,6 +1485,362 @@
         : 'Request saved! Tap once to confirm instantly via WhatsApp: <a href="' + buildWaUrl(msg) + '" target="_blank" rel="noopener noreferrer" style="color:#d9381e;font-weight:600;text-decoration:underline;">Send on WhatsApp →</a>';
       callbackInput.value = '';
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     9B. CAL.COM-STYLE INTERACTIVE FREE CONSULTATION SCHEDULER (/book/)
+     ------------------------------------------------------------------------ */
+  var bookerEl = document.getElementById('bj-booker');
+  var syncBookerLang = null;
+
+  if (bookerEl) {
+    var calMonthEl = document.getElementById('bj-cal-month');
+    var calPrevBtn = document.getElementById('bj-cal-prev');
+    var calNextBtn = document.getElementById('bj-cal-next');
+    var calWeekdaysEl = document.getElementById('bj-cal-weekdays');
+    var calDaysEl = document.getElementById('bj-cal-days');
+    var calDayLabelEl = document.getElementById('bj-cal-day-label');
+    var calSlotsEl = document.getElementById('bj-cal-slots');
+    var calTzSel = document.getElementById('bj-cal-tz');
+    var calFmtBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cal-fmt]'));
+    var calChosenBox = document.getElementById('bj-cal-chosen-box');
+    var calSummaryTz = document.getElementById('bj-cal-summary-tz');
+    var calForm = document.getElementById('bj-cal-form');
+    var bkNameEl = document.getElementById('bj-bk-name');
+    var bkPhoneEl = document.getElementById('bj-bk-phone');
+    var bkNotesEl = document.getElementById('bj-bk-notes');
+    var bkErrEl = document.getElementById('bj-cal-err');
+    var bkBackBtn = document.getElementById('bj-bk-back');
+    var bkTrackBtns = Array.prototype.slice.call(document.querySelectorAll('[data-bk-track]'));
+    var doneSummaryEl = document.getElementById('bj-cal-done-summary');
+    var doneWaEl = document.getElementById('bj-done-wa');
+    var doneGcalEl = document.getElementById('bj-done-gcal');
+    var doneIcsBtn = document.getElementById('bj-done-ics');
+    var doneResetBtn = document.getElementById('bj-done-reset');
+
+    var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var WDAYS_SHORT_AR = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+    var WDAYS_SHORT_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    var WDAYS_FULL_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var WDAYS_FULL_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    // Standard Riyadh working consultation slots (hours in GMT+3, minutes)
+    var BASE_SLOTS_AST = [
+      [11, 0], [11, 30], [13, 0], [14, 0], [16, 0], [17, 0], [19, 0], [20, 0], [21, 0]
+    ];
+
+    var todayRaw = new Date();
+    var todayMid = new Date(todayRaw.getFullYear(), todayRaw.getMonth(), todayRaw.getDate());
+
+    function isDayAvailable(d) {
+      if (d < todayMid) return false;
+      if (d.getDay() === 5) return false; // Friday off (Saudi weekend)
+      return true;
+    }
+
+    function firstAvailableFrom(start) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      for (var i = 0; i < 30; i++) {
+        if (isDayAvailable(d)) return d;
+        d.setDate(d.getDate() + 1);
+      }
+      return d;
+    }
+
+    var bkSelectedDate = firstAvailableFrom(todayMid);
+    var bkViewYear = bkSelectedDate.getFullYear();
+    var bkViewMonth = bkSelectedDate.getMonth();
+    var bkFmt = '12';
+    var bkSelectedSlot = null; // [hourAST, minAST]
+    var bkLastConfirmed = null;
+
+    var urlTrack = (new URLSearchParams(window.location.search).get('track') || '').toLowerCase();
+    var bkTrack = SCOPE_COPY[urlTrack] ? urlTrack : 'full';
+
+    function syncBkTracks() {
+      bkTrackBtns.forEach(function (b) {
+        var on = b.getAttribute('data-bk-track') === bkTrack;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    bkTrackBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        bkTrack = b.getAttribute('data-bk-track') || 'full';
+        syncBkTracks();
+      });
+    });
+    syncBkTracks();
+
+    function getTzOffset() {
+      if (!calTzSel) return 3;
+      var opt = calTzSel.options[calTzSel.selectedIndex];
+      return opt ? parseFloat(opt.getAttribute('data-offset') || '3') : 3;
+    }
+
+    function getTzLabel() {
+      if (!calTzSel) return 'Asia/Riyadh (GMT+3)';
+      var opt = calTzSel.options[calTzSel.selectedIndex];
+      return opt ? opt.textContent : 'Asia/Riyadh (GMT+3)';
+    }
+
+    function formatClock(hourAST, minAST, addMins) {
+      var offsetDiff = getTzOffset() - 3;
+      var total = (hourAST + offsetDiff) * 60 + minAST + (addMins || 0);
+      total = ((total % 1440) + 1440) % 1440;
+      var h = Math.floor(total / 60);
+      var m = total % 60;
+      var mm = (m < 10 ? '0' : '') + m;
+      if (bkFmt === '24') {
+        return (h < 10 ? '0' : '') + h + ':' + mm;
+      }
+      var ampm = h >= 12 ? 'pm' : 'am';
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      return h12 + ':' + mm + ampm;
+    }
+
+    function formatDayHeader(d, isAr) {
+      if (isAr) {
+        return WDAYS_FULL_AR[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_AR[d.getMonth()];
+      }
+      var n = d.getDate();
+      var suf = (n % 10 === 1 && n !== 11) ? 'st' : (n % 10 === 2 && n !== 12) ? 'nd' : (n % 10 === 3 && n !== 13) ? 'rd' : 'th';
+      return WDAYS_FULL_EN[d.getDay()] + ' ' + n + suf;
+    }
+
+    function formatFullDate(d, isAr) {
+      if (isAr) {
+        return WDAYS_FULL_AR[d.getDay()] + '، ' + d.getDate() + ' ' + MONTHS_AR[d.getMonth()] + ' ' + d.getFullYear();
+      }
+      return WDAYS_FULL_EN[d.getDay()] + ', ' + MONTHS_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    }
+
+    function renderBooker() {
+      var isAr = currentLang() === 'ar';
+      if (calMonthEl) {
+        calMonthEl.innerHTML = (isAr ? MONTHS_AR[bkViewMonth] : MONTHS_EN[bkViewMonth]) + '<span>' + bkViewYear + '</span>';
+      }
+      if (calPrevBtn) {
+        var atMin = (bkViewYear === todayMid.getFullYear() && bkViewMonth === todayMid.getMonth());
+        calPrevBtn.disabled = atMin;
+      }
+      if (calNextBtn) {
+        var maxD = new Date(todayMid.getFullYear(), todayMid.getMonth() + 3, 1);
+        calNextBtn.disabled = (bkViewYear > maxD.getFullYear() || (bkViewYear === maxD.getFullYear() && bkViewMonth >= maxD.getMonth()));
+      }
+      if (calWeekdaysEl) {
+        var wds = isAr ? WDAYS_SHORT_AR : WDAYS_SHORT_EN;
+        calWeekdaysEl.innerHTML = wds.map(function (w) { return '<span>' + w + '</span>'; }).join('');
+      }
+      if (calDaysEl) {
+        var firstDow = new Date(bkViewYear, bkViewMonth, 1).getDay();
+        var daysInMonth = new Date(bkViewYear, bkViewMonth + 1, 0).getDate();
+        var cells = [];
+        for (var e = 0; e < firstDow; e++) cells.push('<span></span>');
+        for (var day = 1; day <= daysInMonth; day++) {
+          var dt = new Date(bkViewYear, bkViewMonth, day);
+          var avail = isDayAvailable(dt);
+          var isToday = dt.getTime() === todayMid.getTime();
+          var isSel = dt.getTime() === bkSelectedDate.getTime();
+          var cls = 'bj-cal-day' + (avail ? ' is-avail' : '') + (isToday ? ' is-today' : '') + (isSel ? ' is-selected' : '');
+          cells.push(
+            '<button type="button" class="' + cls + '" data-cal-day="' + day + '"' + (avail ? '' : ' disabled') + '>' + day + '</button>'
+          );
+        }
+        calDaysEl.innerHTML = cells.join('');
+      }
+      if (calDayLabelEl) {
+        calDayLabelEl.textContent = formatDayHeader(bkSelectedDate, isAr);
+      }
+      if (calSlotsEl) {
+        calSlotsEl.innerHTML = BASE_SLOTS_AST.map(function (sl, i) {
+          return (
+            '<button type="button" class="bj-cal-slot-btn" data-slot-idx="' + i + '">' +
+              '<span class="bj-cal-slot-dot" aria-hidden="true"></span>' +
+              '<span>' + formatClock(sl[0], sl[1], 0) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+      if (bkNameEl) bkNameEl.placeholder = isAr ? 'محمد العتيبي' : 'Alex Mercer';
+      if (bkNotesEl) bkNotesEl.placeholder = isAr ? 'اكتب فكرة مختصرة عن المشروع أو المدينة أو الموعد المستهدف...' : 'Share a quick note about your project, city, or target launch...';
+      if (bkSelectedSlot && calChosenBox) {
+        var range = formatClock(bkSelectedSlot[0], bkSelectedSlot[1], 0) + ' – ' + formatClock(bkSelectedSlot[0], bkSelectedSlot[1], 15);
+        calChosenBox.innerHTML =
+          '<span>' + formatFullDate(bkSelectedDate, isAr) + '</span>' +
+          '<span dir="ltr">' + range + '</span>';
+      }
+      if (calSummaryTz) calSummaryTz.textContent = getTzLabel();
+    }
+
+    syncBookerLang = renderBooker;
+
+    if (calDaysEl) {
+      calDaysEl.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-cal-day]');
+        if (!btn || btn.disabled) return;
+        var day = parseInt(btn.getAttribute('data-cal-day'), 10);
+        bkSelectedDate = new Date(bkViewYear, bkViewMonth, day);
+        renderBooker();
+      });
+    }
+
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener('click', function () {
+        var d = new Date(bkViewYear, bkViewMonth - 1, 1);
+        bkViewYear = d.getFullYear();
+        bkViewMonth = d.getMonth();
+        renderBooker();
+      });
+    }
+
+    if (calNextBtn) {
+      calNextBtn.addEventListener('click', function () {
+        var d = new Date(bkViewYear, bkViewMonth + 1, 1);
+        bkViewYear = d.getFullYear();
+        bkViewMonth = d.getMonth();
+        renderBooker();
+      });
+    }
+
+    calFmtBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        bkFmt = btn.getAttribute('data-cal-fmt') || '12';
+        calFmtBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        renderBooker();
+      });
+    });
+
+    if (calTzSel) {
+      calTzSel.addEventListener('change', renderBooker);
+    }
+
+    if (calSlotsEl) {
+      calSlotsEl.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-slot-idx]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-slot-idx'), 10);
+        bkSelectedSlot = BASE_SLOTS_AST[idx];
+        bookerEl.setAttribute('data-step', 'form');
+        if (bkErrEl) bkErrEl.textContent = '';
+        renderBooker();
+        if (bkNameEl) bkNameEl.focus();
+      });
+    }
+
+    if (bkBackBtn) {
+      bkBackBtn.addEventListener('click', function () {
+        bookerEl.setAttribute('data-step', 'pick');
+      });
+    }
+
+    function toUtcStamp(dateObj, hourAST, minAST, addMins) {
+      var utcMs = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), hourAST - 3, minAST + (addMins || 0), 0);
+      var u = new Date(utcMs);
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      return '' + u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()) + 'T' + pad(u.getUTCHours()) + pad(u.getUTCMinutes()) + '00Z';
+    }
+
+    if (calForm) {
+      calForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var isAr = currentLang() === 'ar';
+        var name = (bkNameEl && bkNameEl.value || '').trim();
+        var phone = (bkPhoneEl && bkPhoneEl.value || '').trim();
+        var notes = (bkNotesEl && bkNotesEl.value || '').trim();
+
+        if (name.length < 2) {
+          if (bkErrEl) bkErrEl.textContent = isAr ? 'فضلاً اكتب اسمك الكامل.' : 'Please enter your name.';
+          if (bkNameEl) bkNameEl.focus();
+          return;
+        }
+        if (phone.length < 7) {
+          if (bkErrEl) bkErrEl.textContent = isAr ? 'فضلاً اكتب رقم جوال صحيح للتواصل وتأكيد الرابط.' : 'Please enter a valid WhatsApp / phone number.';
+          if (bkPhoneEl) bkPhoneEl.focus();
+          return;
+        }
+        if (bkErrEl) bkErrEl.textContent = '';
+
+        var sc = SCOPE_COPY[bkTrack] || SCOPE_COPY.full;
+        var slot = bkSelectedSlot || BASE_SLOTS_AST[0];
+        var dateTxt = formatFullDate(bkSelectedDate, isAr);
+        var timeRange = formatClock(slot[0], slot[1], 0) + ' – ' + formatClock(slot[0], slot[1], 15);
+        var tzLbl = getTzLabel();
+        var startUtc = toUtcStamp(bkSelectedDate, slot[0], slot[1], 0);
+        var endUtc = toUtcStamp(bkSelectedDate, slot[0], slot[1], 15);
+
+        bkLastConfirmed = { name: name, phone: phone, notes: notes, track: sc, dateTxt: dateTxt, timeRange: timeRange, tzLbl: tzLbl, startUtc: startUtc, endUtc: endUtc };
+
+        try {
+          var saved = JSON.parse(localStorage.getItem('bj_consultations') || '[]');
+          saved.push({ name: name, phone: phone, track: bkTrack, date: dateTxt, time: timeRange, tz: tzLbl, notes: notes, ts: new Date().toISOString() });
+          localStorage.setItem('bj_consultations', JSON.stringify(saved));
+        } catch (e) {}
+
+        var waMsg = isAr
+          ? 'السلام عليكم بهاء، حجزت استشارة مجانية (15 دقيقة) عبر موقعك:\n• التاريخ: ' + dateTxt + '\n• الوقت: ' + timeRange + ' (' + tzLbl + ')\n• المسار: ' + sc.ar + '\n• الاسم: ' + name + '\n• الجوال: ' + phone + (notes ? '\n• نبذة: ' + notes : '')
+          : 'Hi Bahaa, I booked a free 15-min consultation via your website:\n• Date: ' + dateTxt + '\n• Time: ' + timeRange + ' (' + tzLbl + ')\n• Track: ' + sc.en + '\n• Name: ' + name + '\n• Phone: ' + phone + (notes ? '\n• Notes: ' + notes : '');
+
+        if (doneWaEl) doneWaEl.setAttribute('href', buildWaUrl(waMsg));
+
+        var gcalTitle = isAr ? 'استشارة مجانية — بهاء جاها' : 'Free Consultation — Bahaa Jaha';
+        var gcalDetails = (isAr ? 'مسار المشروع: ' + sc.ar : 'Project Track: ' + sc.en) + (notes ? '\n' + notes : '') + '\nWhatsApp: +966 58 270 7520';
+        var gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent(gcalTitle) +
+          '&dates=' + startUtc + '/' + endUtc +
+          '&details=' + encodeURIComponent(gcalDetails) +
+          '&location=' + encodeURIComponent('Google Meet');
+        if (doneGcalEl) doneGcalEl.setAttribute('href', gcalUrl);
+
+        if (doneSummaryEl) {
+          doneSummaryEl.innerHTML =
+            '<div class="bj-cal-done-row"><span>' + (isAr ? 'التاريخ' : 'Date') + '</span><strong>' + dateTxt + '</strong></div>' +
+            '<div class="bj-cal-done-row"><span>' + (isAr ? 'الوقت' : 'Time') + '</span><strong dir="ltr">' + timeRange + ' · ' + tzLbl + '</strong></div>' +
+            '<div class="bj-cal-done-row"><span>' + (isAr ? 'المسار' : 'Track') + '</span><strong>' + (isAr ? sc.ar : sc.en) + '</strong></div>' +
+            '<div class="bj-cal-done-row"><span>' + (isAr ? 'الاسم' : 'Name') + '</span><strong>' + name + '</strong></div>';
+        }
+
+        bookerEl.setAttribute('data-step', 'done');
+      });
+    }
+
+    if (doneIcsBtn) {
+      doneIcsBtn.addEventListener('click', function () {
+        if (!bkLastConfirmed) return;
+        var b = bkLastConfirmed;
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Bahaa Jaha//Consultation//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:' + b.startUtc,
+          'DTEND:' + b.endUtc,
+          'SUMMARY:Free Consultation — Bahaa Jaha',
+          'DESCRIPTION:15-min consultation (' + b.track.en + ') · WhatsApp +966 58 270 7520',
+          'LOCATION:Google Meet',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'bahaa-jaha-consultation.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }
+
+    if (doneResetBtn) {
+      doneResetBtn.addEventListener('click', function () {
+        bookerEl.setAttribute('data-step', 'pick');
+      });
+    }
+
+    renderBooker();
   }
 
   /* ------------------------------------------------------------------------
