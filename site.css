@@ -1751,19 +1751,31 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
 }
 
 /* ==========================================================================
-   5. AUTOPILOT-INSPIRED FULL-BLEED CINEMATIC WORLD FOOTER
+   5. AUTOPILOT-INSPIRED SCROLL-DRIVEN CINEMATIC WORLD FOOTER
+      Standing on the travertine overlook -> smoothly sits down & crosses legs at 100% scroll!
    ========================================================================== */
 .bj-footer--world {
   position: relative;
   z-index: 2;
-  min-height: clamp(780px, 108svh, 1140px);
+  height: 225vh;
   background: #000000;
   color: #f2f2f4;
+  padding: 0;
+}
+
+.bj-ft-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background: #000000;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 0 0 32px;
   overflow: hidden;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 .bj-ft-world-media {
@@ -1774,14 +1786,15 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
   pointer-events: none;
 }
 
+.bj-ft-world-canvas,
 .bj-ft-world-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  transform: scale(1.06);
+  transform: scale(1.04);
   will-change: transform;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   display: block;
 }
 
@@ -1906,11 +1919,13 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
 
 @media (max-width: 639px) {
   .bj-footer--world {
-    min-height: 100svh;
+    height: 200vh;
+  }
+  .bj-ft-sticky {
     padding: 0 0 26px;
   }
-  .bj-ft-world-img {
-    object-position: 52% 36%;
+  .bj-ft-world-canvas {
+    transform: none;
   }
   .bj-ft-bar {
     flex-direction: column;

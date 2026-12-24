@@ -1845,10 +1845,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. AUTOPILOT-STYLE FULL-BLEED CINEMATIC WORLD FOOTER (MOUSE + SCROLL PARALLAX)
+     9. SCROLL-DRIVEN STANDING -> SITTING CINEMATIC WORLD FOOTER (84 WEBP FRAMES)
+        - Starts standing beside the brushed-steel chair as footer enters
+        - Smoothly turns, steps back, sits down & crosses legs by 100% bottom scroll!
+        - Desktop hover parallax + mobile dynamic horizontal tracking (zero jitter!)
      ------------------------------------------------------------------------ */
   var footEl = document.getElementById('bj-footer');
-  var footWorldImg = document.getElementById('bj-ft-world-img');
+  var footSticky = document.getElementById('bj-ft-sticky');
+  var footCanvas = document.getElementById('bj-ft-canvas');
   var backTopBtn = document.getElementById('bj-back-top');
 
   if (backTopBtn) {
@@ -1858,44 +1862,184 @@
     });
   }
 
-  if (footEl && footWorldImg && !reduceMotion) {
-    var fwX = 0;
-    var fwY = 0;
-    var fwScrollY = 0;
+  if (footEl && footCanvas) {
+    var FT_COUNT = 84;
+    var ftFrames = new Array(FT_COUNT);
+    var ftPreloadStarted = false;
+    var ftDrawnIdx = -1;
+    var ftCurrentIdx = reduceMotion ? (FT_COUNT - 1) : 0;
+    var ftSmoothP = reduceMotion ? 1 : -1;
+    var ftRaf = 0;
+    var ftLastW = window.innerWidth || 1440;
+    var ftLockedH = (footSticky && footSticky.offsetHeight) || window.innerHeight || 900;
+    var ftHoverX = 0;
+    var ftHoverY = 0;
 
-    function applyFootParallax() {
-      footWorldImg.style.transform =
-        'translate3d(' + fwX.toFixed(1) + 'px, ' + (fwY + fwScrollY).toFixed(1) + 'px, 0) scale(1.06)';
+    function ftPad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function ftUrl(idx) { return asset('assets/footer-sit/s_' + ftPad2(idx) + '.webp?v=sit1'); }
+
+    function resizeFootCanvas() {
+      var dpr = Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2);
+      var rect = (footSticky || footEl).getBoundingClientRect();
+      var w = Math.max(320, Math.round(rect.width || window.innerWidth || 1440));
+      var h = Math.max(320, Math.round(isTouchDevice ? ftLockedH : (rect.height || window.innerHeight || 900)));
+      if (footCanvas.width !== Math.round(w * dpr) || footCanvas.height !== Math.round(h * dpr)) {
+        footCanvas.width = Math.round(w * dpr);
+        footCanvas.height = Math.round(h * dpr);
+        ftDrawnIdx = -1;
+      }
     }
 
-    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    function findNearestFootImg(idx) {
+      var img = ftFrames[idx];
+      if (img && img.complete && img.naturalWidth) return img;
+      for (var d = 1; d < FT_COUNT; d++) {
+        var bwd = ftFrames[idx - d];
+        if (bwd && bwd.complete && bwd.naturalWidth) return bwd;
+        var fwd = ftFrames[idx + d];
+        if (fwd && fwd.complete && fwd.naturalWidth) return fwd;
+      }
+      return null;
+    }
+
+    function drawFootFrame(idx, prog) {
+      idx = Math.max(0, Math.min(FT_COUNT - 1, idx));
+      ftCurrentIdx = idx;
+      var img = findNearestFootImg(idx);
+      if (!img) return;
+      if (idx === ftDrawnIdx && !isTouchDevice) return;
+
+      var ctx = footCanvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
+
+      var w = footCanvas.width;
+      var h = footCanvas.height;
+      var sw = img.naturalWidth;
+      var sh = img.naturalHeight;
+      var scale = Math.max(w / sw, h / sh);
+      var dw = sw * scale;
+      var dh = sh * scale;
+
+      var tall = h > w;
+      // On portrait mobile (390px): track smoothly from 59% (standing profile centered) -> 51.5% (seated + crossed sneaker fully in frame)!
+      var fx = tall ? (0.59 - 0.075 * clamp01(prog || 0)) : 0.50;
+      var fy = tall ? 0.42 : 0.45;
+      var x = Math.min(0, Math.max(w - dw, w * 0.5 - dw * fx));
+      var y = Math.min(0, Math.max(h - dh, h * 0.5 - dh * fy));
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, sw, sh, x, y, dw, dh);
+      ftDrawnIdx = idx;
+    }
+
+    function preloadFootFrames() {
+      if (ftPreloadStarted) return;
+      ftPreloadStarted = true;
+
+      function loadOne(idx) {
+        if (ftFrames[idx]) return;
+        var im = new Image();
+        im.decoding = 'async';
+        im.onload = function () {
+          if (ftDrawnIdx < 0 || ftCurrentIdx === idx) {
+            ftDrawnIdx = -1;
+            drawFootFrame(ftCurrentIdx, Math.max(0, ftSmoothP));
+          }
+        };
+        im.src = ftUrl(idx);
+        ftFrames[idx] = im;
+      }
+
+      // First & last frames immediately, then keyframes every 6, then every 2, then all 84
+      loadOne(0);
+      loadOne(FT_COUNT - 1);
+      for (var a = 6; a < FT_COUNT; a += 6) loadOne(a);
+
+      setTimeout(function () {
+        for (var b = 2; b < FT_COUNT; b += 2) loadOne(b);
+      }, 220);
+
+      setTimeout(function () {
+        var cursor = 1;
+        function chunk() {
+          var end = Math.min(FT_COUNT, cursor + 14);
+          for (var c = cursor; c < end; c++) loadOne(c);
+          cursor = end;
+          if (cursor < FT_COUNT) setTimeout(chunk, 55);
+        }
+        chunk();
+      }, 520);
+    }
+
+    function tickFoot() {
+      ftRaf = 0;
+      var vh = isTouchDevice ? ftLockedH : ((footSticky && footSticky.offsetHeight) || window.innerHeight || 900);
+      var r = footEl.getBoundingClientRect();
+
+      // Start preloading well before the user reaches the footer so all 84 frames are ready!
+      if (r.top < vh * 2.6) preloadFootFrames();
+
+      // Scrub smoothly from r.top = 0.25*vh (standing) -> bottom of page r.bottom = vh (seated legs crossed!)
+      var startTop = vh * 0.25;
+      var endTop = -(footEl.offsetHeight - vh);
+      var targetP = reduceMotion ? 1 : clamp01((startTop - r.top) / Math.max(1, startTop - endTop));
+
+      if (ftSmoothP < 0 || reduceMotion || isTouchDevice) {
+        ftSmoothP = targetP;
+      } else {
+        var diff = targetP - ftSmoothP;
+        if (Math.abs(diff) < 0.0004) {
+          ftSmoothP = targetP;
+        } else {
+          ftSmoothP += diff * 0.26;
+          ftRaf = requestAnimationFrame(tickFoot);
+        }
+      }
+
+      if (r.top < vh * 1.4 && r.bottom > -vh * 0.2) {
+        var idx = Math.round(ftSmoothP * (FT_COUNT - 1));
+        drawFootFrame(idx, ftSmoothP);
+      }
+    }
+
+    function onFootScroll() {
+      if (!ftRaf) ftRaf = requestAnimationFrame(tickFoot);
+    }
+
+    if (!reduceMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
       footEl.addEventListener('mousemove', function (e) {
         var r = footEl.getBoundingClientRect();
         var nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
         var ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
-        fwX = -nx * 18;
-        fwY = -ny * 10;
-        applyFootParallax();
+        ftHoverX = -nx * 14;
+        ftHoverY = -ny * 8;
+        footCanvas.style.transform = 'translate3d(' + ftHoverX.toFixed(1) + 'px, ' + ftHoverY.toFixed(1) + 'px, 0) scale(1.04)';
       }, { passive: true });
 
       footEl.addEventListener('mouseleave', function () {
-        fwX = 0;
-        fwY = 0;
-        applyFootParallax();
+        ftHoverX = 0;
+        ftHoverY = 0;
+        footCanvas.style.transform = 'translate3d(0px, 0px, 0) scale(1.04)';
       });
     }
 
-    if (!isTouchDevice) {
-      window.addEventListener('scroll', function () {
-        var r = footEl.getBoundingClientRect();
-        var vh = window.innerHeight || 900;
-        if (r.top < vh && r.bottom > 0) {
-          var prog = clamp01((vh - r.top) / Math.max(1, vh + r.height));
-          fwScrollY = (prog - 0.5) * -32;
-          applyFootParallax();
-        }
-      }, { passive: true });
-    }
+    resizeFootCanvas();
+    window.addEventListener('scroll', onFootScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      var cw = window.innerWidth || 1440;
+      if (isTouchDevice && Math.abs(cw - ftLastW) < 4) return;
+      ftLastW = cw;
+      ftLockedH = (footSticky && footSticky.offsetHeight) || window.innerHeight || 900;
+      resizeFootCanvas();
+      onFootScroll();
+    }, { passive: true });
+
+    // Kick off gentle initial frame load on subpages (/book/, /developers/) where footer is closer
+    if (crmRoute !== 'main') preloadFootFrames();
+    tickFoot();
   }
 
   /* ------------------------------------------------------------------------
