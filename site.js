@@ -501,8 +501,8 @@
   var walkDrawnIdx = -1;
   var walkCurrentIdx = 0;
 
-  var BRAND_COUNT = 105;
-  var BRAND_FPS = 26; // High-speed punchy looping showreel (~4.0s per full loop across all curated brands!)
+  var BRAND_COUNT = 35;
+  var BRAND_FPS = 3.0; // Exact 0.333s/cut cadence of V3-Tight36-WebsiteLoop (35 cuts = 11.67s seamless infinite loop!)
   var brandMode = (window.innerHeight > window.innerWidth) ? 'mob' : 'desk';
   var brandFrames = { desk: new Array(BRAND_COUNT), mob: new Array(BRAND_COUNT) };
   var brandPreloaded = { desk: false, mob: false };
@@ -528,7 +528,7 @@
   function pad3(n) { return n < 10 ? '00' + n : n < 100 ? '0' + n : '' + n; }
   function walkUrl(idx) { return asset('assets/mavna-walk/w_' + pad3(idx) + '.webp?v=walk2'); }
   function brandUrl(mode, idx) {
-    return asset((mode === 'mob' ? 'assets/brand-reel-mob/b_' : 'assets/brand-reel/b_') + pad3(idx) + '.webp?v=brand2');
+    return asset((mode === 'mob' ? 'assets/brand-reel-mob/b_' : 'assets/brand-reel/b_') + pad3(idx) + '.webp?v=brand3');
   }
   function easeInOutSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * clamp01(t)); }
 
