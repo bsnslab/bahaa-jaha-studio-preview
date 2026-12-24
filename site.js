@@ -1259,7 +1259,7 @@
           '<div class="bj-work-body">' +
             '<div class="bj-work-top">' +
               '<h3 class="bj-work-title">' + title + '</h3>' +
-              '<span class="bj-work-arrow" aria-hidden="true">' + arrow + '</span>' +
+              '<span class="bj-arrow-pill" aria-hidden="true">' + arrow + '</span>' +
             '</div>' +
             '<span class="bj-work-type">' + cat + '</span>' +
           '</div>' +
