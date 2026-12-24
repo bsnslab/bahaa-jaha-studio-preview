@@ -1921,8 +1921,8 @@
       var dh = sh * scale;
 
       var tall = h > w;
-      // On portrait mobile (390px): track smoothly from 59% (standing profile centered) -> 51.5% (seated + crossed sneaker fully in frame)!
-      var fx = tall ? (0.59 - 0.075 * clamp01(prog || 0)) : 0.50;
+      // On portrait mobile: track smoothly from 60% (standing) -> 53.5% (seated with crossed sneaker inside frame!)
+      var fx = tall ? (0.60 - 0.065 * clamp01(prog || 0)) : 0.50;
       var fy = tall ? 0.42 : 0.45;
       var x = Math.min(0, Math.max(w - dw, w * 0.5 - dw * fx));
       var y = Math.min(0, Math.max(h - dh, h * 0.5 - dh * fy));
@@ -1982,9 +1982,11 @@
       // Start preloading well before the user reaches the footer so all 84 frames are ready!
       if (r.top < vh * 2.6) preloadFootFrames();
 
-      // Scrub smoothly from r.top = 0.25*vh (standing) -> bottom of page r.bottom = vh (seated legs crossed!)
-      var startTop = vh * 0.25;
-      var endTop = -(footEl.offsetHeight - vh);
+      // Start sitting the instant footer enters from bottom (r.top = 96% vh)
+      // and FINISH sitting + crossing legs just BEFORE footer fills 100% of screen (r.top = 6% vh)!
+      // Zero extra sticky scroll length — when footer fills screen, he is already seated & settled!
+      var startTop = vh * 0.96;
+      var endTop = vh * 0.06;
       var targetP = reduceMotion ? 1 : clamp01((startTop - r.top) / Math.max(1, startTop - endTop));
 
       if (ftSmoothP < 0 || reduceMotion || isTouchDevice) {

@@ -1757,16 +1757,17 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
 .bj-footer--world {
   position: relative;
   z-index: 2;
-  height: 225vh;
+  height: 100vh;
+  min-height: 680px;
   background: #000000;
   color: #f2f2f4;
   padding: 0;
+  overflow: hidden;
 }
 
 .bj-ft-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  position: relative;
+  height: 100%;
   width: 100%;
   background: #000000;
   display: flex;
@@ -1919,7 +1920,8 @@ html[data-lang="en"] .bj-pill-btn:hover .bj-pill-arr {
 
 @media (max-width: 639px) {
   .bj-footer--world {
-    height: 200vh;
+    height: 100svh;
+    min-height: 600px;
   }
   .bj-ft-sticky {
     padding: 0 0 26px;
