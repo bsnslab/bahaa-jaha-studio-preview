@@ -20,394 +20,1020 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. CURATED FLAGSHIP REAL PROJECTS (10 APPROVED WORKS — ZERO WEAK LINKS)
+     1. CURATED FLAGSHIP REAL PROJECTS (10 APPROVED WORKS — FULL EDITORIAL CASE STUDIES)
+        Powered by authentic approved Brand Briefs, Official Vector Logos & MAVNA Monograph
      ------------------------------------------------------------------------ */
   var PROJECTS = [
     {
       id: 'arch-athar',
       cat: 'arch',
-      statusAr: 'عمارة وتصميم داخلي · فيلا خاصة',
-      statusEn: 'Architecture & Interior · Private Villa',
+      track: 'arch',
+      theme: {
+        bg: '#f6f2ea', surface: '#ece5d9', ink: '#15120f',
+        muted: 'rgba(21,18,15,0.62)', line: 'rgba(21,18,15,0.12)',
+        accent: '#9b7348', accentInk: '#ffffff', barBg: 'rgba(246,242,234,0.9)'
+      },
+      statusAr: 'عمارة وتصميم داخلي · سكن خاص',
+      statusEn: 'Architecture & Interior · Private Residence',
       catAr: 'عمارة وتصميم داخلي',
       catEn: 'Architecture & Interiors',
       titleAr: 'فيلا أثر (ATHAR)',
-      titleEn: 'ATHAR Courtyard Villa',
-      hookAr: 'عمارة حجرية هادئة تلتف حول فناء الزيتون ومجلس مزدوج الارتفاع يقرأ ضوء الشمس.',
-      hookEn: 'Warm travertine courtyard architecture anchored by a sunlit double-height Saudi majlis.',
-      challengeAr: 'تصميم فيلا عائلية بخصوصية سعودية كاملة من الشارع دون أن تنغلق من الداخل على الضوء والطبيعة.',
-      challengeEn: 'Creating full street privacy for a Saudi family residence while opening every room to natural light and greenery.',
-      solutionAr: 'كتلة ترافرتين دافئة، عتبة مدخل مدروسة، مشربيات تصفّي الشمس، ومجلس داخلي مفتوح بصرياً على الفناء.',
-      solutionEn: 'Monolithic travertine massing, calibrated threshold framing, perforated mashrabiya screens, and a courtyard-linked majlis.',
-      deliverablesAr: 'التصميم المعماري والواجهات · التصميم الداخلي للمجلس والصالات · لقطات 4K خارجية وداخلية',
-      deliverablesEn: 'Full villa architecture · Majlis & lounge interior design · 4K exterior & interior visualization',
-      tagsAr: ['فيلا فناء', 'تصميم داخلي', 'ترافرتين'],
-      tagsEn: ['Courtyard Villa', 'Interior Design', 'Travertine'],
+      titleEn: 'ATHAR Residence',
+      hookAr: 'واجهة تحفظ خصوصية البيت، ومدخل غائر يجعل الوصول إليه لحظة مستقلة عن الشارع.',
+      hookEn: 'A private street frontage gives way to a recessed entrance, setting arrival apart from the street.',
+      manifestoAr: '«في قلبه فناء مفتوح على السماء حول شجرة زيتون، تلتف حوله الصالة والمجلس.»',
+      manifestoEn: '“At its heart, a courtyard open to the sky around an olive tree, with the living room and majlis gathered round it.”',
+      essayAr: 'بيت من طابقين في كتلة واحدة من الترافرتين بلون العسل، يقف خلف جدار حجري هادئ وبوابة من شرائح البرونز. نوافذه ضيقة وعميقة، تعلو كلّاً منها شاشة برونزية بشبكة مربعات دقيقة تحفظ الداخل وتُسقط الضوء نقاطاً على الأرض، ليعيش البيت بين هدوء الحجر ودفء الظل طوال اليوم.',
+      essayEn: 'A two-storey house in a single volume of honey travertine, set behind a quiet stone wall and a gate of bronze slats. Its windows are narrow and deep, each crowned by a bronze screen in a fine square grid that keeps the rooms private and lets light fall in points across the floor.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Typology', vAr: 'سكن خاص · فيلا فناء', vEn: 'Private Courtyard Residence' },
+        { kAr: 'البرنامج الفراغي', kEn: 'Programme', vAr: 'مجلس، صالة عائلية، فناء داخلي', vEn: 'Majlis, family living room, inner courtyard' },
+        { kAr: 'الخامات الرئيسية', kEn: 'Materials', vAr: 'ترافرتين عسلي، برونز، بلوط، كتان', vEn: 'Honey travertine, bronze, oak, linen' },
+        { kAr: 'نطاق العمل', kEn: 'Scope', vAr: 'التصميم المعماري · الداخل · الإخراج البصري', vEn: 'Architecture · Interiors · 4K Visualization' }
+      ],
+      dnaLabelAr: 'لوحة الخامات والضوء',
+      dnaLabelEn: 'Material & Light Palette',
+      swatches: [
+        { nameAr: 'ترافرتين عسلي', nameEn: 'Honey Travertine', hex: '#D6C2A3' },
+        { nameAr: 'برونز مؤكسد', nameEn: 'Aged Bronze', hex: '#5A4331' },
+        { nameAr: 'بلوط دافئ', nameEn: 'Warm Oak', hex: '#9E7852' },
+        { nameAr: 'كتان طبيعي', nameEn: 'Raw Linen', hex: '#EDE6D9' }
+      ],
+      typeSpecAr: 'العمارة والضوء: فتحات عميقة + مشربيات برونزية مربعة',
+      typeSpecEn: 'Light Grammar: Deep reveals + fine bronze grid screens',
+      pillars: [
+        { n: '01', tAr: 'خصوصية الشارع', tEn: 'Street Privacy', dAr: 'واجهة صمّاء هادئة تفصل الداخل عن الضجيج.', dEn: 'Quiet stone wall separating home from street.' },
+        { n: '02', tAr: 'فناء السماء', tEn: 'Sky Courtyard', dAr: 'شجرة زيتون في قلب البيت توحّد الصالة والمجلس.', dEn: 'Central olive courtyard linking living and majlis.' },
+        { n: '03', tAr: 'هندسة الظل', tEn: 'Shaded Daylight', dAr: 'شاشات برونزية تصفّي شمس العصر إلى نقوش دافئة.', dEn: 'Bronze screens filtering harsh sun into calm patterns.' }
+      ],
+      tagsAr: ['فيلا فناء', 'تصميم داخلي', 'ترافرتين وبرونز', 'إخراج 4K'],
+      tagsEn: ['Courtyard Villa', 'Interior Design', 'Travertine & Bronze', '4K Renders'],
       cover: 'assets/works/p05-athar/cover.webp',
+      coverCapAr: 'الباب إطاراً للشارع — عتبة المدخل الغائر',
+      coverCapEn: 'The door frames the street — recessed entry threshold',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'الكتلة الخارجية ولحظة الوصول',
+          tEn: 'Exterior Massing & Arrival',
+          noteAr: 'تكوين حجري هادئ يقرأ ظل الأشجار وحركة الشمس في آخر النهار.',
+          noteEn: 'A calm travertine volume calibrated for acacia shadow and late-afternoon sun.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p05-athar/g_01.webp', capAr: 'البيت من الشارع في آخر الشمس', capEn: 'The house from the street in the last sun' }] },
+            { type: 'pair', items: [
+              { src: 'assets/works/p05-athar/g_05.webp', capAr: 'الوصول نحو المدخل الغائر', capEn: 'Arrival toward the recessed threshold' },
+              { src: 'assets/works/p05-athar/g_06.webp', capAr: 'ظل الأكاسيا على الحجر الجيري', capEn: 'Acacia shadow across honey travertine' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'الداخل: المجلس وصالة الضوء',
+          tEn: 'Interiors: The Majlis & Living Room',
+          noteAr: 'اتساع مزدوج الارتفاع يوازن بين وقار الضيافة السعودية ونعومة الضوء المصفّى.',
+          noteEn: 'Double-height serenity balancing Saudi hospitality gravitas with filtered natural light.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p05-athar/g_02.webp', capAr: 'المجلس بعد العصر', capEn: 'The majlis, late afternoon' }] },
+            { type: 'full', items: [{ src: 'assets/works/p05-athar/g_03.webp', capAr: 'خيط الشمس في الصالة العائلية', capEn: 'A shaft of sun in the family living room' }] }
+          ]
+        },
+        {
+          num: '03',
+          tAr: 'الفناء وتفاصيل الحرفية',
+          tEn: 'Courtyard & Architectural Details',
+          noteAr: 'كل فتحة وشاشة برونزية مرسومة بمقياس يقرأ الضوء قبل الزينة.',
+          noteEn: 'Every opening and bronze screen proportioned around daylight and privacy.',
+          spreads: [
+            { type: 'trio', items: [
+              { src: 'assets/works/p05-athar/g_04.webp', capAr: 'الفناء نحو السماء', capEn: 'The courtyard, looking up' },
+              { src: 'assets/works/p05-athar/g_07.webp', capAr: 'الشاشة البرونزية المثقّبة', capEn: 'The perforated bronze screen' },
+              { src: 'assets/works/p05-athar/g_08.webp', capAr: 'النافذة العميقة في الكتلة', capEn: 'The deep-set window reveal' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p05-athar/cover.webp',
-        'assets/works/p05-athar/g_01.webp',
-        'assets/works/p05-athar/g_02.webp',
-        'assets/works/p05-athar/g_03.webp',
-        'assets/works/p05-athar/g_04.webp',
-        'assets/works/p05-athar/g_05.webp',
-        'assets/works/p05-athar/g_06.webp',
-        'assets/works/p05-athar/g_07.webp',
-        'assets/works/p05-athar/g_08.webp'
+        'assets/works/p05-athar/cover.webp', 'assets/works/p05-athar/g_01.webp', 'assets/works/p05-athar/g_02.webp',
+        'assets/works/p05-athar/g_03.webp', 'assets/works/p05-athar/g_04.webp', 'assets/works/p05-athar/g_05.webp',
+        'assets/works/p05-athar/g_06.webp', 'assets/works/p05-athar/g_07.webp', 'assets/works/p05-athar/g_08.webp'
       ]
     },
     {
       id: 'brand-forma',
       cat: 'brand',
-      statusAr: 'هوية بصرية كاملة · مطبوعات',
-      statusEn: 'Complete Brand Identity · Print',
+      track: 'brand',
+      logo: 'assets/brand-logos/forma-light.svg',
+      theme: {
+        bg: '#0c0c0c', surface: '#151517', ink: '#f2efe9',
+        muted: 'rgba(242,239,233,0.62)', line: 'rgba(242,239,233,0.12)',
+        accent: '#ff4f1a', accentInk: '#ffffff', barBg: 'rgba(12,12,12,0.9)'
+      },
+      statusAr: 'هوية بصرية متكاملة · استراتيجية ومطبوعات',
+      statusEn: 'Complete Brand Identity · Strategy & Print',
       catAr: 'هويات بصرية',
       catEn: 'Brand Identity',
       titleAr: 'استوديو فورما (FORMA)',
-      titleEn: 'FORMA Studio Identity',
-      hookAr: 'هوية استوديو حادة بتباين الأسود والبرتقالي القرمزي وحواف مطبوعة تفرض هيبتها من أول لمسة.',
-      hookEn: 'High-contrast obsidian and signal-orange identity built for unmistakable physical presence.',
-      challengeAr: 'بناء هوية استوديو إبداعي تتجاوز القوالب التقليدية وتثبت قيمة العمل أمام عملاء الصفقات الكبيرة.',
-      challengeEn: 'Creating a studio brand with unmistakable tactile authority that wins high-ticket trust immediately.',
-      solutionAr: 'نظام بصري هندسي صارم، قصّات حقيقية، حواف برتقالية بارزة، وتطبيقات تمتد من البطاقات إلى الشارع.',
-      solutionEn: 'Strict geometric typography, signature vermilion edges, die-cut tactile collateral, and bold outdoor applications.',
-      deliverablesAr: 'الشعار ونظام الهوية · المطبوعات والقصّات الخاصة · دليل الاستخدام وملفات الإنتاج',
-      deliverablesEn: 'Logo & brand system · Die-cut print & packaging · Production-ready brand guide',
-      tagsAr: ['هوية بصرية', 'مطبوعات فاخرة', 'دليل علامة'],
-      tagsEn: ['Brand Identity', 'Tactile Print', 'Brand Guide'],
+      titleEn: 'FORMA STUDIO',
+      hookAr: 'اختلافك، له حضور — هوية استوديو إبداعي تُقاس بأعمالها لا بكثرة الكلام.',
+      hookEn: 'Find the difference. Give it presence — a strategy, identity, and digital studio judged strictly by its work.',
+      manifestoAr: '«اختلافك، له حضور. SHOW, DON’T CLAIM.»',
+      manifestoEn: '“Find the difference. Give it presence. SHOW, DON’T CLAIM.”',
+      essayAr: 'بُنيت هوية FORMA STUDIO لتقف بثقة بجانب أفضل الوكالات العالمية. شعار مرسوم يدوياً من سطرين بمسافة ثابتة لا تتغير، وحرف O يتمدّد عبر خطه المستقيم ليصنع إطاراً حياً للمطبوعات والبطاقات المقصوصة بحواف برتقالية بارزة تفرض حضورها من أول لمسة.',
+      essayEn: 'FORMA STUDIO is built to stand next to the best international agencies and be judged by its work alone. A custom two-line drawn wordmark paired with an extending O-frame, bespoke FORMA Wide typography, matte obsidian surfaces, and razor-sharp Signal Orange edge painting.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Discipline', vAr: 'هوية بصرية ونظام طباعة', vEn: 'Brand Identity & Type System' },
+        { kAr: 'الفكرة المركزية', kEn: 'Core Idea', vAr: 'حرف O القابل للتمدّد كإطار عرض', vEn: 'Extending O-frame as a showcase window' },
+        { kAr: 'الخطوط المعتمدة', kEn: 'Typography', vAr: 'FORMA Wide (خاص) + IBM Plex Arabic', vEn: 'FORMA Wide (Custom) + IBM Plex Arabic' },
+        { kAr: 'المخرجات', kEn: 'Deliverables', vAr: 'الشعار · النظام البصري · المطبوعات · الشارع', vEn: 'Wordmark · Brand System · Tactile Print · OOH' }
+      ],
+      dnaLabelAr: 'الألوان الرسمية للهوية (اضغط للنسخ)',
+      dnaLabelEn: 'Official Brand Palette (Click to Copy)',
+      swatches: [
+        { nameAr: 'أسود حبري', nameEn: 'Ink Black', hex: '#0C0C0C' },
+        { nameAr: 'برتقالي إشارة', nameEn: 'Signal Orange', hex: '#FF4F1A' },
+        { nameAr: 'أبيض ورقي', nameEn: 'Paper White', hex: '#F2EFE9' },
+        { nameAr: 'رمادي رمادي', nameEn: 'Ash', hex: '#8C8781' }
+      ],
+      typeSpecAr: 'الخطوط: FORMA Wide (مرسوم من الشعار) · IBM Plex Sans Arabic',
+      typeSpecEn: 'Typeface: FORMA Wide (drawn from mark) · IBM Plex Sans Arabic',
+      pillars: [
+        { n: '01', tAr: 'أثبت لا تدّعِ', tEn: 'Show, Don’t Claim', dAr: 'لغة واثقة ومختصرة تترك العمل يتحدث أولاً.', dEn: 'Confident, minimal voice letting craft lead.' },
+        { n: '02', tAr: 'حرفية ملموسة', tEn: 'Tactile Craft', dAr: 'حواف برتقالية مطلية وقوالب معدنية وورق ثقيل.', dEn: 'Painted orange edges, metal blocks & heavy stock.' },
+        { n: '03', tAr: 'نظام قابل للتوسّع', tEn: 'Living System', dAr: 'من بطاقة العمل إلى لافتات الواجهة وبوستر الشارع.', dEn: 'Scales from die-cut cards to facade fins & OOH.' }
+      ],
+      tagsAr: ['هوية استوديو', 'خط مخصص', 'قصّات بارزة', 'مطبوعات فاخرة'],
+      tagsEn: ['Studio Identity', 'Custom Type', 'Die-Cut Print', 'Signal Orange'],
       cover: 'assets/works/p04-forma/cover.webp',
+      coverCapAr: 'حافة البطاقات المطلية بالبرتقالي القرمزي — Signal Orange',
+      coverCapEn: 'Card stack close-up with signature Signal Orange edge painting',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'نظام الهوية والمطبوعات الملموسة',
+          tEn: 'Identity System & Tactile Print',
+          noteAr: 'الورق الأسود المطفي والقصّات الحقيقية تجعل أول لمسة للهوية لا تُنسى.',
+          noteEn: 'Matte obsidian paper, die-cut apertures, and Signal Orange accents engineered for first touch.',
+          spreads: [
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p04-forma/g_01.webp', capAr: 'بطاقات العمل بفتحة حرف O وحافة برتقالية', capEn: 'Die-cut business cards with orange edge' },
+              { src: 'assets/works/p04-forma/g_13.webp', capAr: 'لوحة النظام البصري المعتمدة — Brand System', capEn: 'Approved Brand System Master Board' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p04-forma/g_02.webp', capAr: 'مفتاح المسافة البرتقالي — مساحة للأفكار', capEn: 'Orange space bar — Room for ideas' },
+              { src: 'assets/works/p04-forma/g_04.webp', capAr: 'حقيبة البورتفوليو الجلدية للاستوديو', capEn: 'Black leather studio portfolio case' }
+            ] },
+            { type: 'pair', items: [
+              { src: 'assets/works/p04-forma/g_05.webp', capAr: 'كتاب بروفات الاستوديو المطبوع', capEn: 'Studio proof book with orange interior' },
+              { src: 'assets/works/p04-forma/g_06.webp', capAr: 'قالب الطباعة المعدني المحفور', capEn: 'Cast metal letterpress printing block' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'الحضور في الشارع والعمارة والاستوديو',
+          tEn: 'Street, Spatial & Studio Presence',
+          noteAr: 'امتداد الشعار والرمز المعماري من الورق إلى الواجهات والشارع والإضاءة.',
+          noteEn: 'Extending the wordmark and O-frame from print into architecture, street posters, and studio light.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p04-forma/g_03.webp', capAr: 'بوستر الشارع — SHOW, DON’T CLAIM.', capEn: 'Street wall poster — SHOW, DON’T CLAIM.' }] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p04-forma/g_08.webp', capAr: 'لوحة الأكريليك المعدنية بحافة مضيئة', capEn: 'Brushed acrylic sign with glowing orange edge' },
+              { src: 'assets/works/p04-forma/g_17.webp', capAr: 'شريط بطاقات الاستوديو المقصوصة', capEn: 'Studio die-cut card strip' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p04-forma/g_09.webp', capAr: 'حروف الهوية بين زعانف الواجهة', capEn: 'Lettering framed between facade fins' },
+              { src: 'assets/works/p04-forma/g_10.webp', capAr: 'رمز O المنفوخ في فناء الاستوديو', capEn: 'Inflatable O installation in the courtyard' },
+              { src: 'assets/works/p04-forma/g_12.webp', capAr: 'حقيبة القماش للاستوديو', capEn: 'Heavy cotton studio tote bag' }
+            ] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p04-forma/g_14.webp', capAr: 'منضدة الحرف — عرض الأدوات المطبوعة', capEn: 'The craft bench — physical studio artifacts' },
+              { src: 'assets/works/p04-forma/g_15.webp', capAr: 'نافذة العرض — إطار O الحي', capEn: 'Show window — the living O frame' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p04-forma/cover.webp',
-        'assets/works/p04-forma/g_01.webp',
-        'assets/works/p04-forma/g_02.webp',
-        'assets/works/p04-forma/g_03.webp',
-        'assets/works/p04-forma/g_04.webp',
-        'assets/works/p04-forma/g_05.webp',
-        'assets/works/p04-forma/g_06.webp',
-        'assets/works/p04-forma/g_07.webp',
-        'assets/works/p04-forma/g_08.webp',
-        'assets/works/p04-forma/g_09.webp',
-        'assets/works/p04-forma/g_10.webp',
-        'assets/works/p04-forma/g_11.webp',
-        'assets/works/p04-forma/g_12.webp',
-        'assets/works/p04-forma/g_13.webp',
-        'assets/works/p04-forma/g_14.webp',
-        'assets/works/p04-forma/g_15.webp',
-        'assets/works/p04-forma/g_16.webp',
-        'assets/works/p04-forma/g_17.webp',
-        'assets/works/p04-forma/g_18.webp'
+        'assets/works/p04-forma/cover.webp', 'assets/works/p04-forma/g_01.webp', 'assets/works/p04-forma/g_13.webp',
+        'assets/works/p04-forma/g_02.webp', 'assets/works/p04-forma/g_04.webp', 'assets/works/p04-forma/g_05.webp',
+        'assets/works/p04-forma/g_06.webp', 'assets/works/p04-forma/g_03.webp', 'assets/works/p04-forma/g_08.webp',
+        'assets/works/p04-forma/g_17.webp', 'assets/works/p04-forma/g_09.webp', 'assets/works/p04-forma/g_10.webp',
+        'assets/works/p04-forma/g_12.webp', 'assets/works/p04-forma/g_14.webp', 'assets/works/p04-forma/g_15.webp'
       ]
     },
     {
       id: 'arch-naseem',
       cat: 'arch',
-      statusAr: 'عمارة وتصميم داخلي · فيلا ساحلية',
-      statusEn: 'Architecture & Interior · Coastal Villa',
+      track: 'arch',
+      theme: {
+        bg: '#f7f8f8', surface: '#ebeef0', ink: '#101619',
+        muted: 'rgba(16,22,25,0.62)', line: 'rgba(16,22,25,0.12)',
+        accent: '#1f5c6e', accentInk: '#ffffff', barBg: 'rgba(247,248,248,0.9)'
+      },
+      statusAr: 'عمارة وتصميم داخلي · سكن خاص ساحلي',
+      statusEn: 'Architecture & Interior · Coastal Residence',
       catAr: 'عمارة وتصميم داخلي',
       catEn: 'Architecture & Interiors',
       titleAr: 'فيلا نسيم (NASEEM)',
       titleEn: 'NASEEM Coastal Villa',
-      hookAr: 'انفتاح بصري ناصع على المسبح والنخيل مع صالة مزدوجة الارتفاع ودرج نحتي يملؤه الضوء.',
-      hookEn: 'Crisp white coastal massing opening onto a reflecting pool, double-height living room, and sunlit stair.',
-      challengeAr: 'تصميم فيلا ساحلية معاصرة تناسب أجواء جدة وتجمع بين رحابة الزجاج وحماية الخشب من الشمس.',
-      challengeEn: 'Designing a Jeddah coastal villa balancing expansive poolside glazing with warm timber shading.',
-      solutionAr: 'كتلة بيضاء نظيفة مع شرائح خشبية دافئة، حجر منقبي محلي، وصالة معيشة ودرج نحتي بإضاءة طبيعية.',
-      solutionEn: 'Pure white volumes paired with vertical teak louvers, local coral stone, and a dramatic double-height interior.',
-      deliverablesAr: 'تصميم الفيلا والمسبح · التصميم الداخلي للمعيشة والدرج · ريندر نهاري وليلي 4K',
-      deliverablesEn: 'Villa & pool architecture · Double-height living & stair interiors · Day & night 4K renders',
-      tagsAr: ['فيلا مسبح', 'عمارة ساحلية', 'تصميم داخلي'],
-      tagsEn: ['Pool Villa', 'Coastal Architecture', 'Interiors'],
+      hookAr: 'بيت أبيض يلتقي بالماء؛ تنفتح صالته العالية على مسبح طويل، وتحفظ شرائح الخشب خصوصية الطابق العلوي.',
+      hookEn: 'A white house that meets the water: its tall living room opens onto a long pool, while timber slats keep the upper floor private.',
+      manifestoAr: '«كتلتان من الجص الأبيض على قاعدة من الحجر المرجاني، وسقف رقيق يمتد ليظلّل الزجاج.»',
+      manifestoEn: '“Two volumes of white lime plaster resting on coral stone beneath a thin roof reaching far out to shade the glass.”',
+      essayAr: 'يلتف الطابق العلوي بشاشات من شرائح خشب الساج الطولية، تنزلق في مواضع لتُدخل النسيم والضوء وتمنح الغرف خصوصية كاملة. وعلى الشارع جدار أبيض عالٍ وبوابة من الخشب، وخلفهما النخيل والفل والجهنمية في حوار هادئ بين البياض والماء.',
+      essayEn: 'The upper floor is wrapped in slender teak-slat screens that slide open to invite breeze and light while protecting privacy. On the street, a calm white wall and timber gate conceal palms, frangipani, and bougainvillea around a serene poolside courtyard.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Typology', vAr: 'سكن خاص · فيلا مسبح', vEn: 'Private Coastal Pool Villa' },
+        { kAr: 'البرنامج الفراغي', kEn: 'Programme', vAr: 'صالة بارتفاع طابقين، مسبح، حديقة', vEn: 'Double-height living room, pool, garden' },
+        { kAr: 'الخامات الرئيسية', kEn: 'Materials', vAr: 'جص أبيض، حجر مرجاني، ساج، زجاج', vEn: 'White lime plaster, coral stone, teak, glass' },
+        { kAr: 'نطاق العمل', kEn: 'Scope', vAr: 'العمارة والواجهات · الداخل · ليل ونهار 4K', vEn: 'Architecture · Interiors · Day & Night 4K' }
+      ],
+      dnaLabelAr: 'لوحة الخامات الساحلية',
+      dnaLabelEn: 'Coastal Material Palette',
+      swatches: [
+        { nameAr: 'جص أبيض ناصع', nameEn: 'White Lime Plaster', hex: '#F3F2EE' },
+        { nameAr: 'خشب ساج طبيعي', nameEn: 'Natural Teak', hex: '#8F5A32' },
+        { nameAr: 'حجر مرجاني', nameEn: 'Coral Stone', hex: '#D8CFC1' },
+        { nameAr: 'عمق المسبح', nameEn: 'Pool Slate', hex: '#285A69' }
+      ],
+      typeSpecAr: 'التكوين: انفتاح زجاجي مزدوج الارتفاع + كاسرات شمس من الساج',
+      typeSpecEn: 'Composition: Double-height pool glazing + sliding teak louvers',
+      pillars: [
+        { n: '01', tAr: 'البيت والماء', tEn: 'Water Continuity', dAr: 'صالة بارتفاع طابقين تطل مباشرة على صفحة المسبح.', dEn: 'Two-storey living space opening directly to water.' },
+        { n: '02', tAr: 'شرائح الساج', tEn: 'Sliding Teak', dAr: 'تحكم ذكي بالنسيم والخصوصية في الطابق العلوي.', dEn: 'Slender louvers regulating breeze and upper privacy.' },
+        { n: '03', tAr: 'خامة محلية', tEn: 'Local Coral Stone', dAr: 'قاعدة من الحجر المرجاني تمنح البياض دفئاً وأصالة.', dEn: 'Coral stone plinth anchoring white plaster to the coast.' }
+      ],
+      tagsAr: ['فيلا مسبح', 'صالة مزدوجة', 'حجر مرجاني', 'تصميم داخلي'],
+      tagsEn: ['Pool Villa', 'Double-Height Living', 'Coral Stone', 'Coastal Design'],
       cover: 'assets/works/p06-naseem/cover.webp',
+      coverCapAr: 'البيت على صفحة الماء — الواجهة والمسبح',
+      coverCapEn: 'The house on the water — main pool facade',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'الداخل المفتوح على الماء والدرج النحتي',
+          tEn: 'Double-Height Living & Sculptural Stair',
+          noteAr: 'رحابة داخلية تغمرها إضاءة النهار وظلال شرائح الساج الممتدة على الجدران.',
+          noteEn: 'Airy interior spaces filled with daylight and linear shadows cast by teak louvers.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p06-naseem/g_01.webp', capAr: 'الصالة العالية المفتوحة على المسبح والنخيل', capEn: 'The tall living room opening onto pool and palms' }] },
+            { type: 'pair', items: [
+              { src: 'assets/works/p06-naseem/g_02.webp', capAr: 'الدرج في ظل الشرائح الخشبية', capEn: 'The stair in the shade of the timber slats' },
+              { src: 'assets/works/p06-naseem/g_05.webp', capAr: 'على حافة المسبح بين الظل والماء', capEn: 'At the edge of the pool' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'الواجهة والخامات وإضاءة المساء',
+          tEn: 'Street Wall, Materials & Evening Glow',
+          noteAr: 'تحوّل هادئ من إشراقة البياض في الصباح إلى دفء الإضاءة المنعكسة على الماء بعد الغروب.',
+          noteEn: 'Shifting from crisp morning plaster to warm architectural illumination over water at dusk.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p06-naseem/g_04.webp', capAr: 'الجدار الأبيض والبوابة الخشبية على الشارع', capEn: 'The white wall and timber gate on the street' }] },
+            { type: 'pair', items: [
+              { src: 'assets/works/p06-naseem/g_06.webp', capAr: 'تفاصيل شرائح الساج الطولية', capEn: 'Slender teak louver detailing' },
+              { src: 'assets/works/p06-naseem/g_07.webp', capAr: 'الحجر المرجاني وغصن الفل', capEn: 'Coral stone and frangipani' }
+            ] },
+            { type: 'full', items: [{ src: 'assets/works/p06-naseem/g_03.webp', capAr: 'بعد الغروب — انعكاس الفيلا على المسبح', capEn: 'After sunset — warm evening reflection' }] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p06-naseem/cover.webp',
-        'assets/works/p06-naseem/g_01.webp',
-        'assets/works/p06-naseem/g_02.webp',
-        'assets/works/p06-naseem/g_03.webp',
-        'assets/works/p06-naseem/g_04.webp',
-        'assets/works/p06-naseem/g_05.webp',
-        'assets/works/p06-naseem/g_06.webp',
-        'assets/works/p06-naseem/g_07.webp'
+        'assets/works/p06-naseem/cover.webp', 'assets/works/p06-naseem/g_01.webp', 'assets/works/p06-naseem/g_02.webp',
+        'assets/works/p06-naseem/g_05.webp', 'assets/works/p06-naseem/g_04.webp', 'assets/works/p06-naseem/g_06.webp',
+        'assets/works/p06-naseem/g_07.webp', 'assets/works/p06-naseem/g_03.webp'
       ]
     },
     {
       id: 'sys-makeodd',
       cat: 'sys',
-      statusAr: 'منصّة رقمية · استوديو ذكاء صناعي',
-      statusEn: 'AI Platform · Studio Operating System',
+      track: 'ai',
+      logo: 'assets/brand-logos/makeodd-light.svg',
+      theme: {
+        bg: '#0b0b0b', surface: '#141416', ink: '#f6f4ef',
+        muted: 'rgba(246,244,239,0.62)', line: 'rgba(246,244,239,0.12)',
+        accent: '#dfff24', accentInk: '#0b0b0b', barBg: 'rgba(11,11,11,0.9)'
+      },
+      statusAr: 'منصّة تشغيل ذكية · تطبيق ويب ونيتيف',
+      statusEn: 'Studio Operating System · Web & Native App',
       catAr: 'أنظمة وتجارب رقمية',
       catEn: 'AI & Digital Systems',
       titleAr: 'نظام ميك أود (MAKE+ODD)',
-      titleEn: 'MAKE+ODD Studio Platform',
-      hookAr: 'منصّة إنتاج إبداعي عربية تجمع إدارة المشاريع، المراجعة، والوكلاء الذكيين في تجربة واحدة.',
-      hookEn: 'Arabic-first AI studio platform uniting project workspaces, visual review, and creative teams.',
-      challengeAr: 'تحويل فوضى إدارة المشاريع الإبداعية والمعمارية إلى نظام واحد واضح وسريع يدعم العربية بالكامل.',
-      challengeEn: 'Turning fragmented creative and architectural workflows into one calm, Arabic-first digital product.',
-      solutionAr: 'تصميم تطبيق نيتيف ومنصّة ويب بوضعين فاتح وداكن، عالم 3D مميز، ولوحات مراجعة وموافقة فورية.',
-      solutionEn: 'Light & dark web and native apps, iconic 3D product world, and real-time collaborative review boards.',
-      deliverablesAr: 'تصميم المنتج UI/UX · التطبيق النيتيف ومنصة الويب · العالم ثلاثي الأبعاد ونظام التصميم',
-      deliverablesEn: 'Product UI/UX · Web & native studio apps · 3D brand world & design system',
-      tagsAr: ['منصة AI', 'تطبيق ويب ونيتيف', 'عربي RTL'],
-      tagsEn: ['AI Platform', 'Web & Native App', 'Arabic RTL'],
+      titleEn: 'MAKE+ODD Operating System',
+      hookAr: 'البيت التشغيلي الذي يجمع إدارة الاستوديو، المراجعة البصرية، والعمارة والهويات في تطبيق واحد.',
+      hookEn: 'The daily operating home unifying studio brands, client review, architectural boards, and delivery.',
+      manifestoAr: '«GOOD TO BE ODD — تشغيل كل البراندات والمشاريع من مساحة عمل واحدة.»',
+      manifestoEn: '“GOOD TO BE ODD — running every brand from first inquiry to final delivery in one calm workspace.”',
+      essayAr: 'MAKE+ODD هو المظلّة والنظام اليومي الذي يجمع تشغيل استوديوهات FORMA و MAVNA و RELAY داخل تجربة عربية وإنجليزية مصممة بهدوء تطبيقات iOS الفاخرة. يضم مساحات المشاريع، محادثات الاستوديو، لوحات الإلهام والمراجعة، والاستوديو المعماري التفاعلي مع عالم ثلاثي الأبعاد مميز.',
+      essayEn: 'MAKE+ODD is both the parent house behind FORMA, MAVNA, and RELAY and the team’s daily operating system. Designed with the calm precision of a luxury native app, it unites Arabic/English project workspaces, visual boards, live studio threads, an architectural 2D-to-3D workspace, and a tactile 3D product world.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Platform', vAr: 'نظام تشغيل استوديوهات ومنصة AI', vEn: 'AI Studio OS & Digital Platform' },
+        { kAr: 'البيئات', kEn: 'Surfaces', vAr: 'تطبيق نيتيف · منصّة ويب · جوال', vEn: 'Native Desktop · Web App · Mobile' },
+        { kAr: 'الخطوط المعتمدة', kEn: 'Typography', vAr: 'Archivo (إنجليزي) + Readex Pro (عربي)', vEn: 'Archivo (Latin) + Readex Pro (Arabic)' },
+        { kAr: 'المخرجات', kEn: 'Deliverables', vAr: 'تصميم UI/UX · عالم 3D · التطبيق النيتيف', vEn: 'Product UI/UX · 3D World · Native App' }
+      ],
+      dnaLabelAr: 'لوحة ألوان النظام المعتمدة',
+      dnaLabelEn: 'Official System Palette',
+      swatches: [
+        { nameAr: 'أسود الاستوديو', nameEn: 'Studio Black', hex: '#0B0B0B' },
+        { nameAr: 'أصفر لايم', nameEn: 'Acid Lime', hex: '#DFFF24' },
+        { nameAr: 'وردي فاقع', nameEn: 'Signal Pink', hex: '#FD2780' },
+        { nameAr: 'أبيض دافئ', nameEn: 'Warm White', hex: '#F6F4EF' }
+      ],
+      typeSpecAr: 'الإحساس: هادئ، مصقول، واحترافي بمستوى تطبيقات iOS الفاخرة',
+      typeSpecEn: 'Feel: Calm, refined, and razor-sharp like a flagship native app',
+      pillars: [
+        { n: '01', tAr: 'مساحة واحدة', tEn: 'One Operation', dAr: 'المبيعات والمشاريع والمراجعة والتسليم في مكان واحد.', dEn: 'Sales, production, review, and delivery under one roof.' },
+        { n: '02', tAr: 'الاستوديو المعماري', tEn: 'Arch Studio UI', dAr: 'عرض المساقط والريندر وتجربة العميل بوضوح فوري.', dEn: 'Interactive floorplans, 3D studies, and client review.' },
+        { n: '03', tAr: 'ثنائية اللغة RTL', tEn: 'Native Arabic RTL', dAr: 'واجهات عربية وإنجليزية مصممة من الصفر للوضعين الداكن والفاتح.', dEn: 'True bilingual dark & light modes built Arabic-first.' }
+      ],
+      tagsAr: ['نظام تشغيل AI', 'تطبيق نيتيف', 'عربي RTL', 'شخصية 3D'],
+      tagsEn: ['Studio OS', 'Native App', 'Arabic RTL', '3D World'],
       cover: 'assets/works/p09-makeodd/cover.webp',
+      coverCapAr: 'بوابة أود المضيئة — العالم ثلاثي الأبعاد للمنصة',
+      coverCapEn: 'Odd Window World — 3D visual portal for the platform',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'المنصّة ومساحة الاستوديو (الوضعان الداكن والفاتح)',
+          tEn: 'Platform & Studio Workspace (Dark & Light Modes)',
+          noteAr: 'تجربة واضحة تتكيّف بين الوضعين الداكن والفاتح مع تركيز بصري كامل على المخرجات.',
+          noteEn: 'Dual-theme product architecture keeping creative deliverables front and center.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p09-makeodd/g_22.webp', capAr: 'شاشة لوحة الأعمال على Studio Display', capEn: 'Studio operations dashboard on display' }] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_02.webp', capAr: 'الصفحة الرئيسية — الوضع الداكن', capEn: 'Platform landing — Dark mode' },
+              { src: 'assets/works/p09-makeodd/g_03.webp', capAr: 'الصفحة الرئيسية — الوضع الفاتح', capEn: 'Platform landing — Light mode' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_04.webp', capAr: 'مساحة عمل الاستوديو والمراجعة — داكن', capEn: 'Studio review workspace — Dark' },
+              { src: 'assets/works/p09-makeodd/g_05.webp', capAr: 'مساحة عمل الاستوديو والمراجعة — فاتح', capEn: 'Studio review workspace — Light' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'التطبيق النيتيف والاستوديو المعماري',
+          tEn: 'Native Desktop App & Architectural Engine',
+          noteAr: 'واجهات تشغيل عربية فعلية لإدارة المشاريع واللوحات والمخططات ثلاثية الأبعاد.',
+          noteEn: 'Live Arabic-first desktop interfaces for projects, moodboards, canvases, and 3D residences.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p09-makeodd/g_27.webp', capAr: 'واجهة الاستوديو المعماري بدقة 2.4K', capEn: 'Architectural Studio Platform UI (2.4K)' }] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_14.webp', capAr: 'لوحة النظرة العامة والمشاريع — عربي', capEn: 'Overview & active projects — Arabic UI' },
+              { src: 'assets/works/p09-makeodd/g_15.webp', capAr: 'مساحة العمل والمحادثة الذكية', capEn: 'AI studio workspace & live thread' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_16.webp', capAr: 'لوحات الإلهام والفرز البصري', capEn: 'Visual inspiration & reference boards' },
+              { src: 'assets/works/p09-makeodd/g_17.webp', capAr: 'مساحة الكانفس التفاعلية', capEn: 'Interactive studio canvas' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_11.webp', capAr: 'إدارة ملف المشروع المعماري', capEn: 'Architectural project workspace' },
+              { src: 'assets/works/p09-makeodd/g_12.webp', capAr: 'معاينة المسقط ثلاثي الأبعاد داخل النظام', capEn: '3D cutaway floorplan viewer inside app' }
+            ] }
+          ]
+        },
+        {
+          num: '03',
+          tAr: 'العالم البصري وشخصية أود',
+          tEn: '3D Product World & Brand Ecosystem',
+          noteAr: 'ربط الهوية ثلاثية الأبعاد بمساحات العمل الأربع في منظومة واحدة.',
+          noteEn: 'Connecting the 3D Odd character and four studio brands into one unmistakable visual world.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p09-makeodd/g_01.webp', capAr: 'عالم ميك أود ثلاثي الأبعاد', capEn: 'MAKE+ODD 3D Studio World' }] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_21.webp', capAr: 'وصلة مساحات العمل الأربع (FORMA · MAVNA · RELAY · BSNS)', capEn: 'The Plus linking all four studio brands' },
+              { src: 'assets/works/p09-makeodd/g_23.webp', capAr: 'شخصية أود ثلاثية الأبعاد — الإضاءة الداكنة', capEn: '3D Odd character — dark studio study' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p09-makeodd/g_06.webp', capAr: 'بوابة عرض ومراجعة العميل', capEn: 'Client review & sign-off deck' },
+              { src: 'assets/works/p09-makeodd/g_25.webp', capAr: 'عدسة اختيار اللقطات — Shot Selection', capEn: 'Editorial shot selection table' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p09-makeodd/cover.webp',
-        'assets/works/p09-makeodd/g_01.webp',
-        'assets/works/p09-makeodd/g_02.webp',
-        'assets/works/p09-makeodd/g_03.webp',
-        'assets/works/p09-makeodd/g_04.webp',
-        'assets/works/p09-makeodd/g_05.webp',
-        'assets/works/p09-makeodd/g_06.webp',
-        'assets/works/p09-makeodd/g_07.webp',
-        'assets/works/p09-makeodd/g_08.webp',
-        'assets/works/p09-makeodd/g_09.webp',
-        'assets/works/p09-makeodd/g_10.webp',
-        'assets/works/p09-makeodd/g_11.webp',
-        'assets/works/p09-makeodd/g_12.webp',
-        'assets/works/p09-makeodd/g_13.webp',
-        'assets/works/p09-makeodd/g_14.webp',
-        'assets/works/p09-makeodd/g_15.webp',
-        'assets/works/p09-makeodd/g_16.webp',
-        'assets/works/p09-makeodd/g_17.webp',
-        'assets/works/p09-makeodd/g_18.webp',
-        'assets/works/p09-makeodd/g_19.webp',
-        'assets/works/p09-makeodd/g_20.webp',
-        'assets/works/p09-makeodd/g_21.webp',
-        'assets/works/p09-makeodd/g_22.webp',
-        'assets/works/p09-makeodd/g_23.webp',
-        'assets/works/p09-makeodd/g_24.webp',
-        'assets/works/p09-makeodd/g_25.webp',
-        'assets/works/p09-makeodd/g_26.webp',
-        'assets/works/p09-makeodd/g_27.webp',
-        'assets/works/p09-makeodd/g_28.webp',
-        'assets/works/p09-makeodd/g_29.webp'
+        'assets/works/p09-makeodd/cover.webp', 'assets/works/p09-makeodd/g_22.webp', 'assets/works/p09-makeodd/g_02.webp',
+        'assets/works/p09-makeodd/g_03.webp', 'assets/works/p09-makeodd/g_04.webp', 'assets/works/p09-makeodd/g_05.webp',
+        'assets/works/p09-makeodd/g_27.webp', 'assets/works/p09-makeodd/g_14.webp', 'assets/works/p09-makeodd/g_15.webp',
+        'assets/works/p09-makeodd/g_16.webp', 'assets/works/p09-makeodd/g_17.webp', 'assets/works/p09-makeodd/g_11.webp',
+        'assets/works/p09-makeodd/g_12.webp', 'assets/works/p09-makeodd/g_01.webp', 'assets/works/p09-makeodd/g_21.webp',
+        'assets/works/p09-makeodd/g_23.webp', 'assets/works/p09-makeodd/g_06.webp', 'assets/works/p09-makeodd/g_25.webp'
       ]
     },
     {
       id: 'brand-mavna',
       cat: 'brand',
-      statusAr: 'هوية معمارية كاملة · مطبوعات وموقع',
-      statusEn: 'Architectural Brand · Print & Site',
+      track: 'brand',
+      logo: 'assets/brand-logos/mavna-light.svg',
+      theme: {
+        bg: '#15120f', surface: '#1e1a16', ink: '#eae3d6',
+        muted: 'rgba(234,227,214,0.62)', line: 'rgba(234,227,214,0.13)',
+        accent: '#a3271f', accentInk: '#f7f4ee', barBg: 'rgba(21,18,15,0.92)'
+      },
+      statusAr: 'هوية معمارية كاملة · مطبوعات وموقع ومجسّمات',
+      statusEn: 'Architectural Brand · Print, Site & Models',
       catAr: 'هويات بصرية',
       catEn: 'Brand Identity',
       titleAr: 'هوية مافنا (MAVNA)',
-      titleEn: 'MAVNA Architecture Brand',
-      hookAr: 'هوية معمارية منضبطة تمتد من لوحات الموقع الميدانية إلى أسطوانات المخططات وكتاب الأعمال.',
-      hookEn: 'Disciplined architectural identity spanning site hoardings, plan tubes, scale rulers, and monographs.',
-      challengeAr: 'بناء علامة استوديو معماري سعودي تعكس الدقة الهندسية والفخامة الهادئة في كل نقطة تماس ملموسة.',
-      challengeEn: 'Crafting a Saudi architecture studio brand that exudes structural precision across every physical artifact.',
-      solutionAr: 'خط هندسي خاص، لوحة ألوان من الترافرتين والأسود والأحمر القرمزي، وحزمة تسليم معمارية متكاملة.',
-      solutionEn: 'Bespoke architectural typography, travertine-black-carmine palette, and museum-grade handover artifacts.',
-      deliverablesAr: 'الهوية البصرية الكاملة · أدوات المكتب والموقع الميداني · كتاب الأعمال وصناديق التسليم',
-      deliverablesEn: 'Complete brand identity · Site & drafting collateral · Monograph & handover boxes',
-      tagsAr: ['هوية معمارية', 'مطبوعات موقع', 'كتاب أعمال'],
-      tagsEn: ['Architecture Brand', 'Site Collateral', 'Monograph'],
+      titleEn: 'MAVNA STUDIO',
+      hookAr: 'عمارة تُصمّم حولك — هوية استوديو معماري مبنية على منطق القطاع الهندسي: ما يُقطع يُملأ مصمتاً وكل ما سواه خط.',
+      hookEn: 'Private architecture, personally considered — built on the two weights of an architectural drawing: solid poché and hairline.',
+      manifestoAr: '«مشروع متكامل، حتى آخر مخطط تنفيذي — وعند التسليم، بيتك بين يديك.»',
+      manifestoEn: '“PRIVATE ARCHITECTURE. PERSONALLY CONSIDERED — A complete project, down to the last executive drawing.”',
+      essayAr: 'في الرسم المعماري وزنان فقط: ما يُقطع يُملأ مصمتاً (Poché)، وكل ما سواه خط رفيع. على هذا المبدأ بُنيت هوية MAVNA STUDIO بالكامل — خمسة أحرف مصمتة بلا فراغات داخلية، لوحة ألوان من الترافرتين والأسود والأحمر القرمزي، وتجربة تسليم مادية تضم أسطوانات المخططات وكتاب الأعمال ومجسّم المشروع.',
+      essayEn: 'An architect’s drawing has two weights only: what is cut is solid poché, everything else is a hairline. MAVNA’s entire identity stands on that rule — five solid letterforms with zero counters, a travertine-obsidian-carmine palette, and museum-grade handover editions spanning plan tubes, scale rulers, monographs, and physical models.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Discipline', vAr: 'هوية استوديو معماري فاخر', vEn: 'Luxury Architecture Studio Brand' },
+        { kAr: 'الفكرة المركزية', kEn: 'Core Idea', vAr: 'ثنائية القطاع المعماري (مصمت + خط)', vEn: 'Architectural poché solid + hairline' },
+        { kAr: 'الخطوط المعتمدة', kEn: 'Typography', vAr: 'MAVNA Line (عربي/إنجليزي) + IBM Plex', vEn: 'MAVNA Line (Bilingual) + IBM Plex' },
+        { kAr: 'المخرجات', kEn: 'Deliverables', vAr: 'الشعار · أدوات المخططات · كتاب الأعمال · الموقع', vEn: 'Wordmark · Plan Kit · Monograph · Site' }
+      ],
+      dnaLabelAr: 'الألوان الرسمية للهوية (اضغط للنسخ)',
+      dnaLabelEn: 'Official Brand Palette (Click to Copy)',
+      swatches: [
+        { nameAr: 'أسود بُوشيه', nameEn: 'Rich Black / Poché', hex: '#15120F' },
+        { nameAr: 'حجر ترافرتين', nameEn: 'Travertine', hex: '#EAE3D6' },
+        { nameAr: 'أحمر قرمزي', nameEn: 'Carmine Accent', hex: '#A3271F' },
+        { nameAr: 'أبيض ورقي', nameEn: 'Paper White', hex: '#F7F4EE' }
+      ],
+      typeSpecAr: 'سؤال البداية المعتمد: «كم شخص يجتمع على سفرتكم يوم الجمعة؟»',
+      typeSpecEn: 'Signature Question: “How many gather at your table on Friday?”',
+      pillars: [
+        { n: '01', tAr: 'منطق القطاع', tEn: 'Poché Logic', dAr: 'شعار مصمت بلا فراغات كجدار مقطوع في المخطط.', dEn: 'Solid counterless wordmark drawn like cut plan walls.' },
+        { n: '02', tAr: 'إصدار التسليم', tEn: 'Handover Edition', dAr: 'كتاب أعمال، أسطوانات مخططات، ومجسّم يحمل اسم المالك.', dEn: 'Monograph, plan tubes & scale model for every owner.' },
+        { n: '03', tAr: 'حضور الموقع', tEn: 'Site Authority', dAr: 'سياج موقع ولافتات معمارية تفرض هيبة المشروع قبل اكتماله.', dEn: 'Architectural hoardings and banners commanding the site.' }
+      ],
+      tagsAr: ['هوية معمارية', 'مخططات ومجسّمات', 'كتاب أعمال', 'لوحات موقع'],
+      tagsEn: ['Architecture Brand', 'Models & Plans', 'Monograph', 'Site Hoarding'],
       cover: 'assets/works/p01-mavna/cover.webp',
+      coverCapAr: 'سياج الموقع المعماري — MAVNA Site Hoarding',
+      coverCapEn: 'Architectural site hoarding in Rich Black & Carmine',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'إصدار الأعمال المختارة وصندوق التسليم',
+          tEn: 'Selected Works Edition & Handover Boxes',
+          noteAr: 'تجربة تسليم مادية فاخرة تضع قصة المشروع بين يدي المالك.',
+          noteEn: 'Physical handover artifacts crafted in linen, travertine, matte black, and carmine edges.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p01-mavna/g_01.webp', capAr: 'صندوق الأعمال المختارة على حجر الترافرتين', capEn: 'Selected Works slipcase box on travertine' },
+              { src: 'assets/works/p01-mavna/g_02.webp', capAr: 'الصندوق الأسود بحواف قرمزية', capEn: 'Matte black handover box with carmine edges' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p01-mavna/g_03.webp', capAr: 'ملف الأعمال المجلّد بالأحمر القرمزي', capEn: 'Carmine bound architectural folio' },
+              { src: 'assets/works/p01-mavna/g_06.webp', capAr: 'كتاب الأعمال المختارة على القاعدة الحجرية', capEn: 'Selected Works monograph on stone plinth' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'أدوات المعماري والمخططات والمجسّمات',
+          tEn: 'Drafting Artifacts, Plans & Scale Models',
+          noteAr: 'الهوية تعيش فوق المخطط الحقيقي، المسطرة المعمارية، ومجسّمات الدراسة.',
+          noteEn: 'The identity living directly on construction sheets, scale rulers, and architectural section models.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p01-mavna/g_04.webp', capAr: 'أسطوانات المخططات ولوحة المسقط التنفيذي', capEn: 'Drawing tubes and executive plan sheet' }] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p01-mavna/g_08.webp', capAr: 'تسليم لوحة المخطط المعماري', capEn: 'Architectural plan sheet handover' },
+              { src: 'assets/works/p01-mavna/g_10.webp', capAr: 'المسطرة المعمارية بخط قرمزي فوق المخطط', capEn: 'Scale ruler on architectural drawings' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p01-mavna/g_09.webp', capAr: 'أسطوانة حفظ المخططات', capEn: 'Branded architectural drawing tube' },
+              { src: 'assets/works/p01-mavna/g_11.webp', capAr: 'مجسّم القطاع المعماري', capEn: 'Architectural section model' },
+              { src: 'assets/works/p01-mavna/g_12.webp', capAr: 'مجسّم الجدار المتحرّك', capEn: 'Moving wall study model' }
+            ] }
+          ]
+        },
+        {
+          num: '03',
+          tAr: 'الحضور الميداني والملصقات وسؤال الجمعة',
+          tEn: 'Site Signage, Posters & Editorial Language',
+          noteAr: 'لغة تبدأ بالإنسان («كم شخص يجتمع على سفرتكم يوم الجمعة؟») قبل أي جدار.',
+          noteEn: 'A human-first architectural voice extending across site banners, signage, and A1 posters.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p01-mavna/g_05.webp', capAr: 'لافتة مدخل استوديو مافنا على الترافرتين', capEn: 'MAVNA studio entrance plaque on travertine' },
+              { src: 'assets/works/p01-mavna/g_07.webp', capAr: 'بانر المخطط المعماري في أرض الموقع', capEn: 'Large-format plan banner on site' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p01-mavna/g_15.webp', capAr: 'لافتة سفرة الجمعة — 14 مقعداً', capEn: 'The Friday Table architectural poster' },
+              { src: 'assets/works/p01-mavna/g_16.webp', capAr: 'بوستر «وسّعوا السفرة»', capEn: 'Arabic A1 editorial poster' },
+              { src: 'assets/works/p01-mavna/g_17.webp', capAr: 'اختبار روشان رواق المعماري', capEn: 'RIWAQ roshan material study' }
+            ] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p01-mavna/g_19.webp', capAr: 'أثر — الكتلة والمقطع', capEn: 'ATHAR — Mass & Section editorial' },
+              { src: 'assets/works/p01-mavna/g_20.webp', capAr: 'قاعدة القطاع: ما يُقطع يُملأ مصمتاً', capEn: 'Section manifesto — solid poché & hairline' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p01-mavna/cover.webp',
-        'assets/works/p01-mavna/g_01.webp',
-        'assets/works/p01-mavna/g_02.webp',
-        'assets/works/p01-mavna/g_03.webp',
-        'assets/works/p01-mavna/g_04.webp',
-        'assets/works/p01-mavna/g_05.webp',
-        'assets/works/p01-mavna/g_06.webp',
-        'assets/works/p01-mavna/g_07.webp',
-        'assets/works/p01-mavna/g_08.webp',
-        'assets/works/p01-mavna/g_09.webp',
-        'assets/works/p01-mavna/g_10.webp',
-        'assets/works/p01-mavna/g_11.webp',
-        'assets/works/p01-mavna/g_12.webp',
-        'assets/works/p01-mavna/g_13.webp',
-        'assets/works/p01-mavna/g_14.webp',
-        'assets/works/p01-mavna/g_15.webp',
-        'assets/works/p01-mavna/g_16.webp',
-        'assets/works/p01-mavna/g_17.webp',
-        'assets/works/p01-mavna/g_18.webp',
-        'assets/works/p01-mavna/g_19.webp',
-        'assets/works/p01-mavna/g_20.webp'
+        'assets/works/p01-mavna/cover.webp', 'assets/works/p01-mavna/g_01.webp', 'assets/works/p01-mavna/g_02.webp',
+        'assets/works/p01-mavna/g_03.webp', 'assets/works/p01-mavna/g_06.webp', 'assets/works/p01-mavna/g_04.webp',
+        'assets/works/p01-mavna/g_08.webp', 'assets/works/p01-mavna/g_10.webp', 'assets/works/p01-mavna/g_09.webp',
+        'assets/works/p01-mavna/g_11.webp', 'assets/works/p01-mavna/g_12.webp', 'assets/works/p01-mavna/g_05.webp',
+        'assets/works/p01-mavna/g_07.webp', 'assets/works/p01-mavna/g_15.webp', 'assets/works/p01-mavna/g_16.webp',
+        'assets/works/p01-mavna/g_17.webp', 'assets/works/p01-mavna/g_19.webp', 'assets/works/p01-mavna/g_20.webp'
       ]
     },
     {
       id: 'arch-riwaq',
       cat: 'arch',
-      statusAr: 'عمارة وتصميم داخلي · مبنى سكني حجازي',
-      statusEn: 'Architecture & Interior · Hijazi Residence',
+      track: 'arch',
+      theme: {
+        bg: '#f5f1e9', surface: '#ebe4d8', ink: '#181410',
+        muted: 'rgba(24,20,16,0.62)', line: 'rgba(24,20,16,0.12)',
+        accent: '#82512a', accentInk: '#ffffff', barBg: 'rgba(245,241,233,0.9)'
+      },
+      statusAr: 'عمارة وتصميم داخلي · شقق سكنية',
+      statusEn: 'Architecture & Interior · Apartments',
       catAr: 'عمارة وتصميم داخلي',
       catEn: 'Architecture & Interiors',
       titleAr: 'مشروع رواق (RIWAQ)',
-      titleEn: 'RIWAQ Hijazi Residence',
-      hookAr: 'إحياء معاصر للروشان الحجازي بأبواب خشبية قابلة للطي وبهو حجري يطل على تفاصيل جدة.',
-      hookEn: 'Contemporary revival of Hijazi timber roshan shutters with a serene travertine lobby and sea-view roof.',
-      challengeAr: 'تطوير مبنى سكني بوتيكي يحمل روح جدة الحجازية بأسلوب عصري يرفع قيمته الإيجارية والبيعية.',
-      challengeEn: 'Creating a boutique residential building rooted in Hijazi heritage that commands premium market value.',
-      solutionAr: 'واجهات حجرية بتكوين روشانات خشبية متحركة، شقق مشرقة تفتح على النخيل، وبهو داخلي وتراس علوي.',
-      solutionEn: 'Limestone facade rhythm with folding timber louvers, sunlit apartments, double-height lobby, and roof terrace.',
-      deliverablesAr: 'تصميم الواجهات والروشانات · البهو الداخلي والوحدات · التراس العلوي وتفاصيل الخشب',
-      deliverablesEn: 'Facade & roshan design · Lobby & apartment interiors · Rooftop terrace & timber detailing',
-      tagsAr: ['عمارة حجازية', 'روشان معاصر', 'تصميم داخلي'],
-      tagsEn: ['Hijazi Modern', 'Timber Roshan', 'Residential'],
+      titleEn: 'RIWAQ Residence',
+      hookAr: 'شرفات مأهولة خلف رواشين معاصرة؛ واجهة تمنح الساكن مساحة خارجية بقدر من الخصوصية.',
+      hookEn: 'Planted balconies sit behind contemporary timber screens, offering an outdoor room with measured privacy.',
+      manifestoAr: '«درفات قابلة للطي من خشب الساج، تُفتح للصباح وتُغلق للخصوصية.»',
+      manifestoEn: '“Folding teak screens — fine lattice above, vertical slats below — opened to the morning and closed for privacy.”',
+      essayAr: 'عمارة سكنية من أربعة طوابق في أطر من الحجر الجيري الفاتح. لكل شقة شرفة مزروعة خلف درفات قابلة للطي من خشب الساج، شبك ناعم في أعلاها وشرائح طولية في أسفلها. ويدخل الساكنون من ردهة غائرة بأبواب خشبية عالية ودرج حجري عريض بين أحواض الزيتون، مع سطح مزروع يطلّ على الأفق.',
+      essayEn: 'A four-storey apartment building framed in pale limestone. Each residence enjoys a planted balcony behind folding teak screens, welcoming morning breezes while safeguarding privacy. Arrivals pass through a recessed timber-and-stone lobby flanked by olive trees, crowned by a planted roof terrace.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Typology', vAr: 'عمارة شقق سكنية بوتيكية', vEn: 'Boutique Apartment Building' },
+        { kAr: 'البرنامج الفراغي', kEn: 'Programme', vAr: 'شقق بشرفات مزروعة، ردهة، سطح', vEn: 'Planted-balcony apartments, lobby, roof terrace' },
+        { kAr: 'الخامات الرئيسية', kEn: 'Materials', vAr: 'حجر جيري فاتح، خشب ساج، زجاج', vEn: 'Pale limestone, teak timber, glass' },
+        { kAr: 'نطاق العمل', kEn: 'Scope', vAr: 'الواجهات والروشانات · الردهة والوحدات · السطح', vEn: 'Facade & Roshan · Lobby & Units · Roof Terrace' }
+      ],
+      dnaLabelAr: 'لوحة الخامات الحجازية المعاصرة',
+      dnaLabelEn: 'Contemporary Hijazi Palette',
+      swatches: [
+        { nameAr: 'حجر جيري فاتح', nameEn: 'Pale Limestone', hex: '#E5DCCB' },
+        { nameAr: 'خشب ساج دافئ', nameEn: 'Warm Teak', hex: '#7C4B27' },
+        { nameAr: 'أخضر الزيتون', nameEn: 'Olive Foliage', hex: '#5A6848' },
+        { nameAr: 'ظل الردهة', nameEn: 'Lobby Umber', hex: '#2F251E' }
+      ],
+      typeSpecAr: 'النظام المعماري: إطارات حجرية + درفات ساج متحركة (شبك علوي + شرائح سفلية)',
+      typeSpecEn: 'Facade System: Limestone frames + folding dual-weave teak shutters',
+      pillars: [
+        { n: '01', tAr: 'روشان حيّ', tEn: 'Living Roshan', dAr: 'درفات متحركة تتغير واجهة المبنى مع حياة ساكنيه.', dEn: 'Folding shutters letting the facade breathe with residents.' },
+        { n: '02', tAr: 'ردهة ترحيب', tEn: 'Recessed Lobby', dAr: 'مدخل حجري هادئ بأبواب خشبية عالية وأحواض زيتون.', dEn: 'Shaded stone lobby with tall timber doors and olive planters.' },
+        { n: '03', tAr: 'سطح مشترك', tEn: 'Sky Roof Terrace', dAr: 'جلسات خارجية مزروعة بإطلالة مفتوحة على البحر والمدينة.', dEn: 'Planted rooftop terrace overlooking sea and city.' }
+      ],
+      tagsAr: ['عمارة حجازية', 'روشان معاصر', 'ردهة داخلية', 'تراس علوي'],
+      tagsEn: ['Hijazi Modern', 'Folding Roshan', 'Lobby Interior', 'Roof Terrace'],
       cover: 'assets/works/p07-riwaq/cover.webp',
+      coverCapAr: 'الواجهة في الصباح — إيقاع الحجر الجيري ودرفات الساج',
+      coverCapEn: 'The facade in the morning — limestone rhythm and teak shutters',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'الداخل والردهة الرئيسية',
+          tEn: 'Interior Living & Main Lobby',
+          noteAr: 'درفات الساج تفتح الغرفة على النخيل والصباح، وردهة المدخل تستقبل الساكن بوقار الحجر والخشب.',
+          noteEn: 'Folding shutters open living spaces to morning palms, anchored by a monumental timber-and-stone lobby.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p07-riwaq/g_01.webp', capAr: 'من الداخل إلى الشرفة عبر درفات الساج المفتوحة', capEn: 'From inside to the balcony through folding teak screens' }] },
+            { type: 'full', items: [{ src: 'assets/works/p07-riwaq/g_02.webp', capAr: 'الردهة الرئيسية — الحجر الجيري والأبواب الخشبية', capEn: 'The main lobby — pale limestone and tall timber doors' }] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'تفاصيل الروشان وتراس السطح',
+          tEn: 'Timber Craft & Rooftop Terrace',
+          noteAr: 'قراءة قريبة لحرفية الخشب والنقش المعماري صعوداً إلى جلسات السطح المفتوحة.',
+          noteEn: 'Close-up joinery of the dual-pattern teak screens ascending to the planted sea-view roof.',
+          spreads: [
+            { type: 'pair', items: [
+              { src: 'assets/works/p07-riwaq/g_04.webp', capAr: 'الشرفات نحو السماء', capEn: 'Balconies, looking up' },
+              { src: 'assets/works/p07-riwaq/g_05.webp', capAr: 'صباح على الشرفة المزروعة', capEn: 'Morning on the planted balcony' }
+            ] },
+            { type: 'pair', items: [
+              { src: 'assets/works/p07-riwaq/g_06.webp', capAr: 'درفتا الساج — الشبك العلوي والشرائح السفلية', capEn: 'The two teak leaves — lattice above, slats below' },
+              { src: 'assets/works/p07-riwaq/g_07.webp', capAr: 'على الرصيف أمام المدخل الغائر', capEn: 'On the pavement before the recessed entry' }
+            ] },
+            { type: 'full', items: [{ src: 'assets/works/p07-riwaq/g_03.webp', capAr: 'السطح — تراس مزروع مطلّ على الأفق', capEn: 'The roof terrace overlooking the horizon' }] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p07-riwaq/cover.webp',
-        'assets/works/p07-riwaq/g_01.webp',
-        'assets/works/p07-riwaq/g_02.webp',
-        'assets/works/p07-riwaq/g_03.webp',
-        'assets/works/p07-riwaq/g_04.webp',
-        'assets/works/p07-riwaq/g_05.webp',
-        'assets/works/p07-riwaq/g_06.webp',
-        'assets/works/p07-riwaq/g_07.webp'
+        'assets/works/p07-riwaq/cover.webp', 'assets/works/p07-riwaq/g_01.webp', 'assets/works/p07-riwaq/g_02.webp',
+        'assets/works/p07-riwaq/g_04.webp', 'assets/works/p07-riwaq/g_05.webp', 'assets/works/p07-riwaq/g_06.webp',
+        'assets/works/p07-riwaq/g_07.webp', 'assets/works/p07-riwaq/g_03.webp'
       ]
     },
     {
       id: 'brand-phvse',
       cat: 'brand',
-      statusAr: 'هوية جريئة · موسيقى وثقافة',
-      statusEn: 'Bold Identity · Music & Culture',
+      track: 'brand',
+      logo: 'assets/brand-logos/phvse-light.svg',
+      mascot: 'assets/brand-logos/phvse-bit.png',
+      theme: {
+        bg: '#050507', surface: '#101014', ink: '#f4f0e6',
+        muted: 'rgba(244,240,230,0.64)', line: 'rgba(244,240,230,0.12)',
+        accent: '#b8f24a', accentInk: '#050507', barBg: 'rgba(5,5,7,0.92)'
+      },
+      statusAr: 'هوية جريئة · موسيقى وثقافة وشخصية BIT',
+      statusEn: 'Bold Brand World · Music, Culture & BIT',
       catAr: 'هويات بصرية',
       catEn: 'Brand Identity',
       titleAr: 'هوية فيز (PHVSE)',
       titleEn: 'PHVSE Brand World',
-      hookAr: 'عالم بصري صاخب بشخصية BIT البكسلية يمتد من شاشات المسرح إلى الكاسيت ومعدات الاستوديو.',
-      hookEn: 'High-voltage sound & culture brand powered by pixel mascot BIT across stages, vinyl, and studio gear.',
-      challengeAr: 'صناعة هوية علامة موسيقية وثقافية شابة تخطف العين فوراً في السوشل والمسارح وتبني مجتمعاً وفياً.',
-      challengeEn: 'Launching a youth music and creative studio brand built to dominate stages, merch, and social feeds.',
-      solutionAr: 'نظام ألوان نيون وأسود عميق، شخصية BIT الخاصة، وتطبيقات حقيقية على المسرح والأسطوانات والمعدات.',
-      solutionEn: 'Electric lime & magenta over deep ink, bespoke pixel mascot BIT, and tactile music hardware collateral.',
-      deliverablesAr: 'الهوية البصرية وشخصية BIT · تطبيقات المسرح والاستوديو · الأسطوانات والمنتجات والبوسترات',
-      deliverablesEn: 'Visual identity & BIT character · Stage & studio hardware · Vinyl, cassettes & posters',
-      tagsAr: ['هوية جريئة', 'شخصية 3D/Pixel', 'موسيقى وثقافة'],
-      tagsEn: ['Bold Identity', 'Mascot World', 'Music Culture'],
+      hookAr: 'عالم موسيقي مبني بالكامل على شبكة بكسل واحدة: الشعار، شخصية BIT، والخط الخاص عبر المسرح والاستوديو.',
+      hookEn: 'A pixel-built music universe where the wordmark, BIT mascot, and custom typeface share one exact grid.',
+      manifestoAr: '«EVERY MOVE ADDS RESOLUTION — أربعة أجنحة تحت شبكة بكسل واحدة.»',
+      manifestoEn: '“EVERY MOVE ADDS RESOLUTION — Records · Studio · LEVEL UP · BIT.”',
+      essayAr: 'تعمل PHVSE كمنظومة موسيقية وثقافية متكاملة عبر أربعة أسماء: PHVSE Records للإنتاج، PHVSE Studio للتسجيل، مجتمع LEVEL UP لمسيرة الفنانين، وشخصية BIT البكسلية المبنية على شبكة 12×13 مع خط PHVSE BIT Text الخاص. نظام صاخب ومنضبط ينبض بالحركة على شاشات المسارح والأسطوانات ومعدات الصوت.',
+      essayEn: 'PHVSE operates through four unified divisions — PHVSE Records, PHVSE Studio, the LEVEL UP music-career community, and BIT, a custom pixel character drawn on a 12×13 grid. Built around the custom PHVSE BIT Text typeface and an electric black-cream-lime-pink palette across stage LEDs, vinyl, cassettes, and studio gear.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Discipline', vAr: 'هوية موسيقية وشخصية علامة', vEn: 'Music Brand & Mascot System' },
+        { kAr: 'أقسام العلامة', kEn: 'Divisions', vAr: 'Records · Studio · LEVEL UP · BIT', vEn: 'Records · Studio · LEVEL UP · BIT' },
+        { kAr: 'الخطوط المعتمدة', kEn: 'Typography', vAr: 'PHVSE BIT Text (خاص) + Inter', vEn: 'PHVSE BIT Text (Custom) + Inter' },
+        { kAr: 'المخرجات', kEn: 'Deliverables', vAr: 'الشعار · شخصية BIT · المسرح · معدات الاستوديو', vEn: 'Wordmark · BIT Mascot · Stage · Studio Gear' }
+      ],
+      dnaLabelAr: 'الألوان الرسمية لفيز (اضغط للنسخ)',
+      dnaLabelEn: 'Official PHVSE Palette (Click to Copy)',
+      swatches: [
+        { nameAr: 'أسود حبري', nameEn: 'Ink Black', hex: '#000000' },
+        { nameAr: 'لايم كهربائي', nameEn: 'Electric Lime', hex: '#B8F24A' },
+        { nameAr: 'وردي نيون', nameEn: 'Signal Pink', hex: '#FF4F81' },
+        { nameAr: 'كريمي دافئ', nameEn: 'Cream', hex: '#F4F0E6' },
+        { nameAr: 'أزرق سماوي', nameEn: 'Sky Blue', hex: '#4FB3FF' },
+        { nameAr: 'أصفر شمسي', nameEn: 'Sun Yellow', hex: '#FFC83D' }
+      ],
+      typeSpecAr: 'الشخصية: BIT مرسومة على شبكة 12 × 13 بكسل بتعابير حية',
+      typeSpecEn: 'Mascot: BIT built on a strict 12 × 13 pixel grid with live expressions',
+      pillars: [
+        { n: '01', tAr: 'شبكة بكسل موحّدة', tEn: 'One Pixel Grid', dAr: 'الشعار والخط والشخصية يتقاسمون نفس الوحدة الهندسية.', dEn: 'Wordmark, typeface, and BIT share one exact grid.' },
+        { n: '02', tAr: 'أربع منصّات', tEn: 'Four Divisions', dAr: 'نظام مرن يجمع Records و Studio و LEVEL UP و BIT.', dEn: 'Flexible architecture across label, studio & community.' },
+        { n: '03', tAr: 'ثقافة ملموسة', tEn: 'Physical Culture', dAr: 'من شاشات المسارح الضخمة إلى الفينيل والكاسيت والستيكرز.', dEn: 'From stage LED walls to vinyl sleeves, gear & passes.' }
+      ],
+      tagsAr: ['هوية موسيقية', 'شخصية BIT', 'مسارح ومعدات', 'خط بكسل خاص'],
+      tagsEn: ['Music Identity', 'BIT Mascot', 'Stage & Gear', 'Custom Pixel Type'],
       cover: 'assets/works/p02-phvse/cover.webp',
+      coverCapAr: 'شاشة المسرح LED — الحضور الحي لعلامة PHVSE',
+      coverCapEn: 'Stage LED Wall — live concert presence of PHVSE',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'عالم BIT والإصدارات الموسيقية',
+          tEn: 'BIT Character World & Music Releases',
+          noteAr: 'شخصية BIT البكسلية والأسطوانات وسماعات المسرح تبني هوية لا تشبه أحداً.',
+          noteEn: 'BIT mascot, vinyl editions, in-ear monitors, and division lockups built for immediate cultural recognition.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p02-phvse/g_01.webp', capAr: 'شخصية BIT على الشاشة الريترو في الاستوديو', capEn: 'BIT mascot glowing on a retro studio monitor' },
+              { src: 'assets/works/p02-phvse/g_02.webp', capAr: 'غلاف أسطوانة الفينيل — PHVSE Records', capEn: 'Vinyl record sleeve — PHVSE Records' }
+            ] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p02-phvse/g_16.webp', capAr: 'سماعات المراقبة المسرحية المخصصة', capEn: 'Custom stage in-ear monitors' },
+              { src: 'assets/works/p02-phvse/g_19.webp', capAr: 'شخصية BIT وبطاقة الجلسة — شبكة 12×13', capEn: 'BIT expressions & session pass' }
+            ] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p02-phvse/g_10.webp', capAr: 'كاسيت LEVEL UP باللايم والأسود', capEn: 'LEVEL UP edition studio cassette' },
+              { src: 'assets/works/p02-phvse/g_20.webp', capAr: 'أقسام العلامة — Records · Studio · LEVEL UP', capEn: 'Brand architecture — Records · Studio · LEVEL UP' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'معدات الاستوديو وتفاصيل الصوت',
+          tEn: 'Studio Hardware & Acoustic Collateral',
+          noteAr: 'تطبيق الهوية على أدق تفاصيل غرفة التسجيل من وحدات المزج إلى جدار العزل.',
+          noteEn: 'Bringing the identity onto mixing faders, beat pads, patch cables, tape reels, and acoustic walls.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p02-phvse/g_05.webp', capAr: 'كابل التوصيل الوردي — Signal Pink', capEn: 'Studio patch cable with Signal Pink accent' },
+              { src: 'assets/works/p02-phvse/g_06.webp', capAr: 'بكرة الشريط الرئيسي — Master Tape Reel', capEn: 'Analog master tape reel' }
+            ] },
+            { type: 'pair', cls: 'is-sq-pair', items: [
+              { src: 'assets/works/p02-phvse/g_03.webp', capAr: 'وحدة المزج الصوتي — Mixing Fader', capEn: 'Console mixing fader in Electric Lime' },
+              { src: 'assets/works/p02-phvse/g_04.webp', capAr: 'لوحة الإيقاع — Beat Pad', capEn: 'Illuminated studio beat pad' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p02-phvse/g_07.webp', capAr: 'فلتر المايكروفون في الاستوديو', capEn: 'Studio microphone pop filter' },
+              { src: 'assets/works/p02-phvse/g_08.webp', capAr: 'جدار العزل الصوتي المعماري', capEn: 'Acoustic diffuser studio wall' },
+              { src: 'assets/works/p02-phvse/g_09.webp', capAr: 'حقيبة معدات التسجيل والجولات', capEn: 'Touring recording gear flight case' }
+            ] }
+          ]
+        },
+        {
+          num: '03',
+          tAr: 'مجتمع LEVEL UP والملصقات',
+          tEn: 'LEVEL UP Community & Collectibles',
+          noteAr: 'مساحة مجتمع الفنانين، بطاقات الجلسات، وبوستر اختبار الصوت.',
+          noteEn: 'Artist workspace graphics, session passes, BIT stickers, and Sound Check posters.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p02-phvse/g_17.webp', capAr: 'خطة الإصدار الموسيقي — FINISH THE TRACK · BUILD THE PLAN · PRESS PLAY', capEn: 'LEVEL UP music release workflow' }] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p02-phvse/g_12.webp', capAr: 'بطاقة جلسة الاستوديو', capEn: 'Backstage session pass' },
+              { src: 'assets/works/p02-phvse/g_13.webp', capAr: 'ملصق شخصية BIT', capEn: 'Die-cut BIT sticker' },
+              { src: 'assets/works/p02-phvse/g_15.webp', capAr: 'بوستر SOUND CHECK', capEn: 'SOUND CHECK pixel equalizer poster' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p02-phvse/cover.webp',
-        'assets/works/p02-phvse/g_01.webp',
-        'assets/works/p02-phvse/g_02.webp',
-        'assets/works/p02-phvse/g_03.webp',
-        'assets/works/p02-phvse/g_04.webp',
-        'assets/works/p02-phvse/g_05.webp',
-        'assets/works/p02-phvse/g_06.webp',
-        'assets/works/p02-phvse/g_07.webp',
-        'assets/works/p02-phvse/g_08.webp',
-        'assets/works/p02-phvse/g_09.webp',
-        'assets/works/p02-phvse/g_10.webp',
-        'assets/works/p02-phvse/g_11.webp',
-        'assets/works/p02-phvse/g_12.webp',
-        'assets/works/p02-phvse/g_13.webp',
-        'assets/works/p02-phvse/g_14.webp',
-        'assets/works/p02-phvse/g_15.webp',
-        'assets/works/p02-phvse/g_16.webp',
-        'assets/works/p02-phvse/g_17.webp',
-        'assets/works/p02-phvse/g_18.webp',
-        'assets/works/p02-phvse/g_19.webp',
-        'assets/works/p02-phvse/g_20.webp'
+        'assets/works/p02-phvse/cover.webp', 'assets/works/p02-phvse/g_01.webp', 'assets/works/p02-phvse/g_02.webp',
+        'assets/works/p02-phvse/g_16.webp', 'assets/works/p02-phvse/g_19.webp', 'assets/works/p02-phvse/g_10.webp',
+        'assets/works/p02-phvse/g_20.webp', 'assets/works/p02-phvse/g_05.webp', 'assets/works/p02-phvse/g_06.webp',
+        'assets/works/p02-phvse/g_03.webp', 'assets/works/p02-phvse/g_04.webp', 'assets/works/p02-phvse/g_07.webp',
+        'assets/works/p02-phvse/g_08.webp', 'assets/works/p02-phvse/g_09.webp', 'assets/works/p02-phvse/g_17.webp',
+        'assets/works/p02-phvse/g_12.webp', 'assets/works/p02-phvse/g_13.webp', 'assets/works/p02-phvse/g_15.webp'
       ]
     },
     {
       id: 'sys-relay',
       cat: 'sys',
+      track: 'ai',
+      logo: 'assets/brand-logos/relay-sig.svg',
+      theme: {
+        bg: '#0b0d11', surface: '#13161c', ink: '#f3f3f3',
+        muted: 'rgba(243,243,243,0.62)', line: 'rgba(243,243,243,0.12)',
+        accent: '#00e1b3', accentInk: '#0b0d11', barBg: 'rgba(11,13,17,0.92)'
+      },
       statusAr: 'نظام إنتاج بالذكاء الصناعي · تطبيق ومنصّة',
-      statusEn: 'AI Production System · App & Web',
+      statusEn: 'AI Production OS · Multi-Device Product',
       catAr: 'أنظمة وتجارب رقمية',
       catEn: 'AI & Digital Systems',
       titleAr: 'نظام ريلاي (RELAY System)',
-      titleEn: 'RELAY AI Production System',
-      hookAr: 'نظام تشغيل ذكي يدير البريف، الوكلاء الذكيين، المراجعات، والتسليم ثلاثي الأبعاد عبر كل الأجهزة.',
-      hookEn: 'AI production operating system orchestrating briefs, autonomous agents, approvals, and 3D delivery.',
-      challengeAr: 'تقليص زمن تسليم المشاريع الإبداعية والمعمارية وإزالة تشتت التعديلات بين العميل وفريق الإنتاج.',
-      challengeEn: 'Compressing agency delivery cycles and eliminating scattered approval loops across client and studio teams.',
-      solutionAr: 'بناء لوحة إنتاج وتطبيق جوال («دورك») بواجهات داكنة واضحة تربط الوكلاء الذكيين بقرارات العميل فوراً.',
-      solutionEn: 'High-contrast production board, mobile "Your Turn" app, and live AI agent pipeline from intake to delivery.',
-      deliverablesAr: 'تصميم واجهات النظام والويب · تطبيق الجوال للموافقات · شاشات الوكلاء الذكيين والتسليم 3D',
-      deliverablesEn: 'Production OS & web UI · Mobile approval app · AI agents & 3D delivery screens',
-      tagsAr: ['أنظمة AI', 'تطبيق ومنصة', 'إدارة إنتاج'],
-      tagsEn: ['AI Agents OS', 'Multi-Device UI', 'Workflow System'],
+      titleEn: 'RELAY Production OS',
+      hookAr: 'النظام يجهّز. فريقك يقرّر — نظام إنتاج بالذكاء الصناعي يمتد من البريف حتى التسليم على مقاس فريقك.',
+      hookEn: 'The system prepares. Your team decides — AI production pipelines built around your team from brief to delivery.',
+      manifestoAr: '«النظام يجهّز ما يتكرر في كل مرحلة، ويضيء الفيروزي فقط عندما يصبح القرار: دورك.»',
+      manifestoEn: '“One colour, one meaning: Turquoise lights up only where a human decision waits — Your Turn.”',
+      essayAr: 'تبني RELAY نظام الإنتاج الذكي لمكاتب العمارة ووكالات البراندينق والتسويق فوق أدواتها الحالية: يحوّل كل طلب إلى بريف منظّم، يشغّل الوكلاء الذكيين لتجهيز المسودات والمقارنات والمقاسات، ثم يسلم القرار للفريق بإشارة فيروزية واضحة («دورك») ليخرج التسليم مرتباً ومؤرشفاً دون أن يعتمد النظام شيئاً نيابة عن الإنسان.',
+      essayEn: 'RELAY builds custom AI production systems for architecture firms, branding studios, and marketing teams on top of the tools they already use. Agents handle intake, drafts, comparisons, and QA checks across desktop and mobile, lighting up Turquoise exclusively at human approval gates so teams ship 3× faster without losing taste.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Product', vAr: 'نظام إنتاج ووكلاء ذكاء صناعي', vEn: 'AI Production Operating System' },
+        { kAr: 'المسارات', kEn: 'Pipeline', vAr: '01 البريف · 02 الوكلاء · 03 القرار والتسليم', vEn: '01 Intake · 02 Agents · 03 Decision & Delivery' },
+        { kAr: 'قاعدة الواجهة', kEn: 'UI Rule', vAr: 'لون واحد لمعنى واحد: الفيروزي = دورك', vEn: 'One colour, one meaning: Turquoise = Your Turn' },
+        { kAr: 'الأجهزة', kEn: 'Surfaces', vAr: 'لوحة الويب · تطبيق الجوال · شاشات الاجتماعات', vEn: 'Web Board · Mobile App · Studio Review Screens' }
+      ],
+      dnaLabelAr: 'نظام إشارات الواجهة (اضغط للنسخ)',
+      dnaLabelEn: 'Interface Signal Tokens (Click to Copy)',
+      swatches: [
+        { nameAr: 'فيروزي الإشارة (دورك)', nameEn: 'Signal Turquoise', hex: '#00E1B3' },
+        { nameAr: 'أخضر مطبوع', nameEn: 'Persian Green', hex: '#00B99B' },
+        { nameAr: 'أسود التشغيل', nameEn: 'Rich Black', hex: '#0F0F13' },
+        { nameAr: 'رمادي الوكلاء', nameEn: 'Battleship Gray', hex: '#848486' }
+      ],
+      typeSpecAr: 'الخطوط: RELAY Bar Display + RELAY Arabic Display + IBM Plex Sans Arabic',
+      typeSpecEn: 'Type: RELAY Bar Display + RELAY Arabic Display + IBM Plex Sans Arabic',
+      pillars: [
+        { n: '01', tAr: 'استقبال البريف', tEn: '01 Intake', dAr: 'كل رسالة أو اجتماع يتحول فوراً لبريف منظّم بلا نواقص.', dEn: 'Every message or call becomes a structured brief on day one.' },
+        { n: '02', tAr: 'إنتاج الوكلاء', tEn: '02 Production', dAr: 'الوكلاء يجهّزون المسودات والخيارات والمقارنات والفحوصات.', dEn: 'Agents prepare drafts, variations, comparisons & checks.' },
+        { n: '03', tAr: 'القرار والتسليم', tEn: '03 Your Turn', dAr: 'إشارة فيروزية واحدة للاعتماد، وتسليم نهائي مرتّب ومؤرشف.', dEn: 'One turquoise signal to approve, leaving delivery archived.' }
+      ],
+      tagsAr: ['وكلاء AI', 'تطبيق دورك', 'عربي RTL', 'مكاتب عمارة ووكالات'],
+      tagsEn: ['AI Agents', 'Your Turn App', 'Arabic RTL', 'Studio Pipeline'],
       cover: 'assets/works/p10-relay-sys/cover.webp',
+      coverCapAr: 'لوحة الإنتاج الحية على اللابتوب — RELAY Production Board',
+      coverCapEn: 'Live RELAY Production Board on desktop',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'المنظومة عبر الأجهزة (لابتوب · جوال · غرفة المراجعة)',
+          tEn: 'Multi-Device Studio Ecosystem',
+          noteAr: 'سواء كنت في المكتب أو في الموقع أو في اجتماع فريق، القرار يصلك بضغطة واحدة.',
+          noteEn: 'Seamless handoff between desktop production boards, mobile approvals, and team review rooms.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_01.webp', capAr: 'تطبيق «دورك» على الجوال — اعتماد فوري', capEn: '“Your Turn” mobile app for instant approvals' },
+              { src: 'assets/works/p10-relay-sys/g_02.webp', capAr: 'الموقع التعريفي للنظام على سطح المكتب', capEn: 'RELAY platform desktop website' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_03.webp', capAr: 'تزامن اللابتوب والجوال في مساحة المعماري', capEn: 'Synchronized laptop & mobile studio workflow' },
+              { src: 'assets/works/p10-relay-sys/g_05.webp', capAr: 'شاشة مراجعة الفريق واتخاذ القرار', capEn: 'Executive team review & decision room' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'رحلة التشغيل داخل الواجهة: من البريف للتسليم ثلاثي الأبعاد',
+          tEn: 'Inside the UI: Intake → Agents → Decision → 3D Delivery',
+          noteAr: 'أربع شاشات فعلية تشرح كيف يتحول الطلب إلى مخرج معتمد بسرعة ٣ أضعاف السوق.',
+          noteEn: 'Four core product interfaces showing how autonomous agents prepare work for rapid human sign-off.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_09.webp', capAr: '01 / بريف جديد — تنظيم المتطلبات من اليوم الأول', capEn: '01 / Structured brief intake interface' },
+              { src: 'assets/works/p10-relay-sys/g_07.webp', capAr: '02 / الوكلاء يعملون — متابعة التقدم لحظة بلحظة', capEn: '02 / Live AI agents execution pipeline' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_06.webp', capAr: '03 / قرار الفريق — مقارنة الخيارات والاعتماد', capEn: '03 / Team decision & visual comparison round' },
+              { src: 'assets/works/p10-relay-sys/g_08.webp', capAr: '04 / جاهز للتسليم — مخرجات ومجسّمات 3D منظمة', capEn: '04 / Ready for delivery — 3D & final asset pack' }
+            ] }
+          ]
+        },
+        {
+          num: '03',
+          tAr: 'رؤية محطة المراجعة والشاشات المتعددة',
+          tEn: 'Review Station & Command Vision',
+          noteAr: 'تجسيد بصري لمركز التحكم الإبداعي الذي يرفع سقف ما يستطيع فريقك إنتاجه.',
+          noteEn: 'Visualizing the multi-screen command environment that raises the ceiling of what a team can ship.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_11.webp', capAr: 'محطة مراجعة الأفكار — نافذة القرار', capEn: 'Idea review station — the approval window' },
+              { src: 'assets/works/p10-relay-sys/g_12.webp', capAr: 'جدار الشاشات المحيطي — مركز التحكم', capEn: 'Multi-screen command wall vision' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p10-relay-sys/g_13.webp', capAr: 'حلقة التتابع وتدفق المراحل', capEn: 'Circular stage handoff flow' },
+              { src: 'assets/works/p10-relay-sys/g_14.webp', capAr: 'منظومة العرض المتعددة للوكلاء', capEn: 'Parallel agent output gallery' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p10-relay-sys/cover.webp',
-        'assets/works/p10-relay-sys/g_01.webp',
-        'assets/works/p10-relay-sys/g_02.webp',
-        'assets/works/p10-relay-sys/g_03.webp',
-        'assets/works/p10-relay-sys/g_04.webp',
-        'assets/works/p10-relay-sys/g_05.webp',
-        'assets/works/p10-relay-sys/g_06.webp',
-        'assets/works/p10-relay-sys/g_07.webp',
-        'assets/works/p10-relay-sys/g_08.webp',
-        'assets/works/p10-relay-sys/g_09.webp',
-        'assets/works/p10-relay-sys/g_10.webp',
-        'assets/works/p10-relay-sys/g_11.webp',
-        'assets/works/p10-relay-sys/g_12.webp',
-        'assets/works/p10-relay-sys/g_13.webp',
-        'assets/works/p10-relay-sys/g_14.webp',
-        'assets/works/p10-relay-sys/g_15.webp'
+        'assets/works/p10-relay-sys/cover.webp', 'assets/works/p10-relay-sys/g_01.webp', 'assets/works/p10-relay-sys/g_02.webp',
+        'assets/works/p10-relay-sys/g_03.webp', 'assets/works/p10-relay-sys/g_05.webp', 'assets/works/p10-relay-sys/g_09.webp',
+        'assets/works/p10-relay-sys/g_07.webp', 'assets/works/p10-relay-sys/g_06.webp', 'assets/works/p10-relay-sys/g_08.webp',
+        'assets/works/p10-relay-sys/g_11.webp', 'assets/works/p10-relay-sys/g_12.webp', 'assets/works/p10-relay-sys/g_13.webp',
+        'assets/works/p10-relay-sys/g_14.webp'
       ]
     },
     {
       id: 'arch-madar',
       cat: 'arch',
-      statusAr: 'عمارة وتصميم داخلي · مقر أعمال',
+      track: 'arch',
+      theme: {
+        bg: '#0b111c', surface: '#131b2b', ink: '#f2efea',
+        muted: 'rgba(242,239,234,0.62)', line: 'rgba(242,239,234,0.13)',
+        accent: '#d5a760', accentInk: '#0b111c', barBg: 'rgba(11,17,28,0.92)'
+      },
+      statusAr: 'عمارة وتصميم داخلي · مبنى مكاتب ومقر أعمال',
       statusEn: 'Architecture & Interior · Corporate HQ',
       catAr: 'عمارة وتصميم داخلي',
       catEn: 'Architecture & Interiors',
       titleAr: 'مقر مدار (MADAR)',
       titleEn: 'MADAR Corporate HQ',
-      hookAr: 'هيبة معمارية بوقت الغسق بأعمدة حجرية متناسقة وانعكاس مائي وبهو تنفيذي فاخر من الداخل.',
-      hookEn: 'Monumental limestone colonnade glowing at twilight with a mirror pool and walnut-and-stone executive interiors.',
-      challengeAr: 'تصميم مبنى مقر رئيسي يفرض حضوره التجاري على الشارع ويمنح الداخل هدوءاً وفخامة تنفيذية عالية.',
-      challengeEn: 'Designing a headquarters landmark that commands the avenue by night while delivering serene executive interiors.',
-      solutionAr: 'إيقاع أعمدة حجرية بإضاءة معمارية دافئة، بهو استقبال رحب بإطلالة زجاجية، وقاعات اجتماعات بخشب الجوز.',
-      solutionEn: 'Rhythmic stone colonnades with warm architectural grazing, glass-wrapped reception lobby, and timber boardrooms.',
-      deliverablesAr: 'التصميم المعماري والإضاءة الليلية · التصميم الداخلي للبهو وقاعات الاجتماعات · لقطات 4K',
-      deliverablesEn: 'HQ architecture & twilight lighting · Executive lobby & boardroom interiors · 4K visualization',
-      tagsAr: ['مقر أعمال', 'إضاءة ليلية', 'تصميم داخلي'],
-      tagsEn: ['Corporate HQ', 'Night Architecture', 'Executive Interior'],
+      hookAr: 'إيقاع حجري منتظم يوحّد المكاتب، ويمنح المدخل الزجاجي عنواناً واضحاً على الشارع.',
+      hookEn: 'A measured rhythm of stone unifies the offices and gives the glazed entrance a clear street presence.',
+      manifestoAr: '«ومع المساء يصير المبنى فانوساً يُقرأ إيقاعه من بعيد.»',
+      manifestoEn: '“At dusk the building becomes a lantern whose rhythm reads from afar.”',
+      essayAr: 'مكعب من ثلاثة طوابق في الحجر الجيري الكريمي، تنتظم واجهاته بزعانف حجرية عميقة متساوية تمتد بكامل الارتفاع وتؤطّر نوافذ زجاجية طويلة. في منتصف الواجهة الطويلة مظلة برونزية رقيقة فوق المدخل، وفي الداخل استقبال ومكاتب تنفيذية من الحجر والبرونز والخشب الدافئ.',
+      essayEn: 'A three-storey cube in cream limestone, its facades ordered by deep full-height stone fins framing tall bays of glass. A slender bronze canopy marks the central street entrance; inside, stone, bronze, and warm timber create a serene executive reception and boardroom overlooking the twilight skyline.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Typology', vAr: 'مبنى مكاتب ومقر أعمال رئيسي', vEn: 'Corporate Offices & Headquarters' },
+        { kAr: 'البرنامج الفراغي', kEn: 'Programme', vAr: 'مكاتب، استقبال، مدخل بمظلة برونزية', vEn: 'Executive offices, reception, canopied entry' },
+        { kAr: 'الخامات الرئيسية', kEn: 'Materials', vAr: 'حجر جيري كريمي، زجاج، برونز', vEn: 'Cream limestone, structural glass, bronze' },
+        { kAr: 'نطاق العمل', kEn: 'Scope', vAr: 'العمارة والإضاءة الليلية · الاستقبال والمكاتب', vEn: 'Architecture & Lighting · Lobby & Offices' }
+      ],
+      dnaLabelAr: 'لوحة الخامات والإضاءة الليلية',
+      dnaLabelEn: 'Twilight Material & Lighting Palette',
+      swatches: [
+        { nameAr: 'حجر جيري كريمي', nameEn: 'Cream Limestone', hex: '#E3D4B8' },
+        { nameAr: 'سماء الساعة الزرقاء', nameEn: 'Blue-Hour Sky', hex: '#142642' },
+        { nameAr: 'برونز معماري', nameEn: 'Architectural Bronze', hex: '#C69550' },
+        { nameAr: 'خشب الجوز', nameEn: 'Executive Walnut', hex: '#63422B' }
+      ],
+      typeSpecAr: 'الإضاءة المعمارية: غسل ضوئي دافئ 2700K على طول الزعانف الحجرية',
+      typeSpecEn: 'Lighting Strategy: Warm 2700K grazing up full-height limestone fins',
+      pillars: [
+        { n: '01', tAr: 'إيقاع الزعانف', tEn: 'Measured Rhythm', dAr: 'أعمدة حجرية عميقة توحّد المبنى وتكسر وهج الشمس.', dEn: 'Deep vertical stone fins unifying mass and shading glass.' },
+        { n: '02', tAr: 'فانوس المساء', tEn: 'Dusk Lantern', dAr: 'إضاءة دافئة تحوّل المقر إلى معلم واضح على الشارع ليلاً.', dEn: 'Calibrated twilight glow turning the HQ into a landmark.' },
+        { n: '03', tAr: 'الداخل التنفيذي', tEn: 'Executive Calm', dAr: 'استقبال وقاعات اجتماعات تجمع الحجر والبرونز والزجاج.', dEn: 'Stone, bronze, and walnut reception and boardrooms.' }
+      ],
+      tagsAr: ['مقر أعمال', 'إضاءة معمارية', 'بهو استقبال', 'مكاتب تنفيذية'],
+      tagsEn: ['Corporate HQ', 'Twilight Lighting', 'Executive Lobby', 'Boardrooms'],
       cover: 'assets/works/p08-madar/cover.webp',
+      coverCapAr: 'انعكاس — مقر مدار على صفحة الماء وقت الغسق',
+      coverCapEn: 'Reflection — MADAR HQ mirrored across water at blue hour',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'الواجهة وإيقاع الحجر في الساعة الزرقاء',
+          tEn: 'Facade & Stone Rhythm at Blue Hour',
+          noteAr: 'تناغم بين عمق الحجر الجيري الدافئ والسماء الزرقاء الداكنة عند الغسق.',
+          noteEn: 'Warm illuminated limestone fins balanced against deep sapphire blue-hour skies.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p08-madar/g_01.webp', capAr: 'مدار في الساعة الزرقاء — منظور الزاوية', capEn: 'MADAR at blue hour — corner perspective' },
+              { src: 'assets/works/p08-madar/g_02.webp', capAr: 'الواجهة الرئيسية والمظلة البرونزية', capEn: 'The main facade and bronze entry canopy' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p08-madar/g_05.webp', capAr: 'تحت المظلة البرونزية للمدخل', capEn: 'Under the bronze entrance canopy' },
+              { src: 'assets/works/p08-madar/g_06.webp', capAr: 'الزعانف الحجرية نحو السماء', capEn: 'The limestone fins, looking up' },
+              { src: 'assets/works/p08-madar/g_07.webp', capAr: 'تفصيل التقاء الحجر والزجاج', capEn: 'Stone and glass junction detail' }
+            ] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'الداخل التنفيذي: الاستقبال والمكاتب',
+          tEn: 'Executive Interiors: Reception & Offices',
+          noteAr: 'هدوء بصري من الحجر الجيري والخشب وإطلالات زجاجية طويلة تؤطّر أفق المساء.',
+          noteEn: 'Serene interiors of honed stone and walnut framing tall bays of twilight views.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p08-madar/g_03.webp', capAr: 'بهو الاستقبال — الحجر والبرونز والزجاج', capEn: 'The reception lobby — stone, bronze, and glass' },
+              { src: 'assets/works/p08-madar/g_04.webp', capAr: 'قاعة المكاتب والاجتماعات بإطلالة الغسق', capEn: 'The executive office and boardroom at dusk' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p08-madar/cover.webp',
-        'assets/works/p08-madar/g_01.webp',
-        'assets/works/p08-madar/g_02.webp',
-        'assets/works/p08-madar/g_03.webp',
-        'assets/works/p08-madar/g_04.webp',
-        'assets/works/p08-madar/g_05.webp',
-        'assets/works/p08-madar/g_06.webp',
-        'assets/works/p08-madar/g_07.webp'
+        'assets/works/p08-madar/cover.webp', 'assets/works/p08-madar/g_01.webp', 'assets/works/p08-madar/g_02.webp',
+        'assets/works/p08-madar/g_05.webp', 'assets/works/p08-madar/g_06.webp', 'assets/works/p08-madar/g_07.webp',
+        'assets/works/p08-madar/g_03.webp', 'assets/works/p08-madar/g_04.webp'
       ]
     },
     {
       id: 'brand-relay',
       cat: 'brand',
-      statusAr: 'هوية بصرية متكاملة · مطبوعات وحملات',
-      statusEn: 'Full Brand Identity · Print & OOH',
+      track: 'brand',
+      logo: 'assets/brand-logos/relay-light.svg',
+      theme: {
+        bg: '#0f0f13', surface: '#18181f', ink: '#f3f3f3',
+        muted: 'rgba(243,243,243,0.62)', line: 'rgba(243,243,243,0.12)',
+        accent: '#00e1b3', accentInk: '#0f0f13', barBg: 'rgba(15,15,19,0.92)'
+      },
+      statusAr: 'هوية بصرية معتمدة · مطبوعات وحملات وميدان',
+      statusEn: 'Approved Brand Identity · Print & OOH',
       catAr: 'هويات بصرية',
       catEn: 'Brand Identity',
       titleAr: 'هوية ريلاي (RELAY)',
       titleEn: 'RELAY Brand Identity',
-      hookAr: 'هوية تقنية حادة بالفيروزي والأسود العميق تجسّد لحظة التسليم المثالية عبر البوسترات والمطبوعات.',
-      hookEn: 'Razor-sharp turquoise and obsidian identity built around the precision of the relay handoff.',
-      challengeAr: 'صياغة لغة بصرية جريئة لشركة أنظمة إنتاج ذكية تبتعد عن كليشيهات التقنية وتلفت الانتباه فوراً.',
-      challengeEn: 'Forging a bold visual language for an AI production company that breaks free from generic tech clichés.',
-      solutionAr: 'رمز التبادل الحركي، لوحة فيروزي وأسود صارخة، سلسلة بوسترات عربية وإنجليزية، وقرطاسية ومطبوعات تسليم.',
-      solutionEn: 'Kinetic baton symbol, stark turquoise-on-black palette, bilingual poster series, and tactile handoff collateral.',
-      deliverablesAr: 'الشعار والهوية البصرية · البوسترات ولوحات الطرق · القرطاسية وبطاقات الفريق والتغليف',
-      deliverablesEn: 'Logo & visual system · Bilingual posters & OOH · Stationery, passes & packaging',
-      tagsAr: ['هوية تقنية', 'بوسترات وحملات', 'مطبوعات'],
-      tagsEn: ['Tech Brand', 'Posters & OOH', 'Stationery'],
+      hookAr: 'عنصر واحد يصنع الهوية كلها: الشريط المتداخل — حيث يلتقي السعي بالتسليم وتُفتح نافذة القرار.',
+      hookEn: 'One element builds the entire identity: two overlapping bars framing the exchange zone where every handoff raises the work.',
+      manifestoAr: '«نرفع سقف ما تستطيع إنتاجه — لون واحد، لمعنى واحد: الدور عليك.»',
+      manifestoEn: '“We raise the ceiling of what you can produce — one colour, one meaning: Your Turn.”',
+      essayAr: 'في سباق التتابع يمرّر العدّاء العصا داخل «منطقة التبادل» حيث يتقاطع العدّاءان. من هذه اللحظة صُمّمت هوية RELAY: شريط واحد يعني «دورك» (مؤشر RELAY_)، وشريطان متداخلان يصعد الثاني منهما أعلى من الأول ليصنعا نافذة مقطوعة يظهر فيها العمل. الفيروزي لا يُستخدم للزينة أبداً؛ بل يضيء فقط عندما تنتظر المرحلة قرارك.',
+      essayEn: 'In a relay race, the baton passes inside the exchange zone where two runners overlap. RELAY’s entire identity is constructed from that single geometric bar: overlapping bars stepping upward to cut a clean window where work is approved. Ink and paper carry everything; Turquoise appears strictly when a decision awaits you.',
+      meta: [
+        { kAr: 'التصنيف', kEn: 'Discipline', vAr: 'هوية بصرية كاملة ومطبوعات', vEn: 'Full Visual Identity & Print' },
+        { kAr: 'الفكرة المركزية', kEn: 'Core Idea', vAr: 'شريط التبادل ونافذة القرار الصاعدة', vEn: 'Ascending exchange bar & decision window' },
+        { kAr: 'الخطوط المعتمدة', kEn: 'Typography', vAr: 'RELAY Bar & Arabic Display + IBM Plex', vEn: 'RELAY Bar & Arabic Display + IBM Plex' },
+        { kAr: 'المخرجات', kEn: 'Deliverables', vAr: 'الشعار · البوسترات · القرطاسية · اللافتات', vEn: 'Logo Family · Posters · Stationery · Signage' }
+      ],
+      dnaLabelAr: 'الألوان الرسمية لريلاي (اضغط للنسخ)',
+      dnaLabelEn: 'Official RELAY Palette (Click to Copy)',
+      swatches: [
+        { nameAr: 'فيروزي (دورك)', nameEn: 'Turquoise (Your Turn)', hex: '#00E1B3' },
+        { nameAr: 'أخضر فارسي', nameEn: 'Persian Green', hex: '#00B99B' },
+        { nameAr: 'أسود غني', nameEn: 'Rich Black', hex: '#0F0F13' },
+        { nameAr: 'دخان أبيض', nameEn: 'White Smoke', hex: '#F3F3F3' }
+      ],
+      typeSpecAr: 'القاعدة البصرية: الفيروزي لا يزيّن؛ يضيء فقط عند لحظة القرار والتسليم',
+      typeSpecEn: 'Visual Law: Turquoise never decorates; it signals your turn and delivery only',
+      pillars: [
+        { n: '01', tAr: 'منطقة التبادل', tEn: 'Exchange Zone', dAr: 'شريطان متداخلان يصنعان نافذة حقيقية لعرض المخرجات.', dEn: 'Two overlapping bars cutting a window for live work.' },
+        { n: '02', tAr: 'صعود كل مرحلة', tEn: 'Every Handoff Rises', dAr: 'الشريط الثاني أعلى دائماً: كل تسليم يرفع جودة المشروع.', dEn: 'The second bar sits higher: every handoff elevates craft.' },
+        { n: '03', tAr: 'انضباط لوني صارم', tEn: 'Color Discipline', dAr: 'الحبر والورق يحملان الهوية، والفيروزي إشارة نقية للقرار.', dEn: 'Ink and paper carry the world; turquoise signals action.' }
+      ],
+      tagsAr: ['هوية تقنية', 'بوسترات ثنائية', 'قرطاسية وتغليف', 'لافتات مكاتب'],
+      tagsEn: ['Tech Identity', 'Bilingual Posters', 'Stationery & Tape', 'Wayfinding'],
       cover: 'assets/works/p03-relay/cover.webp',
+      coverCapAr: 'سلسلة البوسترات العربية — «نرفع سقف ما تستطيع إنتاجه · الدور عليك»',
+      coverCapEn: 'Arabic poster series — “Raise your ceiling · Your Turn”',
+      chapters: [
+        {
+          num: '01',
+          tAr: 'لحظة التبادل والقرطاسية والتغليف',
+          tEn: 'The Handoff, Stationery & Delivery Kit',
+          noteAr: 'بطاقات العمل، مقترح النظام، ملف البريف، وشريط التسليم الفيروزي.',
+          noteEn: 'Tactile print artifacts translating the baton handoff into cards, proposals, folders, and delivery tape.',
+          spreads: [
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p03-relay/g_02.webp', capAr: 'لحظة تبادل بطاقة العمل', capEn: 'Business card handoff' },
+              { src: 'assets/works/p03-relay/g_03.webp', capAr: 'منظومة القرطاسية والمراسلات الرسمية', capEn: 'Complete corporate stationery suite' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p03-relay/g_04.webp', capAr: 'كتيّب مقترح بناء نظام الإنتاج', capEn: 'Production system proposal book' },
+              { src: 'assets/works/p03-relay/g_05.webp', capAr: 'ملف البريف المنظّم', capEn: 'Structured project brief folder' }
+            ] },
+            { type: 'full', items: [{ src: 'assets/works/p03-relay/g_12.webp', capAr: 'صندوق التسليم وشريط RELAY DELIVERED الفيروزي', capEn: 'Handover box sealed with Turquoise delivery tape' }] }
+          ]
+        },
+        {
+          num: '02',
+          tAr: 'الحضور الميداني والملصقات ولافتات المكتب',
+          tEn: 'Posters, Wayfinding & Environmental Presence',
+          noteAr: 'امتداد الهوية إلى جدار الاستقبال، غرف المراجعة، بطاقات الفريق، واللوحات.',
+          noteEn: 'Extending the bar language across reception walls, review rooms, team passes, and posters.',
+          spreads: [
+            { type: 'full', items: [{ src: 'assets/works/p03-relay/g_07.webp', capAr: 'جدار الاستقبال — حضور هادئ ومنضبط', capEn: 'Minimalist studio reception wall' }] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p03-relay/g_06.webp', capAr: 'سلسلة البوسترات الإنجليزية — YOUR TURN / HANDOFF', capEn: 'Latin poster series — YOUR TURN / HANDOFF' },
+              { src: 'assets/works/p03-relay/g_13.webp', capAr: 'منطقة التبادل — أصل الفكرة البصرية', capEn: 'The Exchange Zone — visual concept poster' }
+            ] },
+            { type: 'pair', cls: 'is-land-pair', items: [
+              { src: 'assets/works/p03-relay/g_10.webp', capAr: 'شاشة العرض التنفيذي للعملاء', capEn: 'Executive presentation room display' },
+              { src: 'assets/works/p03-relay/g_11.webp', capAr: 'لافتة الفعاليات والمعارض', capEn: 'Exhibition roll-up banner' }
+            ] },
+            { type: 'trio', items: [
+              { src: 'assets/works/p03-relay/g_08.webp', capAr: 'لافتة غرفة المراجعة — Review 02', capEn: 'Review Room architectural signage' },
+              { src: 'assets/works/p03-relay/g_09.webp', capAr: 'بطاقة فريق المراجعة', capEn: 'Review team lanyard pass' },
+              { src: 'assets/works/p03-relay/g_15.webp', capAr: 'نسختا محضر الاستلام والتسليم', capEn: 'Dual handover & sign-off forms' }
+            ] }
+          ]
+        }
+      ],
       gallery: [
-        'assets/works/p03-relay/cover.webp',
-        'assets/works/p03-relay/g_01.webp',
-        'assets/works/p03-relay/g_02.webp',
-        'assets/works/p03-relay/g_03.webp',
-        'assets/works/p03-relay/g_04.webp',
-        'assets/works/p03-relay/g_05.webp',
-        'assets/works/p03-relay/g_06.webp',
-        'assets/works/p03-relay/g_07.webp',
-        'assets/works/p03-relay/g_08.webp',
-        'assets/works/p03-relay/g_09.webp',
-        'assets/works/p03-relay/g_10.webp',
-        'assets/works/p03-relay/g_11.webp',
-        'assets/works/p03-relay/g_12.webp',
-        'assets/works/p03-relay/g_13.webp',
-        'assets/works/p03-relay/g_14.webp',
-        'assets/works/p03-relay/g_15.webp',
-        'assets/works/p03-relay/g_16.webp'
+        'assets/works/p03-relay/cover.webp', 'assets/works/p03-relay/g_02.webp', 'assets/works/p03-relay/g_03.webp',
+        'assets/works/p03-relay/g_04.webp', 'assets/works/p03-relay/g_05.webp', 'assets/works/p03-relay/g_12.webp',
+        'assets/works/p03-relay/g_07.webp', 'assets/works/p03-relay/g_06.webp', 'assets/works/p03-relay/g_13.webp',
+        'assets/works/p03-relay/g_10.webp', 'assets/works/p03-relay/g_11.webp', 'assets/works/p03-relay/g_08.webp',
+        'assets/works/p03-relay/g_09.webp', 'assets/works/p03-relay/g_15.webp'
       ]
     }
   ];
@@ -422,10 +1048,10 @@
       'arch-athar', 'arch-naseem', 'arch-riwaq', 'arch-madar', 'brand-mavna'
     ],
     brands: [
-      'brand-forma', 'brand-phvse', 'brand-mavna', 'brand-relay', 'sys-makeodd'
+      'brand-forma', 'brand-mavna', 'brand-phvse', 'brand-relay', 'sys-makeodd'
     ],
     partners: [
-      'sys-makeodd', 'sys-relay', 'arch-madar', 'brand-forma', 'arch-naseem'
+      'sys-relay', 'sys-makeodd', 'brand-relay', 'arch-madar', 'brand-forma'
     ]
   };
 
@@ -1674,10 +2300,14 @@
     worksGridEl.innerHTML = list.map(function (p) {
       var title = isAr ? p.titleAr : p.titleEn;
       var cat = isAr ? p.catAr : p.catEn;
+      var hook = isAr ? p.hookAr : p.hookEn;
       var arrow = isAr ? '←' : '→';
+      var count = p.gallery ? p.gallery.length : 1;
+      var badgeTxt = isAr ? (count + ' لقطات · افتح المشروع') : (count + ' plates · View Case');
       return (
         '<article class="bj-work-card bj-reveal is-in" tabindex="0" role="button" data-open-project="' + p.id + '" aria-label="' + title + '">' +
           '<div class="bj-work-media">' +
+            '<span class="bj-work-badge">' + badgeTxt + '</span>' +
             '<img src="' + asset(p.cover) + '" alt="' + title + '" loading="lazy" decoding="async" />' +
           '</div>' +
           '<div class="bj-work-body">' +
@@ -1686,6 +2316,7 @@
               '<span class="bj-arrow-pill" aria-hidden="true">' + arrow + '</span>' +
             '</div>' +
             '<span class="bj-work-type">' + cat + '</span>' +
+            '<p class="bj-work-hook">' + hook + '</p>' +
           '</div>' +
         '</article>'
       );
@@ -1699,48 +2330,289 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. SLIDE-OVER PROJECT DRAWER (ZERO PAGE LEAVE + PRE-FILLED WHATSAPP CTA)
+     6. FULL-IMMERSION EDITORIAL CASE STUDY OVERLAY + LIGHTBOX + DEEP LINKS
      ------------------------------------------------------------------------ */
   var drawerEl = document.getElementById('bj-drawer');
   var backdropEl = document.getElementById('bj-drawer-backdrop');
+  var drawerHeadEl = drawerEl ? drawerEl.querySelector('.bj-drawer-head') : null;
+  var drawerFootEl = drawerEl ? drawerEl.querySelector('.bj-drawer-foot') : null;
   var drawerScrollEl = document.getElementById('bj-drawer-scroll');
   var drawerCtaEl = document.getElementById('bj-drawer-cta');
   var drawerKickerEl = document.getElementById('bj-drawer-kicker');
   var openProjectId = null;
+  var csImages = [];
+
+  // Upgrade drawer head controls (Prev/Next + Lang + Close) & footer Book button once
+  var csPrevBtn = null, csNextBtn = null, csLangBtn = null, csBookBtn = null;
+  if (drawerHeadEl) {
+    var existingClose = document.getElementById('bj-drawer-close');
+    var actWrap = document.createElement('div');
+    actWrap.className = 'bj-cs-head-actions';
+    actWrap.innerHTML =
+      '<button type="button" class="bj-cs-nav-btn" id="bj-cs-prev" aria-label="Previous project">‹</button>' +
+      '<button type="button" class="bj-cs-nav-btn" id="bj-cs-next" aria-label="Next project">›</button>' +
+      '<button type="button" class="bj-cs-lang-pill" id="bj-cs-lang" aria-label="Toggle language">EN</button>';
+    if (existingClose) actWrap.appendChild(existingClose);
+    drawerHeadEl.appendChild(actWrap);
+    csPrevBtn = document.getElementById('bj-cs-prev');
+    csNextBtn = document.getElementById('bj-cs-next');
+    csLangBtn = document.getElementById('bj-cs-lang');
+    if (csLangBtn) {
+      csLangBtn.addEventListener('click', function () {
+        setLang(currentLang() === 'ar' ? 'en' : 'ar', true);
+      });
+    }
+  }
+  if (drawerFootEl) {
+    csBookBtn = document.createElement('a');
+    csBookBtn.className = 'bj-cs-book-btn';
+    csBookBtn.href = asset('book/');
+    drawerFootEl.appendChild(csBookBtn);
+  }
+
+  // Create Fullscreen Lightbox once
+  var lbEl = document.createElement('div');
+  lbEl.className = 'bj-lightbox';
+  lbEl.setAttribute('role', 'dialog');
+  lbEl.setAttribute('aria-modal', 'true');
+  lbEl.setAttribute('aria-hidden', 'true');
+  lbEl.innerHTML =
+    '<span class="bj-lb-count" id="bj-lb-count"></span>' +
+    '<button type="button" class="bj-lb-close" id="bj-lb-close">✕</button>' +
+    '<button type="button" class="bj-lb-prev" id="bj-lb-prev" aria-label="Previous image">‹</button>' +
+    '<img id="bj-lb-img" src="" alt="" />' +
+    '<div class="bj-lb-cap" id="bj-lb-cap"></div>' +
+    '<button type="button" class="bj-lb-next" id="bj-lb-next" aria-label="Next image">›</button>';
+  document.body.appendChild(lbEl);
+  var lbImgEl = document.getElementById('bj-lb-img');
+  var lbCapEl = document.getElementById('bj-lb-cap');
+  var lbCountEl = document.getElementById('bj-lb-count');
+  var lbIdx = -1;
+
+  function renderLightbox() {
+    if (lbIdx < 0 || !csImages.length) return;
+    var item = csImages[lbIdx];
+    lbImgEl.src = item.src;
+    lbImgEl.alt = item.cap || '';
+    lbCapEl.textContent = item.cap || '';
+    lbCountEl.textContent = (lbIdx + 1) + ' / ' + csImages.length;
+  }
+
+  function openLightbox(idx) {
+    if (!csImages.length) return;
+    lbIdx = Math.max(0, Math.min(csImages.length - 1, idx));
+    renderLightbox();
+    lbEl.classList.add('is-open');
+    lbEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    lbIdx = -1;
+    lbEl.classList.remove('is-open');
+    lbEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function stepLightbox(dir) {
+    if (lbIdx < 0 || !csImages.length) return;
+    lbIdx = (lbIdx + dir + csImages.length) % csImages.length;
+    renderLightbox();
+  }
+
+  document.getElementById('bj-lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('bj-lb-prev').addEventListener('click', function () { stepLightbox(-1); });
+  document.getElementById('bj-lb-next').addEventListener('click', function () { stepLightbox(1); });
+  lbEl.addEventListener('click', function (ev) {
+    if (ev.target === lbEl) closeLightbox();
+  });
+
+  function applyProjectTheme(p) {
+    if (!drawerEl || !p || !p.theme) return;
+    var t = p.theme;
+    drawerEl.style.setProperty('--cs-bg', t.bg);
+    drawerEl.style.setProperty('--cs-surface', t.surface);
+    drawerEl.style.setProperty('--cs-ink', t.ink);
+    drawerEl.style.setProperty('--cs-muted', t.muted);
+    drawerEl.style.setProperty('--cs-line', t.line);
+    drawerEl.style.setProperty('--cs-accent', t.accent);
+    drawerEl.style.setProperty('--cs-accent-ink', t.accentInk);
+    drawerEl.style.setProperty('--cs-bar-bg', t.barBg);
+  }
+
+  function getProjectSequence() {
+    return orderedProjects();
+  }
+
+  function stepProject(dir) {
+    var seq = getProjectSequence();
+    if (!seq.length || !openProjectId) return;
+    var cur = seq.findIndex(function (x) { return x.id === openProjectId; });
+    if (cur < 0) cur = 0;
+    var next = seq[(cur + dir + seq.length) % seq.length];
+    if (next) openDrawer(next.id);
+  }
+
+  if (csPrevBtn) csPrevBtn.addEventListener('click', function () { stepProject(-1); });
+  if (csNextBtn) csNextBtn.addEventListener('click', function () { stepProject(1); });
 
   function renderDrawerContent(projectId) {
     var p = PROJECTS.find(function (x) { return x.id === projectId; });
     if (!p || !drawerScrollEl) return;
+    applyProjectTheme(p);
+
     var isAr = currentLang() === 'ar';
+    var seq = getProjectSequence();
+    var idx = seq.findIndex(function (x) { return x.id === projectId; });
+    var nextProj = seq[(Math.max(0, idx) + 1) % seq.length];
     var title = isAr ? p.titleAr : p.titleEn;
     var cat = isAr ? p.catAr : p.catEn;
     var status = isAr ? p.statusAr : p.statusEn;
+    var hook = isAr ? p.hookAr : p.hookEn;
+    var manifesto = isAr ? (p.manifestoAr || '') : (p.manifestoEn || '');
+    var essay = isAr ? (p.essayAr || p.hookAr) : (p.essayEn || p.hookEn);
 
     if (drawerKickerEl) {
-      drawerKickerEl.textContent = cat + ' · ' + status;
+      var numStr = idx >= 0 ? (pad2(idx + 1) + ' / ' + pad2(seq.length) + ' · ') : '';
+      drawerKickerEl.textContent = numStr + cat + ' · ' + title;
+    }
+    if (csLangBtn) {
+      csLangBtn.textContent = isAr ? 'EN' : 'عربي';
+    }
+
+    csImages = [];
+    function pushImg(relPath, capText) {
+      var fullUrl = asset(relPath);
+      var i = csImages.length;
+      csImages.push({ src: fullUrl, cap: capText || title });
+      return i;
+    }
+
+    var coverCap = isAr ? (p.coverCapAr || title) : (p.coverCapEn || title);
+    var heroImgIdx = pushImg(p.cover, coverCap);
+
+    var brandLogoHtml = '';
+    if (p.logo) {
+      brandLogoHtml =
+        '<div class="bj-cs-brand-mark">' +
+          '<img src="' + asset(p.logo) + '" alt="' + title + '" />' +
+          (p.mascot ? '<img src="' + asset(p.mascot) + '" alt="" class="bj-cs-mascot" />' : '') +
+        '</div>';
+    }
+
+    var metaHtml = (p.meta || []).map(function (m) {
+      return (
+        '<div class="bj-cs-meta-col">' +
+          '<span class="bj-cs-meta-k">' + (isAr ? m.kAr : m.kEn) + '</span>' +
+          '<span class="bj-cs-meta-v">' + (isAr ? m.vAr : m.vEn) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    var pillarsHtml = (p.pillars || []).map(function (pl) {
+      return (
+        '<div class="bj-cs-pillar">' +
+          '<span class="bj-cs-pillar-num" dir="ltr">' + pl.n + '</span>' +
+          '<span class="bj-cs-pillar-t">' + (isAr ? pl.tAr : pl.tEn) + '</span>' +
+          '<span class="bj-cs-pillar-d">' + (isAr ? pl.dAr : pl.dEn) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    var swatchesHtml = (p.swatches || []).map(function (sw) {
+      return (
+        '<button type="button" class="bj-cs-swatch" data-copy-hex="' + sw.hex + '" title="' + (isAr ? 'اضغط لنسخ كود اللون' : 'Click to copy Hex') + '">' +
+          '<span class="bj-cs-swatch-chip" style="background:' + sw.hex + ';"></span>' +
+          '<span class="bj-cs-swatch-info">' +
+            '<span class="bj-cs-swatch-name">' + (isAr ? sw.nameAr : sw.nameEn) + '</span>' +
+            '<span class="bj-cs-swatch-hex" dir="ltr">' + sw.hex + '</span>' +
+          '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    var tagsHtml = (isAr ? p.tagsAr : p.tagsEn || []).map(function (tg) {
+      return '<span class="bj-cs-tag">' + tg + '</span>';
+    }).join('');
+
+    var chaptersHtml = (p.chapters || []).map(function (ch) {
+      var spreadsHtml = (ch.spreads || []).map(function (sp) {
+        var spCls = 'bj-cs-spread bj-cs-spread--' + (sp.type || 'full') + (sp.cls ? (' ' + sp.cls) : '');
+        var figs = (sp.items || []).map(function (it) {
+          var cap = isAr ? (it.capAr || '') : (it.capEn || '');
+          var lbI = pushImg(it.src, cap);
+          var loadAttr = lbI < 4 ? 'eager' : 'lazy';
+          return (
+            '<figure class="bj-cs-fig">' +
+              '<div class="bj-cs-fig-box" data-lb-idx="' + lbI + '">' +
+                '<img src="' + asset(it.src) + '" alt="' + (cap || title) + '" loading="' + loadAttr + '" decoding="async" />' +
+              '</div>' +
+              (cap ? '<figcaption><span>' + cap + '</span></figcaption>' : '') +
+            '</figure>'
+          );
+        }).join('');
+        return '<div class="' + spCls + '">' + figs + '</div>';
+      }).join('');
+
+      return (
+        '<section class="bj-cs-chapter">' +
+          '<div class="bj-cs-chap-head">' +
+            '<h3 class="bj-cs-chap-title">' +
+              '<span class="bj-cs-chap-num" dir="ltr">' + ch.num + '</span>' +
+              '<span>' + (isAr ? ch.tAr : ch.tEn) + '</span>' +
+            '</h3>' +
+            (ch.noteAr ? '<p class="bj-cs-chap-note">' + (isAr ? ch.noteAr : ch.noteEn) + '</p>' : '') +
+          '</div>' +
+          spreadsHtml +
+        '</section>'
+      );
+    }).join('');
+
+    var nextHtml = '';
+    if (nextProj && nextProj.id !== p.id) {
+      var nTitle = isAr ? nextProj.titleAr : nextProj.titleEn;
+      var nCat = isAr ? nextProj.catAr : nextProj.catEn;
+      nextHtml =
+        '<button type="button" class="bj-cs-next" data-open-project="' + nextProj.id + '">' +
+          '<div class="bj-cs-next-meta">' +
+            '<span class="bj-cs-next-label">' + (isAr ? 'المشروع التالي ←' : 'NEXT CASE STUDY →') + '</span>' +
+            '<h3 class="bj-cs-next-title">' + nTitle + '</h3>' +
+            '<span class="bj-cs-next-cat">' + nCat + '</span>' +
+          '</div>' +
+          '<div class="bj-cs-next-thumb"><img src="' + asset(nextProj.cover) + '" alt="' + nTitle + '" loading="lazy" decoding="async" /></div>' +
+        '</button>';
     }
 
     drawerScrollEl.innerHTML =
-      '<h2 class="bj-drawer-title">' + title + '</h2>' +
-      '<div class="bj-drawer-brief">' +
-        '<div class="bj-brief-row">' +
-          '<span class="bj-brief-key">' + (isAr ? 'الفكرة / التحدي' : 'Challenge') + '</span>' +
-          '<span class="bj-brief-val">' + (isAr ? p.challengeAr : p.challengeEn) + '</span>' +
-        '</div>' +
-        '<div class="bj-brief-row">' +
-          '<span class="bj-brief-key">' + (isAr ? 'الحل التصميمي' : 'Design Solution') + '</span>' +
-          '<span class="bj-brief-val">' + (isAr ? p.solutionAr : p.solutionEn) + '</span>' +
-        '</div>' +
-        '<div class="bj-brief-row">' +
-          '<span class="bj-brief-key">' + (isAr ? 'المخرجات' : 'Deliverables') + '</span>' +
-          '<span class="bj-brief-val">' + (isAr ? p.deliverablesAr : p.deliverablesEn) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="bj-drawer-gallery">' +
-        p.gallery.map(function (imgPath, i) {
-          var loadMode = i < 2 ? 'eager' : 'lazy';
-          return '<figure><img src="' + asset(imgPath) + '" alt="' + title + ' — ' + (i + 1) + '" loading="' + loadMode + '" decoding="async" /></figure>';
-        }).join('') +
+      '<div class="bj-cs-wrap">' +
+        '<header class="bj-cs-hero-head">' +
+          brandLogoHtml +
+          '<span class="bj-cs-eyebrow"><span class="bj-cs-accent-dot"></span><span>' + status + '</span></span>' +
+          '<h2 class="bj-drawer-title">' + title + '</h2>' +
+          '<p class="bj-cs-lead">' + hook + '</p>' +
+        '</header>' +
+
+        '<figure class="bj-cs-hero-frame" data-lb-idx="' + heroImgIdx + '">' +
+          '<img src="' + asset(p.cover) + '" alt="' + coverCap + '" loading="eager" decoding="async" />' +
+          '<span class="bj-cs-zoom-hint">' + (isAr ? 'اضغط للتكبير ⤢' : 'Click to zoom ⤢') + '</span>' +
+        '</figure>' +
+
+        '<div class="bj-cs-meta">' + metaHtml + '</div>' +
+
+        '<section class="bj-cs-dna">' +
+          '<div class="bj-cs-story">' +
+            (manifesto ? '<blockquote class="bj-cs-manifesto">' + manifesto + '</blockquote>' : '') +
+            '<p class="bj-cs-essay">' + essay + '</p>' +
+            (pillarsHtml ? '<div class="bj-cs-pillars">' + pillarsHtml + '</div>' : '') +
+          '</div>' +
+          '<aside class="bj-cs-dna-card">' +
+            '<span class="bj-cs-dna-label">' + (isAr ? (p.dnaLabelAr || 'نظام الألوان') : (p.dnaLabelEn || 'Color System')) + '</span>' +
+            '<div class="bj-cs-swatches">' + swatchesHtml + '</div>' +
+            (p.typeSpecAr ? '<div class="bj-cs-type-box"><span class="bj-cs-dna-label">' + (isAr ? 'الهندسة البصرية' : 'Visual System') + '</span><span class="bj-cs-type-sample">' + (isAr ? p.typeSpecAr : p.typeSpecEn) + '</span></div>' : '') +
+            (tagsHtml ? '<div class="bj-cs-tags">' + tagsHtml + '</div>' : '') +
+          '</aside>' +
+        '</section>' +
+
+        '<div class="bj-cs-chapters">' + chaptersHtml + '</div>' +
+        nextHtml +
       '</div>';
 
     if (drawerCtaEl) {
@@ -1749,8 +2621,12 @@
         : 'Hi Bahaa, I just viewed "' + p.titleEn + '" on your portfolio and love this level — I would like to request a similar direction for my project.';
       drawerCtaEl.setAttribute('href', buildWaUrl(msg));
       drawerCtaEl.textContent = isAr
-        ? 'عاجبك هذا المستوى؟ اطلب تصور مشابه لمشروعك ←'
-        : 'Like this level? Request a similar concept on WhatsApp →';
+        ? 'عاجبك هذا المستوى؟ اطلب تصور مشابه ←'
+        : 'Like this level? Request similar on WhatsApp →';
+    }
+    if (csBookBtn) {
+      csBookBtn.href = asset('book/?track=' + (p.track || 'full'));
+      csBookBtn.textContent = isAr ? 'احجز استشارة مجانية' : 'Book a Free Call';
     }
   }
 
@@ -1764,9 +2640,15 @@
       drawerEl.setAttribute('aria-hidden', 'false');
     }
     html.style.overflow = 'hidden';
+    try {
+      if (window.location.hash !== '#project=' + projectId) {
+        history.replaceState(null, '', '#project=' + projectId);
+      }
+    } catch (e) {}
   }
 
   function closeDrawer() {
+    closeLightbox();
     openProjectId = null;
     if (backdropEl) backdropEl.classList.remove('is-open');
     if (drawerEl) {
@@ -1774,6 +2656,36 @@
       drawerEl.setAttribute('aria-hidden', 'true');
     }
     html.style.overflow = '';
+    try {
+      if (window.location.hash && window.location.hash.indexOf('#project=') === 0) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch (e) {}
+  }
+
+  // Click handlers inside case study: Zoom Lightbox & Copy Color Hex
+  if (drawerScrollEl) {
+    drawerScrollEl.addEventListener('click', function (ev) {
+      var sw = ev.target.closest('[data-copy-hex]');
+      if (sw) {
+        var hex = sw.getAttribute('data-copy-hex');
+        if (hex && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).catch(function () {});
+        }
+        var hexEl = sw.querySelector('.bj-cs-swatch-hex');
+        if (hexEl) {
+          var prev = hexEl.textContent;
+          hexEl.textContent = currentLang() === 'ar' ? 'تم النسخ ✓' : 'Copied ✓';
+          setTimeout(function () { hexEl.textContent = prev; }, 1100);
+        }
+        return;
+      }
+      var fig = ev.target.closest('[data-lb-idx]');
+      if (fig) {
+        var idx = parseInt(fig.getAttribute('data-lb-idx'), 10);
+        if (!isNaN(idx)) openLightbox(idx);
+      }
+    });
   }
 
   document.addEventListener('click', function (ev) {
@@ -1785,6 +2697,12 @@
   });
 
   document.addEventListener('keydown', function (ev) {
+    if (lbIdx >= 0) {
+      if (ev.key === 'Escape') { closeLightbox(); return; }
+      if (ev.key === 'ArrowRight') { stepLightbox(1); return; }
+      if (ev.key === 'ArrowLeft') { stepLightbox(-1); return; }
+      return;
+    }
     if (ev.key === 'Escape') {
       closeDrawer();
       setMobMenu(false);
@@ -1798,6 +2716,17 @@
   if (backdropEl) backdropEl.addEventListener('click', closeDrawer);
   var drawerCloseBtn = document.getElementById('bj-drawer-close');
   if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+
+  // Support direct shareable project links (#project=arch-athar etc.)
+  (function checkProjectHash() {
+    var h = window.location.hash || '';
+    if (h.indexOf('#project=') === 0) {
+      var pid = decodeURIComponent(h.slice(9));
+      if (PROJECTS.some(function (x) { return x.id === pid; })) {
+        setTimeout(function () { openDrawer(pid); }, 120);
+      }
+    }
+  })();
 
   /* ------------------------------------------------------------------------
      7. INTERACTIVE 2-CLICK CLOSING BOX (WHATSAPP + 1-FIELD CALLBACK)
