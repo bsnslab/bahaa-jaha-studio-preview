@@ -1090,7 +1090,7 @@
     var tm = titleMap[crmRoute] || titleMap.main;
     document.title = next === 'ar' ? tm.ar : tm.en;
 
-    try { localStorage.setItem('bj_site_lang', next); } catch (e) {}
+    try { localStorage.setItem('bj_site_lang_v2', next); } catch (e) {}
 
     renderWorks(activeFilter);
     renderHeroStrip();
@@ -1114,14 +1114,14 @@
     }
   }
 
-  // Respect URL ?lang=en|ar first, else saved preference, else Arabic default (Saudi Mobile-First!)
+  // Respect URL ?lang=en|ar first, else saved preference, else English default!
   var urlLang = new URLSearchParams(window.location.search).get('lang');
-  var initLang = 'ar';
+  var initLang = 'en';
   if (urlLang === 'en' || urlLang === 'ar') {
     initLang = urlLang;
   } else {
     try {
-      var stored = localStorage.getItem('bj_site_lang');
+      var stored = localStorage.getItem('bj_site_lang_v2');
       if (stored === 'en' || stored === 'ar') initLang = stored;
     } catch (e) {}
   }
@@ -2283,7 +2283,7 @@
     };
 
     /* ------------------------------------------------------------------------
-       5C. RESFLOW.IN-INSPIRED INTERACTIVE 3-TRACKS ENGINE (NORMAL + 3D ORBIT)
+       5C. RESFLOW.IN-INSPIRED INTERACTIVE 3-TRACKS ENGINE (NORMAL MODE ONLY)
        ------------------------------------------------------------------------ */
     var rfRoot = document.getElementById('services');
     var rfStage = document.getElementById('bj-rf-stage');
@@ -2294,13 +2294,7 @@
     var rfCtaEl = document.getElementById('bj-rf-stage-cta');
     var rfCtaTxtEl = document.getElementById('bj-rf-stage-cta-txt');
     var rfNowEl = document.getElementById('bj-rf-now');
-    var rfOrbitTagEl = document.getElementById('bj-rf-orbit-tag');
-    var rfOrbitTitleEl = document.getElementById('bj-rf-orbit-title');
-    var rfOrbitDescEl = document.getElementById('bj-rf-orbit-desc');
-    var rfOrbitCtaEl = document.getElementById('bj-rf-orbit-cta');
     var rfCardEls = Array.prototype.slice.call(document.querySelectorAll('[data-rf-card]'));
-    var rfModeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rf-mode-btn]'));
-    var rfPlanetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rf-pick]'));
 
     var RF_TRACKS = {
       space: {
@@ -2381,13 +2375,6 @@
         if (rfCtaEl) rfCtaEl.setAttribute('href', data.href);
         if (rfCtaTxtEl) rfCtaTxtEl.textContent = isAr ? data.ctaAr : data.ctaEn;
         if (rfNowEl) rfNowEl.textContent = isAr ? data.nowAr : data.nowEn;
-        if (rfOrbitTagEl) rfOrbitTagEl.textContent = isAr ? data.stepAr : data.stepEn;
-        if (rfOrbitTitleEl) rfOrbitTitleEl.textContent = isAr ? data.orbitTitleAr : data.orbitTitleEn;
-        if (rfOrbitDescEl) rfOrbitDescEl.textContent = isAr ? data.descAr : data.descEn;
-        if (rfOrbitCtaEl) {
-          rfOrbitCtaEl.setAttribute('href', data.href);
-          rfOrbitCtaEl.textContent = isAr ? data.ctaAr : data.ctaEn;
-        }
         if (rfChipsEl) {
           var chips = isAr ? data.chipsAr : data.chipsEn;
           rfChipsEl.innerHTML = chips.map(function (ch) {
@@ -2426,25 +2413,6 @@
             var k = card.getAttribute('data-rf-card');
             renderRfTrack(k, k !== rfActiveKey);
           }
-        });
-      });
-
-      rfPlanetBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var k = btn.getAttribute('data-rf-pick');
-          renderRfTrack(k, true);
-        });
-      });
-
-      rfModeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var mode = btn.getAttribute('data-rf-mode-btn') || 'normal';
-          rfRoot.setAttribute('data-rf-mode', mode);
-          rfModeBtns.forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
         });
       });
     }
