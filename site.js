@@ -2220,11 +2220,239 @@
         }
       }
       switchHausIndex(chosen, false);
+
+      // 3) CINEMATIC EXIT OF LAST CARD (11/11 RELAY BRAND) + VELVET BLACK MELT -> RESFLOW TRACKS -> RISING WHITE CURTAIN
+      var lastItem = hausItemEls.length ? hausItemEls[hausItemEls.length - 1] : null;
+      var lastCard = lastItem ? lastItem.querySelector('.bj-haus-card') : null;
+      var hausStageEl = hausStickyEl ? hausStickyEl.querySelector('.bj-haus-stage') : null;
+      var tracksZone = document.getElementById('bj-tracks-zone');
+      var rfSection = document.getElementById('services');
+      var rfWrap = document.getElementById('bj-rf-wrap');
+      var startSec = document.getElementById('start');
+
+      if (lastCard && hausStageEl) {
+        var lcr = lastCard.getBoundingClientRect();
+        // As the final card sweeps up OVER the pinned RELAY BRAND title, dissolve the title & counter cleanly WITH the card!
+        var wipeT = reduceMotion ? 0 : clamp01((vh * 0.48 - lcr.bottom) / Math.max(1, vh * 0.30));
+        if (wipeT > 0.002) {
+          var wOp = (1 - wipeT).toFixed(3);
+          var wBlur = (wipeT * 8).toFixed(1);
+          var wY = (-wipeT * 18).toFixed(1);
+          hausStageEl.style.opacity = wOp;
+          hausStageEl.style.filter = 'blur(' + wBlur + 'px)';
+          hausStageEl.style.transform = 'translate3d(0,' + wY + 'px,0)';
+          if (hausCounterEl) hausCounterEl.style.opacity = wOp;
+        } else {
+          hausStageEl.style.opacity = '';
+          hausStageEl.style.filter = '';
+          hausStageEl.style.transform = '';
+          if (hausCounterEl) hausCounterEl.style.opacity = '';
+        }
+
+        // Smooth Velvet Black Melt (#f3f3ef -> #08080a) right as the final card finishes clearing the title!
+        var meltDark = lcr.bottom < vh * 0.24;
+        if (hausWorksRoot) {
+          hausWorksRoot.classList.toggle('is-melting-dark', meltDark);
+          hausWorksRoot.setAttribute('data-surface', meltDark ? 'dark' : 'light');
+        }
+        if (tracksZone) {
+          tracksZone.classList.toggle('is-melting-dark', meltDark);
+        }
+        if (rfSection) {
+          var sr = rfSection.getBoundingClientRect();
+          var stageIn = meltDark && sr.top < vh * 0.86;
+          if (stageIn) rfSection.classList.add('is-stage-in');
+          else if (sr.top > vh * 1.15) rfSection.classList.remove('is-stage-in');
+        }
+      }
+
+      // 4) While the White Consultation Curtain (#start) rises OVER the pinned black Tracks page, add gentle cinema depth recession!
+      if (rfWrap && startSec) {
+        var stR = startSec.getBoundingClientRect();
+        var riseP = reduceMotion ? 0 : clamp01((vh - stR.top) / Math.max(1, vh));
+        if (riseP > 0.002 && riseP < 1.02) {
+          var sc = (1 - 0.045 * easeInOutCubic(riseP)).toFixed(4);
+          var op = (1 - 0.52 * easeInOutCubic(riseP)).toFixed(3);
+          rfWrap.style.transform = 'scale(' + sc + ')';
+          rfWrap.style.opacity = op;
+        } else {
+          rfWrap.style.transform = '';
+          rfWrap.style.opacity = '';
+        }
+      }
     };
+
+    /* ------------------------------------------------------------------------
+       5C. RESFLOW.IN-INSPIRED INTERACTIVE 3-TRACKS ENGINE (NORMAL + 3D ORBIT)
+       ------------------------------------------------------------------------ */
+    var rfRoot = document.getElementById('services');
+    var rfStage = document.getElementById('bj-rf-stage');
+    var rfChipsEl = document.getElementById('bj-rf-chips');
+    var rfStepLabelEl = document.getElementById('bj-rf-step-label');
+    var rfTitleEl = document.getElementById('bj-rf-title');
+    var rfDescEl = document.getElementById('bj-rf-stage-desc');
+    var rfCtaEl = document.getElementById('bj-rf-stage-cta');
+    var rfCtaTxtEl = document.getElementById('bj-rf-stage-cta-txt');
+    var rfNowEl = document.getElementById('bj-rf-now');
+    var rfOrbitTagEl = document.getElementById('bj-rf-orbit-tag');
+    var rfOrbitTitleEl = document.getElementById('bj-rf-orbit-title');
+    var rfOrbitDescEl = document.getElementById('bj-rf-orbit-desc');
+    var rfOrbitCtaEl = document.getElementById('bj-rf-orbit-cta');
+    var rfCardEls = Array.prototype.slice.call(document.querySelectorAll('[data-rf-card]'));
+    var rfModeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rf-mode-btn]'));
+    var rfPlanetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rf-pick]'));
+
+    var RF_TRACKS = {
+      space: {
+        num: '01',
+        href: './developers/',
+        stepAr: 'مسار 01 · المكان',
+        stepEn: 'TRACK 01 · SPACE',
+        titleAr: 'المكان',
+        titleEn: 'SPACE',
+        orbitTitleAr: 'المكان والعمارة',
+        orbitTitleEn: 'Space & Architecture',
+        descAr: 'عمارة، واجهات، وتصميم داخلي ومجسّم 3D مطبوع يرفع قيمة مشروعك قبل الحفر.',
+        descEn: 'Architecture, limestone facades, interiors & 3D scale models built to sell off-plan.',
+        ctaAr: 'استكشف أعمال المكان ←',
+        ctaEn: 'Explore Space Works →',
+        nowAr: 'المسار النشط الآن: المكان والعمارة',
+        nowEn: 'NOW EXPLORING: SPACE & ARCHITECTURE',
+        chipsAr: ['واجهات 4K', 'فلل ومساكن', 'تصميم داخلي', 'مجسّم 3D مطبوع', 'إضاءة ليلية', 'رخص عبر مكتب شريك'],
+        chipsEn: ['4K Facades', 'Private Villas', 'Saudi Interiors', '3D Scale Model', 'Night Lighting', 'Partner Permits']
+      },
+      identity: {
+        num: '02',
+        href: './brands/',
+        stepAr: 'مسار 02 · الهوية',
+        stepEn: 'TRACK 02 · IDENTITY',
+        titleAr: 'الهوية',
+        titleEn: 'IDENTITY',
+        orbitTitleAr: 'الهوية والبراندينق',
+        orbitTitleEn: 'Identity & Branding',
+        descAr: 'هويات بصرية جريئة، خطوط مخصصة، وتغليف ومطبوعات تبرّر سعرك من أول نظرة.',
+        descEn: 'Bold bilingual brand worlds, custom typography & tactile print that earn your premium.',
+        ctaAr: 'استكشف أعمال الهويات ←',
+        ctaEn: 'Explore Identity Works →',
+        nowAr: 'المسار النشط الآن: الهوية والبراندينق',
+        nowEn: 'NOW EXPLORING: IDENTITY & BRANDING',
+        chipsAr: ['أنظمة هويات', 'خطوط مخصصة', 'تغليف ومطبوعات', 'شخصيات 3D', 'دليل علامة', 'حملات إطلاق'],
+        chipsEn: ['Brand Systems', 'Custom Type', 'Tactile Print', '3D Mascots', 'Brand Guides', 'Launch Campaigns']
+      },
+      ai: {
+        num: '03',
+        href: './partners/',
+        stepAr: 'مسار 03 · الأنظمة الذكية',
+        stepEn: 'TRACK 03 · AI SYSTEMS',
+        titleAr: 'الأنظمة الذكية',
+        titleEn: 'AI SYSTEMS',
+        orbitTitleAr: 'الأنظمة الذكية و AI',
+        orbitTitleEn: 'AI & Digital Systems',
+        descAr: 'مواقع تفاعلية ووكلاء ذكاء صناعي مبنيون على أدوات فريقك لمضاعفة سرعة الإنتاج والمبيعات.',
+        descEn: 'Interactive web platforms & AI production pipelines built around your team to ship 3× faster.',
+        ctaAr: 'استكشف الأنظمة الذكية ←',
+        ctaEn: 'Explore AI Systems →',
+        nowAr: 'المسار النشط الآن: الأنظمة الذكية و AI',
+        nowEn: 'NOW EXPLORING: AI & DIGITAL SYSTEMS',
+        chipsAr: ['وكلاء AI', 'مواقع تفاعلية', 'تطبيقات نيتيف', 'لوحات مراجعة', 'مسارات CRM', 'سرعة تنفيذ ×3'],
+        chipsEn: ['AI Agents', 'Interactive Web', 'Native Apps', 'Review Boards', 'CRM Pipelines', '3× Faster Ship']
+      }
+    };
+
+    var rfActiveKey = 'space';
+    var rfBounceTimer = 0;
+
+    function renderRfTrack(key, animate) {
+      var data = RF_TRACKS[key] || RF_TRACKS.space;
+      rfActiveKey = key;
+      var isAr = currentLang() === 'ar';
+      if (rfRoot) rfRoot.setAttribute('data-rf-track', key);
+
+      rfCardEls.forEach(function (c) {
+        var on = c.getAttribute('data-rf-card') === key;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      function applyText() {
+        if (rfStepLabelEl) rfStepLabelEl.textContent = isAr ? data.stepAr : data.stepEn;
+        if (rfTitleEl) rfTitleEl.textContent = isAr ? data.titleAr : data.titleEn;
+        if (rfDescEl) rfDescEl.textContent = isAr ? data.descAr : data.descEn;
+        if (rfCtaEl) rfCtaEl.setAttribute('href', data.href);
+        if (rfCtaTxtEl) rfCtaTxtEl.textContent = isAr ? data.ctaAr : data.ctaEn;
+        if (rfNowEl) rfNowEl.textContent = isAr ? data.nowAr : data.nowEn;
+        if (rfOrbitTagEl) rfOrbitTagEl.textContent = isAr ? data.stepAr : data.stepEn;
+        if (rfOrbitTitleEl) rfOrbitTitleEl.textContent = isAr ? data.orbitTitleAr : data.orbitTitleEn;
+        if (rfOrbitDescEl) rfOrbitDescEl.textContent = isAr ? data.descAr : data.descEn;
+        if (rfOrbitCtaEl) {
+          rfOrbitCtaEl.setAttribute('href', data.href);
+          rfOrbitCtaEl.textContent = isAr ? data.ctaAr : data.ctaEn;
+        }
+        if (rfChipsEl) {
+          var chips = isAr ? data.chipsAr : data.chipsEn;
+          rfChipsEl.innerHTML = chips.map(function (ch) {
+            return '<span class="bj-rf-chip">' + ch + '</span>';
+          }).join('');
+        }
+      }
+
+      if (animate && rfStage && !reduceMotion) {
+        clearTimeout(rfBounceTimer);
+        rfStage.classList.add('is-bouncing');
+        rfBounceTimer = setTimeout(function () {
+          applyText();
+          requestAnimationFrame(function () {
+            rfStage.classList.remove('is-bouncing');
+          });
+        }, 160);
+      } else {
+        applyText();
+      }
+    }
+
+    if (rfRoot && rfStage) {
+      renderRfTrack('space', false);
+      rfCardEls.forEach(function (card) {
+        card.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest('a')) return;
+          var k = card.getAttribute('data-rf-card');
+          card.classList.add('is-squish');
+          setTimeout(function () { card.classList.remove('is-squish'); }, 180);
+          renderRfTrack(k, k !== rfActiveKey);
+        });
+        card.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            var k = card.getAttribute('data-rf-card');
+            renderRfTrack(k, k !== rfActiveKey);
+          }
+        });
+      });
+
+      rfPlanetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-rf-pick');
+          renderRfTrack(k, true);
+        });
+      });
+
+      rfModeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-rf-mode-btn') || 'normal';
+          rfRoot.setAttribute('data-rf-mode', mode);
+          rfModeBtns.forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+    }
 
     syncShowcaseLang = function () {
       renderHausCards();
       setHausBackdropText(hausActiveIdx);
+      if (rfRoot && rfStage) renderRfTrack(rfActiveKey, false);
     };
 
     renderHausCards();

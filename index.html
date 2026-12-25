@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="./assets/brand-reel/b_000.webp?v=brand3" media="(min-width: 768px)" />
   <link rel="preload" as="image" href="./assets/brand-reel-mob/b_000.webp?v=brand3" media="(max-width: 767px)" />
   <link rel="preload" as="image" href="./assets/logos/bahaa-jaha-wordmark-master.svg" />
-  <link rel="stylesheet" href="./site.css?v=v2026_tbp35" />
+  <link rel="stylesheet" href="./site.css?v=v2026_tbp36" />
 </head>
 <body>
 
@@ -234,161 +234,227 @@
         </div>
       </section>
 
-      <!-- 3. THREE SERVICE TRACKS — AUGEN-INSPIRED OFF-BLACK (#0f1012) 5-COL INDEX -->
-      <section class="bj-section bj-section--void" id="services" data-surface="dark" aria-labelledby="bj-services-title">
-        <div class="bj-container">
-          <div class="bj-swiss-head bj-reveal">
-            <div class="bj-swiss-meta">
-              <span class="bj-idx" dir="ltr">0.2</span>
-              <span class="bj-meta-lbl"><span class="t-ar">مسارات الخدمة</span><span class="t-en">Service Tracks</span></span>
-            </div>
-            <div class="bj-swiss-main">
-              <h2 id="bj-services-title" class="bj-sec-title">
-                <span class="t-ar">ثلاثة مسارات واضحة.</span>
-                <span class="t-en">Three Focused Tracks.</span>
-              </h2>
-            </div>
-          </div>
-
-          <div class="bj-tracks-index">
-            <a href="./developers/" class="bj-track-row bj-track-link bj-reveal">
-              <div class="bj-track-meta">
-                <span class="bj-track-num" dir="ltr">0.1</span>
-                <span class="bj-track-sub">
-                  <span class="t-ar">العمارة · الواجهات · الداخلي</span>
-                  <span class="t-en">Architecture · Facades · Interiors</span>
+      <!-- 3 + 4. STICKY BLACK RESFLOW-STYLE TRACKS STAGE + RISING WHITE CONSULTATION CURTAIN -->
+      <div class="bj-tracks-curtain-zone" id="bj-tracks-zone">
+        <!-- 3. THREE FOCUSED TRACKS — RESFLOW.IN INSPIRED INTERACTIVE COLOR-SHIFTING STAGE -->
+        <section class="bj-rf-section" id="services" data-surface="dark" data-rf-track="space" data-rf-mode="normal" aria-labelledby="bj-rf-title">
+          <div class="bj-container bj-rf-wrap" id="bj-rf-wrap">
+            <!-- Top Row: Intro Lead + NORMAL / ORBIT Mode Pill -->
+            <div class="bj-rf-topbar bj-rf-stagger bj-rf-stagger--1">
+              <div class="bj-rf-lead-col">
+                <span class="bj-rf-kicker">
+                  <span class="t-ar">02 / ثلاثة مسارات واضحة</span>
+                  <span class="t-en">02 / THREE FOCUSED TRACKS</span>
                 </span>
+                <p class="bj-rf-subhead">
+                  <span class="t-ar">ثلاثة مسارات بعقل واحد — اضغط على أي مسار وشوف عالمه يتفاعل، أو بدّل للوضع المداري.</span>
+                  <span class="t-en">Three focused tracks under one mind — tap a track to watch the scene shift, or switch to orbit mode.</span>
+                </p>
               </div>
-              <div class="bj-track-name-col">
-                <h3 class="bj-track-title">
+
+              <div class="bj-rf-toggle" role="group" aria-label="وضع العرض">
+                <button type="button" class="bj-rf-tbtn is-active" data-rf-mode-btn="normal" aria-pressed="true">
+                  <span class="t-ar">عادي</span>
+                  <span class="t-en">NORMAL</span>
+                </button>
+                <button type="button" class="bj-rf-tbtn" data-rf-mode-btn="orbit" aria-pressed="false">
+                  <span class="t-ar">مداري 3D</span>
+                  <span class="t-en">3D ORBIT</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Animated Rounded Stage Container -->
+            <div class="bj-rf-stage bj-rf-stagger bj-rf-stagger--2" id="bj-rf-stage">
+              <div class="bj-rf-glow" aria-hidden="true"></div>
+
+              <!-- NORMAL MODE PLAYGROUND -->
+              <div class="bj-rf-normal-layer" aria-hidden="false">
+                <!-- Animated Dashed Wave SVG Curve -->
+                <svg class="bj-rf-wave" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="bj-rf-squiggle"
+                    d="M40 220 C 140 80, 240 300, 360 160 S 560 40, 760 180"
+                    fill="none"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="12 14"
+                  />
+                </svg>
+
+                <!-- 4 Playful Floating Geometric Accents (Exact resflow.in palette pop!) -->
+                <span class="bj-rf-shape bj-rf-shape--sq" aria-hidden="true"></span>
+                <span class="bj-rf-shape bj-rf-shape--tri" aria-hidden="true"></span>
+                <span class="bj-rf-shape bj-rf-shape--dot" aria-hidden="true"></span>
+                <span class="bj-rf-shape bj-rf-shape--ring" aria-hidden="true"></span>
+
+                <!-- 2 Overlapping Morphing Organic Blobs Behind Center Headline -->
+                <div class="bj-rf-blobs" aria-hidden="true">
+                  <span class="bj-rf-blob bj-rf-blob--a"></span>
+                  <span class="bj-rf-blob bj-rf-blob--b"></span>
+                </div>
+
+                <!-- 6 Floating Frosted Skill Chips (Dynamically populated per active track!) -->
+                <div class="bj-rf-chips" id="bj-rf-chips" aria-hidden="true"></div>
+
+                <!-- Center Monumental Track Title + Direct Page CTA -->
+                <div class="bj-rf-center" id="bj-rf-center">
+                  <span class="bj-rf-step-label" id="bj-rf-step-label" dir="ltr">TRACK 01</span>
+                  <h2 class="bj-rf-giant" id="bj-rf-title">المكان</h2>
+                  <p class="bj-rf-stage-desc" id="bj-rf-stage-desc">عمارة، واجهات، وتصميم داخلي يرفع قيمة مشروعك قبل الحفر.</p>
+                  <a href="./developers/" class="bj-rf-stage-cta" id="bj-rf-stage-cta">
+                    <span id="bj-rf-stage-cta-txt">استكشف أعمال المكان ←</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3D ORBIT SOLAR MODE LAYER -->
+              <div class="bj-rf-orbit-layer" aria-hidden="true">
+                <div class="bj-rf-stars"></div>
+                <div class="bj-rf-solar">
+                  <div class="bj-rf-sun">
+                    <span class="bj-rf-sun-core"></span>
+                    <span class="bj-rf-sun-lbl">
+                      <span class="t-ar">عقل واحد</span>
+                      <span class="t-en">ONE MIND</span>
+                    </span>
+                  </div>
+                  <div class="bj-rf-ring bj-rf-ring--1">
+                    <button type="button" class="bj-rf-planet bj-rf-planet--space" data-rf-pick="space" aria-label="المكان">
+                      <span class="bj-rf-orb"></span>
+                      <span class="bj-rf-plbl"><span class="t-ar">المكان</span><span class="t-en">Space</span></span>
+                    </button>
+                  </div>
+                  <div class="bj-rf-ring bj-rf-ring--2">
+                    <button type="button" class="bj-rf-planet bj-rf-planet--identity" data-rf-pick="identity" aria-label="الهوية">
+                      <span class="bj-rf-orb"></span>
+                      <span class="bj-rf-plbl"><span class="t-ar">الهوية</span><span class="t-en">Identity</span></span>
+                    </button>
+                  </div>
+                  <div class="bj-rf-ring bj-rf-ring--3">
+                    <button type="button" class="bj-rf-planet bj-rf-planet--ai" data-rf-pick="ai" aria-label="الأنظمة الذكية">
+                      <span class="bj-rf-orb"></span>
+                      <span class="bj-rf-plbl"><span class="t-ar">الأنظمة</span><span class="t-en">AI Systems</span></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="bj-rf-orbit-hud" id="bj-rf-orbit-hud">
+                  <span class="bj-rf-orbit-tag" id="bj-rf-orbit-tag">TRACK 01 · SPACE</span>
+                  <h3 class="bj-rf-orbit-title" id="bj-rf-orbit-title">المكان والعمارة</h3>
+                  <p class="bj-rf-orbit-desc" id="bj-rf-orbit-desc">عمارة، واجهات، وتصميم داخلي يرفع قيمة مشروعك قبل الحفر.</p>
+                  <a href="./developers/" class="bj-rf-stage-cta" id="bj-rf-orbit-cta">استكشف أعمال المكان ←</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom 3 Interactive Color-Coded Track Cards -->
+            <div class="bj-rf-cards bj-rf-stagger bj-rf-stagger--3" role="tablist" aria-label="مسارات الخدمة">
+              <div class="bj-rf-card is-active" data-rf-card="space" role="tab" tabindex="0" aria-selected="true">
+                <div class="bj-rf-card-top">
+                  <span class="bj-rf-card-num" dir="ltr">01</span>
+                  <span class="bj-rf-card-ico" aria-hidden="true">⌂</span>
+                </div>
+                <h3 class="bj-rf-card-title">
                   <span class="t-ar">المكان</span>
-                  <span class="t-en">Space</span>
+                  <span class="t-en">SPACE</span>
                 </h3>
+                <p class="bj-rf-card-desc">
+                  <span class="t-ar">واجهات، فلل، وتصميم داخلي ومجسّم 3D مطبوع يرفع قيمة العقار.</span>
+                  <span class="t-en">Facades, villas, interiors &amp; 3D scale models built to sell off-plan.</span>
+                </p>
+                <a href="./developers/" class="bj-rf-card-go">
+                  <span class="t-ar">صفحة الأعمال ←</span>
+                  <span class="t-en">Open Track →</span>
+                </a>
               </div>
-              <div class="bj-track-body">
-                <ul class="bj-track-list">
-                  <li><span class="t-ar">واجهات حجرية وعصرية وإضاءة ليلية</span><span class="t-en">Modern limestone facades &amp; night lighting</span></li>
-                  <li><span class="t-ar">تصميم داخلي ومجالس سعودية معاصرة</span><span class="t-en">Contemporary Saudi interiors &amp; majlis</span></li>
-                  <li><span class="t-ar">لقطات 3D فائقة الواقعية للتسويق قبل التنفيذ</span><span class="t-en">Photoreal 3D renders for off-plan sales</span></li>
-                </ul>
-                <span class="bj-arrow-link">
-                  <span class="t-ar">استكشف مسار المكان</span>
-                  <span class="t-en">Explore Space</span>
-                  <span class="bj-arrow-pill" aria-hidden="true">←</span>
-                </span>
-              </div>
-            </a>
 
-            <a href="./brands/" class="bj-track-row bj-track-link bj-reveal">
-              <div class="bj-track-meta">
-                <span class="bj-track-num" dir="ltr">0.2</span>
-                <span class="bj-track-sub">
-                  <span class="t-ar">البراندينق · التغليف · المطبوعات</span>
-                  <span class="t-en">Branding · Packaging · Monographs</span>
-                </span>
-              </div>
-              <div class="bj-track-name-col">
-                <h3 class="bj-track-title">
+              <div class="bj-rf-card" data-rf-card="identity" role="tab" tabindex="0" aria-selected="false">
+                <div class="bj-rf-card-top">
+                  <span class="bj-rf-card-num" dir="ltr">02</span>
+                  <span class="bj-rf-card-ico" aria-hidden="true">✦</span>
+                </div>
+                <h3 class="bj-rf-card-title">
                   <span class="t-ar">الهوية</span>
-                  <span class="t-en">Identity</span>
+                  <span class="t-en">IDENTITY</span>
                 </h3>
+                <p class="bj-rf-card-desc">
+                  <span class="t-ar">هويات بصرية جريئة، خطوط خاصة، وتغليف يبرّر سعرك من أول نظرة.</span>
+                  <span class="t-en">Bold brand worlds, custom typography &amp; tactile print that command premium.</span>
+                </p>
+                <a href="./brands/" class="bj-rf-card-go">
+                  <span class="t-ar">صفحة الأعمال ←</span>
+                  <span class="t-en">Open Track →</span>
+                </a>
               </div>
-              <div class="bj-track-body">
-                <ul class="bj-track-list">
-                  <li><span class="t-ar">شعارات وهويات بصرية عربية وإنجليزية</span><span class="t-en">Bilingual Arabic &amp; Latin brand systems</span></li>
-                  <li><span class="t-ar">تغليف ومطبوعات فاخرة وبروفايلات شركات</span><span class="t-en">Tactile packaging, print &amp; monographs</span></li>
-                  <li><span class="t-ar">شخصيات 3D ومواد إطلاق للسوشل</span><span class="t-en">Custom 3D characters &amp; launch assets</span></li>
-                </ul>
-                <span class="bj-arrow-link">
-                  <span class="t-ar">استكشف مسار الهوية</span>
-                  <span class="t-en">Explore Identity</span>
-                  <span class="bj-arrow-pill" aria-hidden="true">←</span>
-                </span>
-              </div>
-            </a>
 
-            <a href="./partners/" class="bj-track-row bj-track-link bj-reveal">
-              <div class="bj-track-meta">
-                <span class="bj-track-num" dir="ltr">0.3</span>
-                <span class="bj-track-sub">
-                  <span class="t-ar">مواقع تفاعلية · أتمتة · AI</span>
-                  <span class="t-en">Interactive Web · Automation · AI</span>
-                </span>
-              </div>
-              <div class="bj-track-name-col">
-                <h3 class="bj-track-title">
+              <div class="bj-rf-card" data-rf-card="ai" role="tab" tabindex="0" aria-selected="false">
+                <div class="bj-rf-card-top">
+                  <span class="bj-rf-card-num" dir="ltr">03</span>
+                  <span class="bj-rf-card-ico" aria-hidden="true">&lt;/&gt;</span>
+                </div>
+                <h3 class="bj-rf-card-title">
                   <span class="t-ar">الأنظمة الذكية</span>
-                  <span class="t-en">AI Systems</span>
+                  <span class="t-en">AI SYSTEMS</span>
                 </h3>
+                <p class="bj-rf-card-desc">
+                  <span class="t-ar">مواقع تفاعلية ووكلاء ذكاء صناعي تضاعف سرعة الإنتاج والمبيعات.</span>
+                  <span class="t-en">Interactive web platforms &amp; AI workflows engineered to ship 3× faster.</span>
+                </p>
+                <a href="./partners/" class="bj-rf-card-go">
+                  <span class="t-ar">صفحة الأعمال ←</span>
+                  <span class="t-en">Open Track →</span>
+                </a>
               </div>
-              <div class="bj-track-body">
-                <ul class="bj-track-list">
-                  <li><span class="t-ar">مواقع وصفحات هبوط موجهة للتحويل</span><span class="t-en">Conversion-engineered websites &amp; landing pages</span></li>
-                  <li><span class="t-ar">مسارات مبيعات مخصصة لكل شريحة عملاء</span><span class="t-en">Segmented CRM sales routes per audience</span></li>
-                  <li><span class="t-ar">أتمتة عرض المشاريع وجمع الطلبات الذكية</span><span class="t-en">Automated AI workflows &amp; client portals</span></li>
-                </ul>
-                <span class="bj-arrow-link">
-                  <span class="t-ar">استكشف الأنظمة الذكية</span>
-                  <span class="t-en">Explore AI Systems</span>
-                  <span class="bj-arrow-pill" aria-hidden="true">←</span>
-                </span>
-              </div>
-            </a>
-          </div>
+            </div>
 
-          <div class="bj-golden-manifesto bj-reveal">
-            <div class="bj-swiss-meta" aria-hidden="true"></div>
-            <div class="bj-golden-body">
-              <p class="bj-golden-text">
-                <span class="t-ar"><span class="bj-muted-span">تقدر تطلب مسار واحد مستقل، أو تجمع </span><span class="bj-bright-span">المكان والهوية من عقل واحد</span><span class="bj-muted-span"> — بدل ما يضيع مشروعك بين مكتب هندسي في وادي ووكالة براندينق في وادي.</span></span>
-                <span class="t-en"><span class="bj-muted-span">Commission a single track, or unite </span><span class="bj-bright-span">Space and Identity under one mind</span><span class="bj-muted-span"> — instead of splitting your project between disconnected studios.</span></span>
-              </p>
-              <a href="./book/?track=full" class="bj-arrow-link bj-arrow-link--light">
-                <span class="t-ar">احجز استشارة للمسارين</span>
-                <span class="t-en">Book for Both Tracks</span>
-                <span class="bj-arrow-pill" aria-hidden="true">←</span>
+            <!-- Live Status Footer Line -->
+            <div class="bj-rf-foot bj-rf-stagger bj-rf-stagger--4">
+              <span class="bj-rf-now" id="bj-rf-now">المسار النشط: المكان</span>
+              <a href="./book/?track=full" class="bj-rf-unite">
+                <span class="t-ar">أو اجمع المكان والهوية من عقل واحد ←</span>
+                <span class="t-en">Or unite Space + Identity under one mind →</span>
               </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 4. COMPACT WELLSPIN-INSPIRED FREE CONSULTATION CTA — SWISS OFF-WHITE CURTAIN -->
-      <section class="bj-section bj-section--light bj-consult-sec bj-closer-curtain" id="start" data-surface="light" aria-labelledby="bj-closer-title">
-        <div class="bj-container bj-consult-inner bj-reveal">
-          <h2 id="bj-closer-title" class="bj-consult-headline">
-            <span class="t-ar">خلّنا نبدأ الشغل.<br/>احجز استشارة مجانية.</span>
-            <span class="t-en">Let’s get to work.<br/>Book a free consultation.</span>
-          </h2>
+        <!-- 4. COMPACT WELLSPIN-INSPIRED FREE CONSULTATION CTA — WHITE CURTAIN RISING OVER PINNED BLACK TRACKS -->
+        <section class="bj-section bj-section--light bj-consult-sec bj-closer-curtain bj-rising-white-curtain" id="start" data-surface="light" aria-labelledby="bj-closer-title">
+          <div class="bj-container bj-consult-inner bj-reveal">
+            <h2 id="bj-closer-title" class="bj-consult-headline">
+              <span class="t-ar">خلّنا نبدأ الشغل.<br/>احجز استشارة مجانية.</span>
+              <span class="t-en">Let’s get to work.<br/>Book a free consultation.</span>
+            </h2>
 
-          <p class="bj-consult-sub">
-            <span class="t-ar">سواء كان مكاناً معمارياً، هوية بصرية، أو نظاماً ذكياً — ودّنا نسمع وش جالس تبني.</span>
-            <span class="t-en">Whether it’s a space, a brand identity, or an AI system — let’s hear what you’re building.</span>
-          </p>
+            <p class="bj-consult-sub">
+              <span class="t-ar">سواء كان مكاناً معمارياً، هوية بصرية، أو نظاماً ذكياً — ودّنا نسمع وش جالس تبني.</span>
+              <span class="t-en">Whether it’s a space, a brand identity, or an AI system — let’s hear what you’re building.</span>
+            </p>
 
-          <a href="./book/" class="bj-book-card">
-            <span class="bj-book-card-copy">
-              <span class="bj-book-card-title">
-                <span class="t-ar">احجز استشارة مجانية</span>
-                <span class="t-en">Book a Free Consultation</span>
+            <a href="./book/" class="bj-book-card">
+              <span class="bj-book-card-copy">
+                <span class="bj-book-card-title">
+                  <span class="t-ar">احجز استشارة مجانية</span>
+                  <span class="t-en">Book a Free Consultation</span>
+                </span>
+                <span class="bj-book-card-meta">
+                  <span class="t-ar">15 دقيقة · أونلاين مجاناً</span>
+                  <span class="t-en">15 min · Free Google Meet</span>
+                </span>
               </span>
-              <span class="bj-book-card-meta">
-                <span class="t-ar">15 دقيقة · أونلاين مجاناً</span>
-                <span class="t-en">15 min · Free Google Meet</span>
+              <span class="bj-book-avatar-wrap" aria-hidden="true">
+                <img src="./assets/bahaa-avatar.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+                <span class="bj-book-avatar-dot"></span>
               </span>
-            </span>
-            <span class="bj-book-avatar-wrap" aria-hidden="true">
-              <img src="./assets/bahaa-avatar.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <span class="bj-book-avatar-dot"></span>
-            </span>
-          </a>
+            </a>
 
-          <p class="bj-consult-wa">
-            <span class="t-ar">سؤال سريع؟ <a href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A8%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9." target="_blank" rel="noopener noreferrer">راسلني مباشرة على واتساب ↗</a></span>
-            <span class="t-en">Quick question? <a href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A8%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9." target="_blank" rel="noopener noreferrer">Message me on WhatsApp ↗</a></span>
-          </p>
-        </div>
-      </section>
+            <p class="bj-consult-wa">
+              <span class="t-ar">سؤال سريع؟ <a href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A8%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9." target="_blank" rel="noopener noreferrer">راسلني مباشرة على واتساب ↗</a></span>
+              <span class="t-en">Quick question? <a href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%A8%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B4%D8%AE%D9%8A%D8%B5%20%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9." target="_blank" rel="noopener noreferrer">Message me on WhatsApp ↗</a></span>
+            </p>
+          </div>
+        </section>
+      </div>
 
     </div>
 
@@ -463,6 +529,6 @@
     </div>
   </aside>
 
-  <script src="./site.js?v=v2026_tbp35" defer></script>
+  <script src="./site.js?v=v2026_tbp36" defer></script>
 </body>
 </html>
