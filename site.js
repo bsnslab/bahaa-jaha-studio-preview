@@ -2303,7 +2303,8 @@
       var hook = isAr ? p.hookAr : p.hookEn;
       var arrow = isAr ? '←' : '→';
       var count = p.gallery ? p.gallery.length : 1;
-      var badgeTxt = isAr ? (count + ' لقطات · افتح المشروع') : (count + ' plates · View Case');
+      var arUnit = (count >= 3 && count <= 10) ? 'لقطات' : 'لقطة';
+      var badgeTxt = isAr ? (count + ' ' + arUnit + ' · افتح المشروع') : (count + ' plates · View Case');
       return (
         '<article class="bj-work-card bj-reveal is-in" tabindex="0" role="button" data-open-project="' + p.id + '" aria-label="' + title + '">' +
           '<div class="bj-work-media">' +
@@ -2717,16 +2718,20 @@
   var drawerCloseBtn = document.getElementById('bj-drawer-close');
   if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
 
-  // Support direct shareable project links (#project=arch-athar etc.)
-  (function checkProjectHash() {
+  // Support direct shareable project links (#project=arch-athar etc.) + live hashchange
+  function syncProjectHash() {
     var h = window.location.hash || '';
     if (h.indexOf('#project=') === 0) {
       var pid = decodeURIComponent(h.slice(9));
-      if (PROJECTS.some(function (x) { return x.id === pid; })) {
-        setTimeout(function () { openDrawer(pid); }, 120);
+      if (PROJECTS.some(function (x) { return x.id === pid; }) && openProjectId !== pid) {
+        openDrawer(pid);
       }
+    } else if (openProjectId) {
+      closeDrawer();
     }
-  })();
+  }
+  window.addEventListener('hashchange', syncProjectHash);
+  setTimeout(syncProjectHash, 120);
 
   /* ------------------------------------------------------------------------
      7. INTERACTIVE 2-CLICK CLOSING BOX (WHATSAPP + 1-FIELD CALLBACK)
