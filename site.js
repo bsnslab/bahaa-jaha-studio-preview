@@ -1317,7 +1317,8 @@
       brandDrawnIdx = -1;
       preloadBrandFrames(brandMode);
     }
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5, 1920 / Math.max(cw, ch, 1));
+    var maxDpr = isInAppWebView ? 1.25 : 1.5;
+    var dpr = Math.min(window.devicePixelRatio || 1, maxDpr, 1920 / Math.max(cw, ch, 1));
     var w = Math.max(1, Math.round(cw * dpr));
     var h = Math.max(1, Math.round(ch * dpr));
     if (walkCanvas && (walkCanvas.width !== w || walkCanvas.height !== h)) {
@@ -1328,7 +1329,7 @@
     if (brandCanvas) {
       var bwSrc = (brandSheet && brandSheet.clientWidth) || cw;
       var bhSrc = (brandSheet && brandSheet.clientHeight) || ch;
-      var bdpr = Math.min(window.devicePixelRatio || 1, 1.5, 1920 / Math.max(bwSrc, bhSrc, 1));
+      var bdpr = Math.min(window.devicePixelRatio || 1, maxDpr, 1920 / Math.max(bwSrc, bhSrc, 1));
       var bw = Math.max(1, Math.round(bwSrc * bdpr));
       var bh = Math.max(1, Math.round(bhSrc * bdpr));
       if (brandCanvas.width !== bw || brandCanvas.height !== bh) {
@@ -1561,26 +1562,27 @@
       walkFrames[idx] = im;
     }
 
-    // Load MAVNA frames 0..145 (only up to staircase handoff -> 2x faster!)
+    // Load MAVNA frames 0..145 (in-app WebViews stride by 2 to cut decoded bitmap RAM by 50% and prevent WKWebView Jetsam!)
     var maxWalkPreload = Math.min(WALK_COUNT, WALK_STOP_FRAME + 8);
+    var walkStride = isInAppWebView ? 2 : 1;
     loadOne(0);
     for (var a = 10; a < maxWalkPreload; a += 10) loadOne(a);
     loadOne(WALK_STOP_FRAME);
 
     setTimeout(function () {
-      for (var b = 3; b < maxWalkPreload; b += 3) loadOne(b);
-    }, 240);
+      for (var b = 4; b < maxWalkPreload; b += 4) loadOne(b);
+    }, isInAppWebView ? 420 : 240);
 
     setTimeout(function () {
-      var cursor = 1;
+      var cursor = walkStride;
       function loadChunk() {
-        var end = Math.min(maxWalkPreload, cursor + 16);
-        for (var c = cursor; c < end; c++) loadOne(c);
+        var end = Math.min(maxWalkPreload, cursor + (isInAppWebView ? 12 : 16));
+        for (var c = cursor; c < end; c += walkStride) loadOne(c);
         cursor = end;
-        if (cursor < maxWalkPreload) setTimeout(loadChunk, 55);
+        if (cursor < maxWalkPreload) setTimeout(loadChunk, isInAppWebView ? 85 : 55);
       }
       loadChunk();
-    }, 550);
+    }, isInAppWebView ? 850 : 550);
   }
 
   function initQuoteWords() {
@@ -1612,8 +1614,26 @@
   }
 
   var isTouchDevice = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
+  var isInAppWebView = /(Instagram|FBAN|FBAV|Twitter|X-iOS|BytedanceWebview|musical_ly|TikTok|LinkedInApp|Snapchat)/i.test((navigator && navigator.userAgent) || '');
+  if (isInAppWebView) html.classList.add('is-inapp-wv');
+
+  function readVisibleVH() {
+    var vv = window.visualViewport;
+    var vvH = (vv && (!vv.scale || Math.abs(vv.scale - 1) < 0.05)) ? vv.height : 0;
+    var winH = window.innerHeight || 0;
+    var docH = html.clientHeight || 0;
+    var cand = vvH || winH || docH || 900;
+    if (winH > 240 && cand > winH + 4) cand = winH;
+    return Math.max(320, Math.round(cand));
+  }
+
+  function applyAppVH(px) {
+    html.style.setProperty('--bj-vh', px + 'px');
+  }
+
   var lastViewportW = window.innerWidth || 1440;
-  var lockedStickyH = (quoteSticky && quoteSticky.offsetHeight) || window.innerHeight || 900;
+  var lockedStickyH = readVisibleVH();
+  applyAppVH(lockedStickyH);
 
   function renderUnifiedCinema(p, rect) {
     if (!spinRunway) return;
@@ -1675,7 +1695,7 @@
       var breath = Math.sin(pSpin * Math.PI * 2) * 0.01;
       var tShrink = smoothstep(0.0, 0.36, tB); // Figurine, scrim & aura vanish completely inside pure #000000 BEFORE background melts!
       var figScale = (dollyIn + breath) * (1.0 - 0.28 * easeInOutCubic(tShrink));
-      var figBlur = easeInOutCubic(tShrink) * 22.0;
+      var figBlur = isTouchDevice ? 0 : (easeInOutCubic(tShrink) * 22.0);
       var figOp = 1.0 - smoothstep(0.05, 0.34, tB);
 
       spinStage.style.transform = 'scale(' + figScale.toFixed(4) + ')';
@@ -1712,7 +1732,7 @@
       var raw = (hP - w.start) / (w.end - w.start);
       if (raw <= 0 || raw >= 1) {
         el.style.opacity = '0';
-        el.style.filter = 'blur(12px)';
+        el.style.filter = isTouchDevice ? 'none' : 'blur(12px)';
         el.style.transform = 'translate3d(-50%, ' + Math.round(raw <= 0 ? vh * 0.88 : vh * 0.36) + 'px, 0) scale(0.94)';
         return;
       }
@@ -1741,7 +1761,7 @@
 
       var blurIn = (1.0 - easeOutCubic(tEnter)) * 7.0;
       var blurOut = easeInOutCubic(tExit) * 16.0;
-      var blurPx = blurIn + blurOut;
+      var blurPx = isTouchDevice ? 0 : (blurIn + blurOut);
       var sc = 1.0 - (1.0 - easeOutCubic(tEnter)) * 0.03 - easeInOutCubic(tExit) * 0.06;
 
       el.style.opacity = opacity.toFixed(3);
@@ -1831,12 +1851,13 @@
       }
     });
 
-    // Manifesto arrival (gated cleanly by isStageWhite + 440ms CSS delay so ghost text NEVER flashes light-on-gray!)
+    // Manifesto arrival (gated cleanly by isStageWhite; on touch/in-app WebViews fade cleanly without GPU difference-blend glitches over canvas!)
     if (quoteContent) {
-      var blendActive = mP >= 0.282 && pExpand < 0.85;
+      var useDiffBlend = !(isTouchDevice || isInAppWebView);
+      var blendActive = useDiffBlend && mP >= 0.282 && pExpand < 0.85;
       quoteContent.classList.toggle('is-blend-diff', blendActive);
 
-      var textOut = smoothstep(0.15, 0.82, pExpand);
+      var textOut = useDiffBlend ? smoothstep(0.15, 0.82, pExpand) : smoothstep(0.02, 0.48, pOpen);
       var textOp = isStageWhite ? (1.0 - textOut) : 0;
       var scOut = 1.0 - 0.04 * textOut;
 
@@ -1877,7 +1898,7 @@
           var zRecede = 1.0 - 0.06 * easeInOutCubic(brandCoverP);
           var totZ = zIn * zRecede;
           walkCanvas.style.transform = Math.abs(totZ - 1.0) > 0.001 ? ('scale(' + totZ.toFixed(4) + ')') : 'none';
-          walkCanvas.style.filter = brandCoverP > 0.02 ? ('brightness(' + (1 - 0.42 * brandCoverP).toFixed(3) + ')') : 'none';
+          walkCanvas.style.filter = (!isTouchDevice && brandCoverP > 0.02) ? ('brightness(' + (1 - 0.42 * brandCoverP).toFixed(3) + ')') : 'none';
         }
       }
     }
@@ -1932,18 +1953,37 @@
     preloadVariant('dark');
     initQuoteWords();
     resizeWalkCanvas();
-    preloadWalkFrames();
-    preloadBrandFrames();
+    if (isInAppWebView) {
+      setTimeout(function () {
+        preloadWalkFrames();
+        preloadBrandFrames();
+      }, 320);
+    } else {
+      preloadWalkFrames();
+      preloadBrandFrames();
+    }
     window.addEventListener('scroll', onCinemaScroll, { passive: true });
-    window.addEventListener('resize', function () {
+    function syncCinemaViewport(force) {
       var curW = window.innerWidth || 1440;
-      // Ignore vertical-only iOS Safari address-bar resizes on touch devices (kills 100% of mobile scroll shake!)
-      if (isTouchDevice && Math.abs(curW - lastViewportW) < 4) return;
+      var curH = readVisibleVH();
+      var widthChanged = Math.abs(curW - lastViewportW) >= 4;
+      var sheetResized = Math.abs(curH - lockedStickyH) > 68;
+      var topSettleShrink = ((window.scrollY || window.pageYOffset || 0) < 48) && (Math.abs(curH - lockedStickyH) > 14);
+      if (!force && isTouchDevice && !widthChanged && !sheetResized && !topSettleShrink) return;
       lastViewportW = curW;
-      lockedStickyH = (quoteSticky && quoteSticky.offsetHeight) || window.innerHeight || 900;
+      lockedStickyH = curH;
+      applyAppVH(lockedStickyH);
       resizeWalkCanvas();
       onCinemaScroll();
-    }, { passive: true });
+    }
+    window.addEventListener('resize', function () { syncCinemaViewport(false); }, { passive: true });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { syncCinemaViewport(true); }, 120); }, { passive: true });
+    window.addEventListener('pageshow', function () { syncCinemaViewport(true); }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function () { syncCinemaViewport(false); }, { passive: true });
+    }
+    setTimeout(function () { syncCinemaViewport(false); }, 140);
+    setTimeout(function () { syncCinemaViewport(false); }, 460);
     if (morphLogoImg && !morphLogoImg.complete) {
       morphLogoImg.addEventListener('load', onCinemaScroll);
     }
@@ -2198,10 +2238,11 @@
       var shrinkT = reduceMotion ? 1 : easeInOutCubic(clamp01(reelP / 0.82));
       if (hausReelFrameEl) {
         var isMob = vw < 768;
-        var targetW = vw >= 1024 ? Math.min(680, vw * 0.48) : (vw >= 768 ? Math.min(580, vw * 0.68) : Math.min(336, vw * 0.82));
-        var targetH = isMob ? (targetW * (5 / 4)) : (targetW * (10 / 16));
+        var targetTop = isMob ? (vh * 0.28) : (vh * 0.36);
+        var targetW = vw >= 1024 ? Math.min(680, vw * 0.48) : (vw >= 768 ? Math.min(580, vw * 0.68) : Math.min(336, vw * 0.82, vh * 0.464));
+        var targetH = isMob ? Math.min(targetW * (5 / 4), Math.max(200, vh - targetTop - 56)) : (targetW * (10 / 16));
+        if (isMob && targetH < targetW * (5 / 4)) targetW = targetH * (4 / 5);
         var side = ((vw - targetW) * 0.5) * shrinkT;
-        var targetTop = isMob ? (vh * 0.31) : (vh * 0.36);
         var targetBot = Math.max(0, vh - targetTop - targetH);
         var topPx = targetTop * shrinkT;
         var botPx = targetBot * shrinkT;
@@ -2239,7 +2280,7 @@
           var wBlur = (wipeT * 8).toFixed(1);
           var wY = (-wipeT * 18).toFixed(1);
           hausStageEl.style.opacity = wOp;
-          hausStageEl.style.filter = 'blur(' + wBlur + 'px)';
+          hausStageEl.style.filter = isTouchDevice ? 'none' : ('blur(' + wBlur + 'px)');
           hausStageEl.style.transform = 'translate3d(0,' + wY + 'px,0)';
           if (hausCounterEl) hausCounterEl.style.opacity = wOp;
         } else {
@@ -3338,7 +3379,7 @@
         if (doneWaEl) doneWaEl.setAttribute('href', buildWaUrl(waMsg));
 
         var gcalTitle = isAr ? 'استشارة مجانية — بهاء جاها' : 'Free Consultation — Bahaa Jaha';
-        var gcalDetails = (isAr ? 'مسار المشروع: ' + sc.ar : 'Project Track: ' + sc.en) + (notes ? '\n' + notes : '') + '\nWhatsApp: +966 58 270 7520';
+        var gcalDetails = (isAr ? 'مسار المشروع: ' + sc.ar : 'Project Track: ' + sc.en) + (notes ? '\n' + notes : '') + '\nEmail: hi@bahaajaha.com\nWhatsApp: +966 58 270 7520';
         var gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
           '&text=' + encodeURIComponent(gcalTitle) +
           '&dates=' + startUtc + '/' + endUtc +
@@ -3370,7 +3411,7 @@
           'DTSTART:' + b.startUtc,
           'DTEND:' + b.endUtc,
           'SUMMARY:Free Consultation — Bahaa Jaha',
-          'DESCRIPTION:15-min consultation (' + b.track.en + ') · WhatsApp +966 58 270 7520',
+          'DESCRIPTION:15-min consultation (' + b.track.en + ') · hi@bahaajaha.com · WhatsApp +966 58 270 7520',
           'LOCATION:Google Meet',
           'END:VEVENT',
           'END:VCALENDAR'
@@ -3423,7 +3464,7 @@
     var ftSmoothP = reduceMotion ? 1 : -1;
     var ftRaf = 0;
     var ftLastW = window.innerWidth || 1440;
-    var ftLockedH = (footSticky && footSticky.offsetHeight) || window.innerHeight || 900;
+    var ftLockedH = readVisibleVH();
     var ftHoverX = 0;
     var ftHoverY = 0;
 
@@ -3431,7 +3472,7 @@
     function ftUrl(idx) { return asset('assets/footer-sit/s_' + ftPad2(idx) + '.webp?v=sit4k'); }
 
     function resizeFootCanvas() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      var dpr = Math.min(window.devicePixelRatio || 1, isInAppWebView ? 1.35 : (isTouchDevice ? 1.75 : 2.5));
       var rect = (footSticky || footEl).getBoundingClientRect();
       var w = Math.max(320, Math.round(rect.width || window.innerWidth || 1440));
       var h = Math.max(320, Math.round(isTouchDevice ? ftLockedH : (rect.height || window.innerHeight || 900)));
@@ -3582,14 +3623,23 @@
 
     resizeFootCanvas();
     window.addEventListener('scroll', onFootScroll, { passive: true });
-    window.addEventListener('resize', function () {
+    function syncFootViewport(force) {
       var cw = window.innerWidth || 1440;
-      if (isTouchDevice && Math.abs(cw - ftLastW) < 4) return;
+      var ch = readVisibleVH();
+      var widthChanged = Math.abs(cw - ftLastW) >= 4;
+      var sheetResized = Math.abs(ch - ftLockedH) > 68;
+      if (!force && isTouchDevice && !widthChanged && !sheetResized) return;
       ftLastW = cw;
-      ftLockedH = (footSticky && footSticky.offsetHeight) || window.innerHeight || 900;
+      ftLockedH = ch;
+      applyAppVH(ftLockedH);
       resizeFootCanvas();
       onFootScroll();
-    }, { passive: true });
+    }
+    window.addEventListener('resize', function () { syncFootViewport(false); }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function () { syncFootViewport(false); }, { passive: true });
+    }
+    setTimeout(function () { syncFootViewport(false); }, 180);
 
     // Kick off gentle initial frame load on subpages (/book/, /developers/) where footer is closer
     if (crmRoute !== 'main') preloadFootFrames();
