@@ -570,17 +570,17 @@
       // 2. Live King Fahd's Fountain Plume
       drawFountain(elapsed, ctx, false);
 
-      // 3. Pulsing Red Rooftop Aviation Beacons on Jeddah's Tallest Towers
+      // 3. Pulsing Red Rooftop Aviation Beacons on Jeddah's Tallest Towers (soft photographic radial halo)
       for (var bi = 0; bi < beacons.length; bi++) {
         var b = beacons[bi];
         var pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + b.phase));
-        ctx.fillStyle = 'rgba(255, 52, 52, ' + (pulse * 0.9).toFixed(2) + ')';
+        var rg = ctx.createRadialGradient(b.x, b.y, 0.4, b.x, b.y, 7.5);
+        rg.addColorStop(0, 'rgba(255, 72, 64, ' + (pulse * 0.92).toFixed(2) + ')');
+        rg.addColorStop(0.32, 'rgba(255, 45, 40, ' + (pulse * 0.34).toFixed(2) + ')');
+        rg.addColorStop(1, 'rgba(255, 30, 30, 0)');
+        ctx.fillStyle = rg;
         ctx.beginPath();
-        ctx.arc(b.x, b.y, 1.6, 0, 6.283);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(255, 45, 45, ' + (pulse * 0.22).toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, 6.5, 0, 6.283);
+        ctx.arc(b.x, b.y, 7.5, 0, 6.283);
         ctx.fill();
       }
 
@@ -615,16 +615,18 @@
       }
       ctx.globalAlpha = 1;
 
-      // Shimmering vertical reflection of King Fahd's Fountain in the Red Sea waves
+      // Shimmering liquid reflection of King Fahd's Fountain in the Red Sea waves
       ctx.save();
-      var fReflGrad = ctx.createLinearGradient(fountainX, horizonY, fountainX, H);
-      fReflGrad.addColorStop(0, 'rgba(255, 224, 170, 0.36)');
-      fReflGrad.addColorStop(0.5, 'rgba(210, 232, 255, 0.14)');
-      fReflGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = fReflGrad;
-      for (var fy = 0; fy < waterH * 0.82; fy += 4) {
-        var fw = 6 + (fy / waterH) * 28;
-        var fShift = Math.sin(fy * 0.18 - elapsed * 2.4) * (2 + fy * 0.08);
+      for (var fy = 0; fy < waterH * 0.78; fy += 2.5) {
+        var fp = fy / Math.max(1, waterH * 0.78);
+        var fw = 5 + fp * 34 + Math.sin(fy * 0.35 + elapsed * 3.1) * 4;
+        var fShift = Math.sin(fy * 0.16 - elapsed * 2.3) * (1.8 + fp * 10);
+        var fa = (1 - fp) * (0.20 + 0.16 * (0.5 + 0.5 * Math.sin(fy * 0.28 - elapsed * 2.6)));
+        var lg = ctx.createLinearGradient(fountainX - fw * 0.5 + fShift, 0, fountainX + fw * 0.5 + fShift, 0);
+        lg.addColorStop(0, 'rgba(255, 224, 175, 0)');
+        lg.addColorStop(0.5, 'rgba(255, 232, 192, ' + fa.toFixed(3) + ')');
+        lg.addColorStop(1, 'rgba(255, 224, 175, 0)');
+        ctx.fillStyle = lg;
         ctx.fillRect(fountainX - fw * 0.5 + fShift, horizonY + fy, fw, 2.2);
       }
       ctx.restore();

@@ -838,12 +838,14 @@
     var isMob = vw < 900;
     var sy = window.scrollY || 0;
 
-    // Check if Closing Transparent Jeddah Sky Window (#st-finale) is on screen!
+    // Check if Closing Transparent Jeddah Sky Window (#st-finale) or Pad Grid (#st-pad-grid) is on screen!
     var finRect = finaleEl ? finaleEl.getBoundingClientRect() : null;
     var inFinale = finRect && finRect.top < vh * 0.92 && finRect.bottom > vh * 0.08;
+    var padRect = padGridEl ? padGridEl.getBoundingClientRect() : null;
+    var overPads = padRect && padRect.top < vh - 12 && padRect.bottom > vh - 120;
 
     if (floatPillEl) {
-      var showPill = sy > vh * 0.55 && !inFinale;
+      var showPill = sy > vh * 0.55 && !inFinale && !overPads;
       floatPillEl.classList.toggle('is-visible', showPill);
     }
 
