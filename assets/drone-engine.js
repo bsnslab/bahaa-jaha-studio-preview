@@ -108,75 +108,546 @@
   }
 
   /* ------------------------------------------------------------------------
-     SHAPE 0: HERO DRONE-LIGHT SKYLINE + GLOWING WORD + WATER REFLECTION
+     SHAPE 0: BOLD HEX-PACKED DRONE-LIGHT HERO WORD OVER JEDDAH CORNICHE SKYLINE
+     (High-density hexagonal drone formation matching Apple-keynote craft!)
      ------------------------------------------------------------------------ */
   function genHeroSkyline(word, accentRgb) {
     var b = makeBuf(COUNT);
     var rng = mulberry32(101);
     var txt = (word || 'ONE MIND').toUpperCase();
-    var pts = [];
-    var colCursor = 0;
-    for (var c = 0; c < txt.length; c++) {
-      var ch = FONT_5X7[txt[c]] || FONT_5X7[' '];
-      var cw = ch[0].length;
-      for (var r = 0; r < ch.length; r++) {
-        for (var k = 0; k < cw; k++) {
-          if (ch[r][k] === '1') {
-            pts.push([colCursor + k, 6 - r]);
+    var hexPts = [];
+
+    // Sample bold geometric display font onto a crisp hexagonal drone grid!
+    try {
+      var oc = document.createElement('canvas');
+      oc.width = 1024;
+      oc.height = 300;
+      var octx = oc.getContext('2d');
+      if (octx) {
+        octx.clearRect(0, 0, oc.width, oc.height);
+        var fSize = txt.length <= 5 ? 210 : (txt.length <= 7 ? 176 : 156);
+        octx.font = '800 ' + fSize + 'px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#ffffff';
+        octx.fillText(txt, oc.width * 0.5, oc.height * 0.52);
+
+        var img = octx.getImageData(0, 0, oc.width, oc.height).data;
+        var dx = IS_MOB ? 10.5 : 8.8;
+        var dy = dx * 0.866; // True hexagonal lattice ratio (sqrt(3)/2)
+        var minX = oc.width, maxX = 0, minY = oc.height, maxY = 0;
+
+        for (var row = 0, py = 12; py < oc.height - 12; row++, py += dy) {
+          var xOff = (row & 1) ? dx * 0.5 : 0;
+          for (var px = 12 + xOff; px < oc.width - 12; px += dx) {
+            var ix = Math.round(px);
+            var iy = Math.round(py);
+            var a = img[(iy * oc.width + ix) * 4 + 3];
+            if (a > 120) {
+              hexPts.push([px, py]);
+              if (px < minX) minX = px;
+              if (px > maxX) maxX = px;
+              if (py < minY) minY = py;
+              if (py > maxY) maxY = py;
+            }
+          }
+        }
+
+        if (hexPts.length > 0) {
+          var cx = (minX + maxX) * 0.5;
+          var cy = (minY + maxY) * 0.5;
+          var spanX = Math.max(1, maxX - minX);
+          var spanY = Math.max(1, maxY - minY);
+          // Scale cleanly to span majestically above Jeddah's Corniche skyline
+          var targetW = IS_MOB ? 1.56 : 2.38;
+          var maxH = IS_MOB ? 0.42 : 0.62;
+          var sc = Math.min(targetW / spanX, maxH / spanY);
+          var wordY = IS_MOB ? 0.08 : 0.09;
+          for (var p = 0; p < hexPts.length; p++) {
+            hexPts[p] = [
+              (hexPts[p][0] - cx) * sc,
+              wordY - (hexPts[p][1] - cy) * sc
+            ];
           }
         }
       }
-      colCursor += cw + 1;
-    }
-    var totalW = Math.max(1, colCursor - 1);
-    var scaleX = (IS_MOB ? 1.55 : 2.15) / totalW;
-    var scaleY = scaleX * 1.15;
-    var wordY = IS_MOB ? 0.14 : 0.16;
+    } catch (e) {}
 
-    // 48% Drone-light hero letters, 24% city skyline silhouette, 20% rippling water reflection, 8% sky stars
-    var nWord = Math.floor(COUNT * 0.48);
-    var nSky = Math.floor(COUNT * 0.24);
-    var nWater = Math.floor(COUNT * 0.20);
-
-    var ar = accentRgb ? accentRgb[0] : 0.96;
-    var ag = accentRgb ? accentRgb[1] : 0.84;
-    var ab = accentRgb ? accentRgb[2] : 0.62;
-
-    for (var i = 0; i < COUNT; i++) {
-      if (i < nWord && pts.length) {
-        var gp = pts[i % pts.length];
-        var lx = (gp[0] - totalW * 0.5) * scaleX + (rng() - 0.5) * 0.012;
-        var ly = wordY + (gp[1] - 3) * scaleY + (rng() - 0.5) * 0.012;
-        var lz = (rng() - 0.5) * 0.08;
-        var glow = 0.85 + rng() * 0.15;
-        setPt(b, i, lx, ly, lz, 0.95 * glow, 0.96 * glow, 1.0 * glow, 1.6 + rng() * 1.1);
-      } else if (i < nWord + nSky) {
-        // Architectural skyline towers along y = -0.34 .. 0.02
-        var bldg = Math.floor(rng() * 34);
-        var bx = -2.2 + (bldg / 34) * 4.4 + (rng() - 0.5) * 0.11;
-        var bh = 0.10 + ((Math.sin(bldg * 1.7 + 0.4) * 0.5 + 0.5) * 0.38);
-        var by = -0.35 + rng() * bh;
-        var bz = -0.32 + (rng() - 0.5) * 0.24;
-        var lit = rng() > 0.52;
-        if (lit) {
-          setPt(b, i, bx, by, bz, Math.min(1, ar * 1.15), Math.min(1, ag * 1.15), Math.min(1, ab * 1.15), 1.65 + rng() * 1.1);
-        } else {
-          setPt(b, i, bx, by, bz, 0.52, 0.56, 0.66, 1.05 + rng() * 0.7);
+    // Fallback to 5x7 matrix if canvas text sampling is unavailable
+    if (!hexPts.length) {
+      var colCursor = 0;
+      for (var c = 0; c < txt.length; c++) {
+        var ch = FONT_5X7[txt[c]] || FONT_5X7[' '];
+        var cw = ch[0].length;
+        for (var r = 0; r < ch.length; r++) {
+          for (var k = 0; k < cw; k++) {
+            if (ch[r][k] === '1') hexPts.push([colCursor + k, 6 - r]);
+          }
         }
-      } else if (i < nWord + nSky + nWater) {
-        // Shimmering night-water reflection below y = -0.35
-        var wx = (rng() - 0.5) * 4.4;
-        var wy = -0.36 - Math.pow(rng(), 0.72) * 0.80;
-        var wz = 0.05 + (rng() - 0.5) * 0.28;
-        var nearCenter = Math.max(0, 1 - Math.abs(wx) / 1.55);
-        var bright = 0.36 + nearCenter * 0.62 * rng();
-        setPt(b, i, wx, wy, wz, Math.min(1, ar * bright + 0.22), Math.min(1, ag * bright + 0.20), Math.min(1, ab * bright + 0.24), 1.35 + rng() * 1.15);
+        colCursor += cw + 1;
+      }
+      var totalW = Math.max(1, colCursor - 1);
+      var scF = (IS_MOB ? 1.5 : 2.1) / totalW;
+      for (var q = 0; q < hexPts.length; q++) {
+        hexPts[q] = [(hexPts[q][0] - totalW * 0.5) * scF, 0.10 + (hexPts[q][1] - 3) * scF * 1.15];
+      }
+    }
+
+    // 90% packed into razor-clean glowing hex drone orbs, 10% faint night-sky bokeh stars
+    var nWord = Math.floor(COUNT * 0.90);
+    for (var i = 0; i < COUNT; i++) {
+      if (i < nWord && hexPts.length) {
+        var gp = hexPts[i % hexPts.length];
+        // Tight cluster per drone node so each hex dot reads as a crisp bright LED orb with soft halo!
+        var isCore = (i < hexPts.length * 4);
+        var j = isCore ? 0.0028 : 0.0095;
+        var lx = gp[0] + (rng() - 0.5) * j;
+        var ly = gp[1] + (rng() - 0.5) * j;
+        var lz = (rng() - 0.5) * 0.045;
+        if (isCore) {
+          setPt(b, i, lx, ly, lz, 0.96, 0.98, 1.0, 1.65 + rng() * 0.65);
+        } else {
+          // Subtle luminous atmospheric halo around each drone orb
+          setPt(b, i, lx, ly, lz, 0.55, 0.66, 0.84, 1.05 + rng() * 0.65);
+        }
       } else {
-        // Subtle atmospheric drone bokeh stars
-        setPt(b, i, (rng() - 0.5) * 4.6, -0.2 + rng() * 1.6, -0.6 + rng() * 0.8, 0.78, 0.84, 0.96, 0.8 + rng() * 0.85);
+        // Subtle distant stars high in Jeddah's night sky
+        setPt(b, i, (rng() - 0.5) * 5.0, -0.05 + rng() * 1.65, -0.8 + rng() * 0.6, 0.58, 0.66, 0.82, 0.45 + rng() * 0.55);
       }
     }
     return b;
+  }
+
+  /* ------------------------------------------------------------------------
+     JEDDAH CORNICHE WATERFRONT NIGHT SKYLINE + KING FAHD FOUNTAIN + RED SEA RIPPLES
+     Renders razor-sharp Jeddah landmarks & live liquid water reflection behind Hero!
+     ------------------------------------------------------------------------ */
+  function createJeddahBackdrop(droneCanvas, heroWord, heroAccent) {
+    var bg = document.createElement('canvas');
+    bg.id = 'st-jeddah-canvas';
+    bg.className = 'st-jeddah-canvas';
+    bg.setAttribute('aria-hidden', 'true');
+    if (droneCanvas && droneCanvas.parentNode) {
+      droneCanvas.parentNode.insertBefore(bg, droneCanvas);
+    }
+
+    var ctx = bg.getContext('2d');
+    if (!ctx) return { render: function () {}, setAlpha: function () {} };
+
+    var skyBuf = document.createElement('canvas');
+    var skyCtx = skyBuf.getContext('2d');
+    var reflBuf = document.createElement('canvas');
+    var reflCtx = reflBuf.getContext('2d');
+
+    var W = 1440, H = 900, DPR = 1, horizonY = 648;
+    var beacons = [];
+    var fountainX = 0;
+    var fountainH = 0;
+    var alpha = 1;
+    var targetAlpha = 1;
+
+    function buildJeddahSkyline() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(320, window.innerWidth || 1440);
+      H = Math.max(420, window.innerHeight || 900);
+      bg.width = Math.round(W * DPR);
+      bg.height = Math.round(H * DPR);
+      horizonY = Math.round(H * (W < 768 ? 0.71 : 0.725));
+
+      skyBuf.width = Math.round(W * DPR);
+      skyBuf.height = Math.round(horizonY * DPR);
+      reflBuf.width = Math.round(W * DPR);
+      reflBuf.height = Math.round(horizonY * DPR);
+
+      skyCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      skyCtx.clearRect(0, 0, W, horizonY);
+
+      // 1. Deep Jeddah Red Sea Night Sky Gradient (pure #000 top -> faint midnight coastal glow at horizon)
+      var skyGrad = skyCtx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0.0, '#000000');
+      skyGrad.addColorStop(0.42, '#020306');
+      skyGrad.addColorStop(0.76, '#070a10');
+      skyGrad.addColorStop(1.0, '#101520');
+      skyCtx.fillStyle = skyGrad;
+      skyCtx.fillRect(0, 0, W, horizonY);
+
+      // Subtle atmospheric warmth along Jeddah Corniche waterfront horizon
+      var hGlow = skyCtx.createRadialGradient(W * 0.5, horizonY, W * 0.04, W * 0.5, horizonY, W * 0.65);
+      hGlow.addColorStop(0, 'rgba(255, 206, 138, 0.075)');
+      hGlow.addColorStop(0.55, 'rgba(130, 160, 210, 0.04)');
+      hGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      skyCtx.fillStyle = hGlow;
+      skyCtx.fillRect(0, 0, W, horizonY);
+
+      var rng = mulberry32(202607); // Deterministic Jeddah Corniche seed
+      beacons = [];
+      var scaleH = Math.min(H * 0.34, Math.max(145, W * 0.19));
+
+      // Helper: draw crisp architectural tower with realistic clustered warm lit windows
+      function drawTower(x, w, h, opts) {
+        opts = opts || {};
+        var topY = horizonY - h;
+        var baseCol = opts.col || '#080b10';
+        var edgeCol = opts.edge || 'rgba(195, 212, 238, 0.09)';
+
+        skyCtx.save();
+        if (opts.curve === 'lamarL') {
+          // Lamar Left Curved Tower (sweeping organic curve)
+          skyCtx.beginPath();
+          skyCtx.moveTo(x, horizonY);
+          skyCtx.quadraticCurveTo(x - w * 0.22, horizonY - h * 0.52, x + w * 0.18, topY);
+          skyCtx.lineTo(x + w * 0.88, topY + h * 0.06);
+          skyCtx.quadraticCurveTo(x + w * 0.72, horizonY - h * 0.45, x + w, horizonY);
+          skyCtx.closePath();
+          skyCtx.fillStyle = baseCol;
+          skyCtx.fill();
+          skyCtx.strokeStyle = edgeCol;
+          skyCtx.lineWidth = 0.8;
+          skyCtx.stroke();
+          skyCtx.clip();
+        } else if (opts.curve === 'lamarR') {
+          // Lamar Right Curved Twin Tower
+          skyCtx.beginPath();
+          skyCtx.moveTo(x, horizonY);
+          skyCtx.quadraticCurveTo(x + w * 0.28, horizonY - h * 0.48, x + w * 0.10, topY + h * 0.05);
+          skyCtx.lineTo(x + w * 0.80, topY);
+          skyCtx.quadraticCurveTo(x + w * 1.18, horizonY - h * 0.52, x + w, horizonY);
+          skyCtx.closePath();
+          skyCtx.fillStyle = baseCol;
+          skyCtx.fill();
+          skyCtx.strokeStyle = edgeCol;
+          skyCtx.lineWidth = 0.8;
+          skyCtx.stroke();
+          skyCtx.clip();
+        } else if (opts.curve === 'hq') {
+          // Headquarters Business Park (HQ Tower) — Iconic Jeddah Waterfront Curved Sail Blade!
+          skyCtx.beginPath();
+          skyCtx.moveTo(x, horizonY);
+          skyCtx.quadraticCurveTo(x - w * 0.10, horizonY - h * 0.56, x + w * 0.24, topY);
+          skyCtx.lineTo(x + w * 0.74, topY + h * 0.03);
+          skyCtx.quadraticCurveTo(x + w * 1.12, horizonY - h * 0.50, x + w, horizonY);
+          skyCtx.closePath();
+          skyCtx.fillStyle = '#090d14';
+          skyCtx.fill();
+          skyCtx.strokeStyle = 'rgba(215, 230, 255, 0.16)';
+          skyCtx.lineWidth = 1;
+          skyCtx.stroke();
+          skyCtx.clip();
+        } else if (opts.curve === 'stepped') {
+          // Stepped luxury Corniche tower (Shangri-La / Al Jawharah style)
+          skyCtx.beginPath();
+          skyCtx.moveTo(x, horizonY);
+          skyCtx.lineTo(x, topY + h * 0.16);
+          skyCtx.lineTo(x + w * 0.16, topY + h * 0.16);
+          skyCtx.lineTo(x + w * 0.16, topY);
+          skyCtx.lineTo(x + w * 0.84, topY);
+          skyCtx.lineTo(x + w * 0.84, topY + h * 0.12);
+          skyCtx.lineTo(x + w, topY + h * 0.12);
+          skyCtx.lineTo(x + w, horizonY);
+          skyCtx.closePath();
+          skyCtx.fillStyle = baseCol;
+          skyCtx.fill();
+          skyCtx.strokeStyle = edgeCol;
+          skyCtx.lineWidth = 0.7;
+          skyCtx.stroke();
+          skyCtx.clip();
+        } else {
+          skyCtx.fillStyle = baseCol;
+          skyCtx.fillRect(x, topY, w, h);
+          skyCtx.fillStyle = edgeCol;
+          skyCtx.fillRect(x, topY, 0.8, h);
+          skyCtx.beginPath();
+          skyCtx.rect(x, topY, w, h);
+          skyCtx.clip();
+        }
+
+        // Crisp Architectural Window Grid (clustered realistic occupancy)
+        var stepX = opts.winStepX || 4.2;
+        var stepY = opts.winStepY || 5.2;
+        var winW = Math.max(1.3, stepX * 0.48);
+        var winH = Math.max(1.5, stepY * 0.44);
+        var cols = Math.max(1, Math.floor((w - 4) / stepX));
+        var rows = Math.max(2, Math.floor((h - 6) / stepY));
+        var density = opts.density || 0.34;
+
+        for (var r = 0; r < rows; r++) {
+          var wy = topY + 5 + r * stepY;
+          // Some floors are mechanical dark bands, some are bright occupied office floors
+          var floorRoll = rng();
+          if (floorRoll < 0.12) continue;
+          var floorBias = floorRoll > 0.84 ? 0.26 : 0;
+
+          // Optional NCB sky-court glowing voids
+          if (opts.skyCourts && (r === Math.floor(rows * 0.28) || r === Math.floor(rows * 0.56) || r === Math.floor(rows * 0.80))) {
+            skyCtx.fillStyle = 'rgba(255, 214, 152, 0.42)';
+            skyCtx.fillRect(x + w * 0.22, wy, w * 0.56, stepY * 1.3);
+            continue;
+          }
+
+          for (var c = 0; c < cols; c++) {
+            if (rng() > density + floorBias) continue;
+            var wx = x + 3 + c * stepX;
+            var tone = rng();
+            var a = 0.32 + rng() * 0.56;
+            if (tone < 0.54) {
+              skyCtx.fillStyle = 'rgba(255, 224, 168, ' + a.toFixed(2) + ')'; // Warm gold
+            } else if (tone < 0.80) {
+              skyCtx.fillStyle = 'rgba(255, 245, 224, ' + a.toFixed(2) + ')'; // Warm ivory
+            } else if (tone < 0.92) {
+              skyCtx.fillStyle = 'rgba(255, 178, 96, ' + (a * 0.9).toFixed(2) + ')'; // Rich amber
+            } else {
+              skyCtx.fillStyle = 'rgba(205, 226, 255, ' + (a * 0.78).toFixed(2) + ')'; // Cool office white
+            }
+            skyCtx.fillRect(wx, wy, winW, winH);
+          }
+        }
+
+        // Architectural Crown Light Band for landmark Jeddah towers
+        if (opts.crown) {
+          skyCtx.fillStyle = 'rgba(255, 232, 188, 0.42)';
+          skyCtx.fillRect(x + 2, topY + 2, w - 4, 1.4);
+          skyCtx.fillStyle = 'rgba(255, 232, 188, 0.18)';
+          skyCtx.fillRect(x + 2, topY + 6, w - 4, 1.1);
+        }
+        skyCtx.restore();
+
+        if (opts.beacon) {
+          beacons.push({ x: x + w * 0.5, y: topY - 1.5, phase: rng() * 6.28 });
+        }
+      }
+
+      // 2. Background Layer: Distant Jeddah City Depth Silhouettes (low contrast)
+      for (var bgIdx = 0; bgIdx < 48; bgIdx++) {
+        var bx = (bgIdx / 48) * W + (rng() - 0.5) * 26;
+        var bw = 12 + rng() * 28;
+        var bh = scaleH * (0.14 + rng() * 0.38);
+        drawTower(bx, bw, bh, { col: '#05070b', edge: 'rgba(160,180,210,0.04)', density: 0.16, winStepX: 4.8, winStepY: 6.0 });
+      }
+
+      // 3. Foreground Layer: Iconic Jeddah Corniche Waterfront Skyline (West/North -> South)
+      // Left Corniche residential towers + Al Jawharah Tower
+      drawTower(W * 0.005, Math.max(18, W * 0.022), scaleH * 0.68, { density: 0.42, crown: true });
+      drawTower(W * 0.032, Math.max(16, W * 0.020), scaleH * 0.48, { density: 0.36 });
+      drawTower(W * 0.056, Math.max(20, W * 0.024), scaleH * 0.88, { curve: 'stepped', density: 0.44, crown: true, beacon: true }); // Al Jawharah Tower
+      drawTower(W * 0.088, Math.max(18, W * 0.022), scaleH * 0.56, { density: 0.38 });
+      drawTower(W * 0.118, Math.max(22, W * 0.025), scaleH * 0.72, { density: 0.40, crown: true });
+      drawTower(W * 0.152, Math.max(16, W * 0.020), scaleH * 0.44, { density: 0.34 });
+      drawTower(W * 0.180, Math.max(22, W * 0.026), scaleH * 0.82, { curve: 'stepped', density: 0.44, crown: true, beacon: true }); // Shangri-La / Burj Assila
+
+      // Lamar Twin Curved Towers (Jeddah's unmistakable twin waterfront towers!)
+      drawTower(W * 0.222, Math.max(22, W * 0.024), scaleH * 0.98, { curve: 'lamarL', density: 0.46, crown: true, beacon: true });
+      drawTower(W * 0.252, Math.max(20, W * 0.022), scaleH * 0.86, { curve: 'lamarR', density: 0.44, crown: true, beacon: true });
+
+      // Mid-Corniche low-to-mid waterfront clusters framing King Fahd's Fountain bay
+      drawTower(W * 0.292, Math.max(20, W * 0.026), scaleH * 0.48, { density: 0.38 });
+      drawTower(W * 0.326, Math.max(18, W * 0.022), scaleH * 0.34, { density: 0.34 });
+      drawTower(W * 0.358, Math.max(22, W * 0.026), scaleH * 0.42, { density: 0.36 });
+
+      // King Fahd's Fountain Position (open Red Sea bay gap at x ≈ 43.5%!)
+      fountainX = W * 0.435;
+      fountainH = scaleH * 1.12;
+
+      // Central Corniche Waterfront Towers east of the Fountain
+      drawTower(W * 0.505, Math.max(20, W * 0.024), scaleH * 0.46, { density: 0.38 });
+      drawTower(W * 0.538, Math.max(18, W * 0.022), scaleH * 0.62, { density: 0.40, crown: true });
+      drawTower(W * 0.570, Math.max(24, W * 0.028), scaleH * 0.52, { density: 0.38 });
+
+      // Headquarters Business Park (HQ Tower) — Iconic Jeddah Curved Sail Monolith!
+      drawTower(W * 0.614, Math.max(28, W * 0.032), scaleH * 1.04, { curve: 'hq', density: 0.46, crown: true, beacon: true });
+
+      // Corniche mid-rises + NCB (Al-Ahli) Iconic Sky-Court Tower
+      drawTower(W * 0.658, Math.max(20, W * 0.024), scaleH * 0.58, { density: 0.38 });
+      drawTower(W * 0.692, Math.max(18, W * 0.022), scaleH * 0.44, { density: 0.36 });
+      drawTower(W * 0.724, Math.max(24, W * 0.028), scaleH * 0.88, { density: 0.36, skyCourts: true, crown: true, beacon: true }); // NCB Tower
+
+      // Jeddah Flagpole (tall slender spire silhouette!)
+      var flagX = W * 0.785;
+      var flagH = scaleH * 0.92;
+      skyCtx.strokeStyle = 'rgba(220, 232, 250, 0.24)';
+      skyCtx.lineWidth = 1.2;
+      skyCtx.beginPath();
+      skyCtx.moveTo(flagX, horizonY);
+      skyCtx.lineTo(flagX, horizonY - flagH);
+      skyCtx.stroke();
+      beacons.push({ x: flagX, y: horizonY - flagH, phase: 1.9 });
+
+      // South Corniche & Al-Balad Waterfront Horizon
+      drawTower(W * 0.806, Math.max(22, W * 0.026), scaleH * 0.64, { curve: 'stepped', density: 0.42, crown: true });
+      drawTower(W * 0.842, Math.max(18, W * 0.022), scaleH * 0.46, { density: 0.36 });
+      drawTower(W * 0.874, Math.max(24, W * 0.028), scaleH * 0.76, { density: 0.42, crown: true, beacon: true });
+      drawTower(W * 0.912, Math.max(20, W * 0.024), scaleH * 0.54, { density: 0.38 });
+      drawTower(W * 0.946, Math.max(26, W * 0.032), scaleH * 0.84, { curve: 'stepped', density: 0.44, crown: true, beacon: true });
+      drawTower(W * 0.982, Math.max(18, W * 0.022), scaleH * 0.48, { density: 0.36 });
+
+      // 4. Continuous Warm Jeddah Corniche Seawall Promenade Lights along Horizon!
+      for (var lx = 4; lx < W; lx += 7) {
+        if (Math.abs(lx - fountainX) < W * 0.045) continue;
+        var la = 0.28 + rng() * 0.45;
+        skyCtx.fillStyle = 'rgba(255, 214, 146, ' + la.toFixed(2) + ')';
+        skyCtx.fillRect(lx, horizonY - 2, 2.2, 1.8);
+      }
+
+      // 5. Build Reflection Source Buffer (Jeddah Skyline + Soft White Glow of the Drone Word!)
+      reflCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      reflCtx.clearRect(0, 0, W, horizonY);
+      reflCtx.drawImage(skyBuf, 0, 0, W, horizonY);
+
+      // Add soft diffused reflection glow of the bold drone word into the water reflection buffer
+      reflCtx.save();
+      var wordReflectY = horizonY * 0.62;
+      var txtStr = (heroWord || 'ONE MIND').toUpperCase();
+      var rfSize = W < 768 ? 58 : (txtStr.length <= 5 ? 112 : 90);
+      reflCtx.font = '800 ' + rfSize + 'px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
+      reflCtx.textAlign = 'center';
+      reflCtx.textBaseline = 'middle';
+      reflCtx.shadowColor = 'rgba(220, 236, 255, 0.55)';
+      reflCtx.shadowBlur = 24;
+      reflCtx.fillStyle = 'rgba(230, 240, 255, 0.34)';
+      reflCtx.fillText(txtStr, W * 0.5, wordReflectY);
+      reflCtx.restore();
+    }
+
+    buildJeddahSkyline();
+    window.addEventListener('resize', buildJeddahSkyline, { passive: true });
+
+    function drawFountain(t, targetCtx, isRefl) {
+      var fx = fountainX;
+      var fh = fountainH;
+      targetCtx.save();
+      // Upward illuminated vertical plume of King Fahd's Fountain
+      var sway = Math.sin(t * 0.85) * 2.2;
+      var grad = targetCtx.createLinearGradient(fx, horizonY, fx + sway, horizonY - fh);
+      grad.addColorStop(0.0, isRefl ? 'rgba(255, 224, 166, 0.45)' : 'rgba(255, 236, 198, 0.82)');
+      grad.addColorStop(0.35, isRefl ? 'rgba(225, 238, 255, 0.28)' : 'rgba(235, 244, 255, 0.56)');
+      grad.addColorStop(0.82, 'rgba(210, 230, 255, 0.16)');
+      grad.addColorStop(1.0, 'rgba(210, 230, 255, 0)');
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(fx - 4.5, horizonY);
+      targetCtx.quadraticCurveTo(fx - 2.2, horizonY - fh * 0.52, fx + sway, horizonY - fh);
+      targetCtx.quadraticCurveTo(fx + 2.8, horizonY - fh * 0.52, fx + 4.5, horizonY);
+      targetCtx.closePath();
+      targetCtx.fillStyle = grad;
+      targetCtx.fill();
+
+      // Soft atmospheric mist halo around the fountain jet
+      var mist = targetCtx.createRadialGradient(fx, horizonY - fh * 0.14, 2, fx, horizonY - fh * 0.35, fh * 0.48);
+      mist.addColorStop(0, 'rgba(255, 228, 178, 0.24)');
+      mist.addColorStop(0.5, 'rgba(180, 210, 255, 0.07)');
+      mist.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      targetCtx.fillStyle = mist;
+      targetCtx.fillRect(fx - fh * 0.5, horizonY - fh * 1.1, fh, fh * 1.1);
+
+      // Animated rising water sparkle droplets
+      if (!isRefl) {
+        for (var d = 0; d < 18; d++) {
+          var p = ((t * 0.42 + d / 18) % 1);
+          var dy = horizonY - p * fh * 0.95;
+          var spread = (1 - p) * 2.5 + p * 7.0;
+          var dx = fx + sway * p + Math.sin(d * 17.3 + t * 2.4) * spread * 0.45;
+          var da = Math.sin(p * 3.14159) * 0.55;
+          targetCtx.fillStyle = 'rgba(245, 250, 255, ' + da.toFixed(2) + ')';
+          targetCtx.fillRect(dx, dy, 1.5, 2.2);
+        }
+      }
+      targetCtx.restore();
+    }
+
+    function render(elapsed) {
+      alpha += (targetAlpha - alpha) * 0.12;
+      if (alpha <= 0.008) {
+        if (bg.style.opacity !== '0') bg.style.opacity = '0';
+        return;
+      }
+      bg.style.opacity = alpha.toFixed(3);
+
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Composite crisp Jeddah Corniche Night Skyline above Horizon
+      ctx.drawImage(skyBuf, 0, 0, W, horizonY);
+
+      // 2. Live King Fahd's Fountain Plume
+      drawFountain(elapsed, ctx, false);
+
+      // 3. Pulsing Red Rooftop Aviation Beacons on Jeddah's Tallest Towers
+      for (var bi = 0; bi < beacons.length; bi++) {
+        var b = beacons[bi];
+        var pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + b.phase));
+        ctx.fillStyle = 'rgba(255, 52, 52, ' + (pulse * 0.9).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 1.6, 0, 6.283);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 45, 45, ' + (pulse * 0.22).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 6.5, 0, 6.283);
+        ctx.fill();
+      }
+
+      // 4. Real-Time Rippling Red Sea Water Reflection (y = horizonY -> H)
+      var waterH = Math.max(1, H - horizonY);
+      ctx.fillStyle = '#020306';
+      ctx.fillRect(0, horizonY, W, waterH);
+
+      var stripH = W < 768 ? 2.5 : 2;
+      var srcScale = 1.45; // Subtle vertical perspective stretch in water
+      for (var wy = 0; wy < waterH; wy += stripH) {
+        var prog = wy / waterH; // 0 at waterline -> 1 at bottom of viewport
+        var srcY = Math.max(0, horizonY - 2 - wy * srcScale);
+        var amp = 1.4 + prog * 11.5;
+        var wave = Math.sin(wy * 0.16 - elapsed * 2.1) * amp
+                 + Math.cos(wy * 0.065 + elapsed * 1.35) * (amp * 0.45);
+
+        ctx.globalAlpha = (1 - prog * 0.48) * 0.88;
+        ctx.drawImage(
+          reflBuf,
+          0, srcY * DPR, W * DPR, Math.max(1, stripH * DPR),
+          wave, horizonY + wy, W, stripH + 0.5
+        );
+
+        // Dark liquid specular wave trough lines (creates authentic glossy night-water sheen!)
+        var trough = 0.5 + 0.5 * Math.sin(wy * 0.24 - elapsed * 1.9 + Math.cos(wy * 0.09) * 1.5);
+        if (trough > 0.52) {
+          ctx.globalAlpha = (trough - 0.52) * 0.72;
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, horizonY + wy, W, stripH);
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Shimmering vertical reflection of King Fahd's Fountain in the Red Sea waves
+      ctx.save();
+      var fReflGrad = ctx.createLinearGradient(fountainX, horizonY, fountainX, H);
+      fReflGrad.addColorStop(0, 'rgba(255, 224, 170, 0.36)');
+      fReflGrad.addColorStop(0.5, 'rgba(210, 232, 255, 0.14)');
+      fReflGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = fReflGrad;
+      for (var fy = 0; fy < waterH * 0.82; fy += 4) {
+        var fw = 6 + (fy / waterH) * 28;
+        var fShift = Math.sin(fy * 0.18 - elapsed * 2.4) * (2 + fy * 0.08);
+        ctx.fillRect(fountainX - fw * 0.5 + fShift, horizonY + fy, fw, 2.2);
+      }
+      ctx.restore();
+
+      // Crisp horizon waterline sheen + gentle bottom vignette for CTA legibility
+      var wEdge = ctx.createLinearGradient(0, horizonY - 2, 0, horizonY + 18);
+      wEdge.addColorStop(0, 'rgba(255, 226, 178, 0.18)');
+      wEdge.addColorStop(0.35, 'rgba(180, 205, 240, 0.08)');
+      wEdge.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = wEdge;
+      ctx.fillRect(0, horizonY - 2, W, 20);
+
+      var botFade = ctx.createLinearGradient(0, H - Math.min(180, waterH * 0.85), 0, H);
+      botFade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      botFade.addColorStop(1, 'rgba(0, 0, 0, 0.62)');
+      ctx.fillStyle = botFade;
+      ctx.fillRect(0, horizonY, W, waterH);
+    }
+
+    return {
+      render: render,
+      setAlpha: function (a) { targetAlpha = Math.max(0, Math.min(1, a)); }
+    };
   }
 
   /* ------------------------------------------------------------------------
@@ -501,6 +972,7 @@
     'uniform float uRotY;',
     'uniform float uScale;',
     'uniform float uFade;',
+    'uniform float uHeroMix;',
     'out vec3 vCol;',
     'out float vAlpha;',
     'void main() {',
@@ -518,10 +990,10 @@
     '  pos.xy += vec2(cos(aSeed * 62.83 + uTime * 1.4), sin(aSeed * 41.2 - uTime * 1.2)) * burst * 0.28;',
     '  pos.z += (aSeed - 0.5) * burst * 0.9;',
     '  // Gentle living drone-hover breathing',
-    '  pos.y += sin(uTime * 1.25 + aSeed * 28.0) * 0.009;',
-    '  // 3D Orbit Rotation + Mouse Parallax',
-    '  float ry = uRotY + uMouse.x * 0.22;',
-    '  float rx = 0.10 + uMouse.y * 0.14;',
+    '  pos.y += sin(uTime * 1.25 + aSeed * 28.0) * (0.005 + 0.005 * (1.0 - uHeroMix));',
+    '  // Keep Hero Drone Word crisp & level over Jeddah skyline, full 3D orbit once morphing!',
+    '  float ry = mix(uRotY + uMouse.x * 0.22, uMouse.x * 0.06, uHeroMix);',
+    '  float rx = mix(0.10 + uMouse.y * 0.14, uMouse.y * 0.03, uHeroMix);',
     '  float cy = cos(ry), sy = sin(ry);',
     '  pos.xz = mat2(cy, -sy, sy, cy) * pos.xz;',
     '  float cx = cos(rx), sx = sin(rx);',
@@ -581,6 +1053,9 @@
     var heroWord = cfg.heroWord || 'ONE MIND';
     var heroAccent = cfg.heroAccent || [0.96, 0.82, 0.58];
     var shapeKeys = cfg.shapes || ['hero', 'villa', 'brandbox', 'mascot', 'aiportal'];
+
+    // Mount Jeddah Corniche Night Skyline + King Fahd Fountain + Rippling Red Sea Water!
+    var jeddahBg = createJeddahBackdrop(canvas, heroWord, heroAccent);
 
     // Pre-generate all shapes cleanly once (~25ms total!)
     var shapeMap = {};
@@ -700,7 +1175,8 @@
       uShiftX: gl.getUniformLocation(prog, 'uShiftX'),
       uRotY: gl.getUniformLocation(prog, 'uRotY'),
       uScale: gl.getUniformLocation(prog, 'uScale'),
-      uFade: gl.getUniformLocation(prog, 'uFade')
+      uFade: gl.getUniformLocation(prog, 'uFade'),
+      uHeroMix: gl.getUniformLocation(prog, 'uHeroMix')
     };
 
     var vao = gl.createVertexArray();
@@ -746,6 +1222,7 @@
 
     function frame(now) {
       var elapsed = (now - t0) * 0.001;
+      jeddahBg.render(REDUCE ? 0 : elapsed);
       state.mouseX += (state.tMouseX - state.mouseX) * 0.06;
       state.mouseY += (state.tMouseY - state.mouseY) * 0.06;
       state.shiftX += (state.targetShiftX - state.shiftX) * 0.09;
@@ -768,9 +1245,11 @@
         gl.uniform1f(loc.uShiftX, state.shiftX);
         // Gentle idle orbit when beyond hero skyline
         var autoSpin = (!REDUCE && (state.idxA > 0 || state.idxB > 0)) ? Math.sin(elapsed * 0.35) * 0.24 : 0;
+        var heroMix = (state.idxA === 0 && state.idxB === 0) ? 1.0 : (state.idxA === 0 ? Math.max(0, 1.0 - state.morph * 2.2) : 0.0);
         gl.uniform1f(loc.uRotY, state.rotY + autoSpin);
         gl.uniform1f(loc.uScale, state.scale);
         gl.uniform1f(loc.uFade, state.fade);
+        gl.uniform1f(loc.uHeroMix, heroMix);
         gl.drawArrays(gl.POINTS, 0, COUNT);
       }
 
@@ -788,6 +1267,7 @@
           if (opts.rotY !== undefined) state.targetRotY = opts.rotY;
           if (opts.scale !== undefined) state.targetScale = opts.scale;
           if (opts.fade !== undefined) state.targetFade = opts.fade;
+          if (opts.heroBg !== undefined) jeddahBg.setAlpha(opts.heroBg);
         }
       }
     };

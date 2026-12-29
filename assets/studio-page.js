@@ -559,14 +559,16 @@
     var heroOutP = clamp01(sy / Math.max(1, vh * 0.92));
     var runP = clamp01(-rRect.top / span);
 
-    // Phase 1: Hero Skyline -> Morph smoothly into Act 0 3D Shape as runway enters!
+    // Phase 1: Hero Skyline (Jeddah Waterfront) -> Morph smoothly into Act 0 3D Shape as runway enters!
     if (rRect.top > 0) {
       var dirShift = isMob ? 0 : (isAr() ? -0.46 : 0.46);
+      var jeddahAlpha = Math.pow(Math.max(0, 1 - heroOutP * 1.18), 1.35);
       engine.setTransition(0, acts[0].shapeIdx, heroOutP, {
         shiftX: dirShift * heroOutP,
         rotY: heroOutP * 0.35,
         scale: 1.0 - 0.08 * heroOutP,
-        fade: 1.0
+        fade: 1.0,
+        heroBg: jeddahAlpha
       });
       if (activeActIdx !== 0) {
         activeActIdx = 0;
@@ -586,7 +588,8 @@
         shiftX: dirEnd,
         rotY: 0.4,
         scale: 0.92,
-        fade: exitFade
+        fade: exitFade,
+        heroBg: 0
       });
       segEls.forEach(function (s) { s.style.setProperty('--v', '1'); });
       return;
@@ -624,7 +627,8 @@
       shiftX: dirShiftX,
       rotY: 0.28 + localP * 0.45,
       scale: isMob ? 0.78 : 0.92,
-      fade: pFade
+      fade: pFade,
+      heroBg: 0
     });
   }
 

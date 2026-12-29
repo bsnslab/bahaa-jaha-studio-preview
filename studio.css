@@ -18,6 +18,18 @@
 .is-drone-page[data-st-theme="brand"] { --st-accent: #ff4f1a; }
 .is-drone-page[data-st-theme="ai"] { --st-accent: #00e1b3; }
 
+/* Fixed Full-Viewport Jeddah Waterfront Night Skyline & Red Sea Water Reflection */
+.st-jeddah-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
 /* Fixed Full-Viewport WebGL2 Drone-Light Canvas Behind Hero & Morph Story */
 .st-drone-canvas {
   position: fixed;
