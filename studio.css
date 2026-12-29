@@ -1,0 +1,1177 @@
+/* ==========================================================================
+   BAHAA JAHA — APPLE-KEYNOTE DRONE-LIGHT LANDING & SERVICE PAGES (2026)
+   Used by: /studio/ (General) · /developers/ (Space) · /brands/ (Identity) · /partners/ (AI)
+   ========================================================================== */
+.is-drone-page {
+  background: #000000;
+  color: #ffffff;
+  --st-bg: #000000;
+  --st-surface: #0e0e11;
+  --st-surface-2: #15151a;
+  --st-ink: #ffffff;
+  --st-muted: rgba(255, 255, 255, 0.62);
+  --st-dim: rgba(255, 255, 255, 0.38);
+  --st-line: rgba(255, 255, 255, 0.13);
+  --st-accent: #e8b84a;
+}
+
+.is-drone-page[data-st-theme="brand"] { --st-accent: #ff4f1a; }
+.is-drone-page[data-st-theme="ai"] { --st-accent: #00e1b3; }
+
+/* Fixed Full-Viewport WebGL2 Drone-Light Canvas Behind Hero & Morph Story */
+.st-drone-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.st-main {
+  position: relative;
+  z-index: 3;
+}
+
+/* Minimal Glass Top Bar (BAHAA JAHA · Service Pills · Lang · Main Site) */
+.st-top {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 50;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) clamp(16px, 3vw, 36px) 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.st-top-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-top-logo img {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.st-top-pills {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(18, 18, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (min-width: 820px) {
+  .st-top-pills { display: inline-flex; }
+}
+
+.st-top-pill {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.64);
+  display: inline-flex;
+  align-items: center;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.st-top-pill:hover {
+  color: #ffffff;
+}
+
+.st-top-pill.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.st-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-pill-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(14, 14, 17, 0.75);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.st-pill-btn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Mobile Service Switcher Strip directly inside Hero */
+.st-mob-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 820px) {
+  .st-mob-tabs { display: none; }
+}
+
+.st-mob-tab {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 14, 18, 0.75);
+  display: inline-flex;
+  align-items: center;
+}
+
+.st-mob-tab.is-active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   1. APPLE-KEYNOTE HERO OVER LIVE DRONE-LIGHT SKYLINE & WATER REFLECTION
+   -------------------------------------------------------------------------- */
+.st-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(78px, 10vh, 108px) 20px clamp(30px, 5vh, 52px);
+  text-align: center;
+}
+
+.st-hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 780px;
+}
+
+/* Apple-Intelligence Chromatic Sweep Text Reveal */
+.st-chroma {
+  margin: 0;
+  font-size: clamp(34px, 5.2vw, 66px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  background: linear-gradient(95deg, #ffffff 0%, #ffffff 42%, #c679c4 56%, #ff5e3a 68%, #ffb005 80%, #00e1b3 92%, #ffffff 100%);
+  background-size: 240% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: stChromaSweep 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stChromaSweep {
+  0% { background-position: 100% 50%; opacity: 0.25; transform: translate3d(0, 14px, 0); }
+  55% { background-position: 45% 50%; opacity: 1; }
+  100% { background-position: 0% 50%; opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.st-hero-sub {
+  margin: 0;
+  font-size: clamp(15px, 1.45vw, 19px);
+  line-height: 1.5;
+  color: var(--st-muted);
+  max-width: 52ch;
+}
+
+.st-hero-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.st-cta-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: transform 220ms ease, box-shadow 220ms ease, opacity 200ms ease;
+}
+
+.st-cta-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(255, 255, 255, 0.16);
+}
+
+.st-cta-white .st-cta-dim {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.56);
+}
+
+/* Dot-Matrix Proof Pill (Exact matheusgobbi.com "413 people already have it" touch!) */
+.st-dot-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.st-dot-num {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLL-DRIVEN 3D DRONE-LIGHT MORPH SHOWCASE ("IN ACTION")
+      Left: Apple copy + Prompt pill | Right: 3D Particle Morph -> Real 4K Materialize
+   -------------------------------------------------------------------------- */
+.st-morph-runway {
+  position: relative;
+  height: 460vh;
+}
+
+.st-morph-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(68px, 8vh, 88px) clamp(18px, 4.5vw, 56px) clamp(24px, 4vh, 40px);
+  overflow: hidden;
+}
+
+/* Stories-style Segmented Top Progress Bar (Exact matheusgobbi.com!) */
+.st-stories {
+  position: absolute;
+  top: clamp(58px, 7vh, 72px);
+  inset-inline: clamp(18px, 4.5vw, 56px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  z-index: 15;
+}
+
+.st-story-seg {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.st-story-seg i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #ffffff;
+  transform-origin: left center;
+  transform: scaleX(var(--v, 0));
+  transition: transform 80ms linear;
+}
+
+html[data-lang="ar"] .st-story-seg i {
+  transform-origin: right center;
+}
+
+.st-morph-grid {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 900px) {
+  .st-morph-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(28px, 4vw, 64px);
+  }
+}
+
+.st-act-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: start;
+  padding: 20px 0;
+}
+
+.st-act-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--act-accent, #e8b84a);
+}
+
+.st-act-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.st-act-title {
+  margin: 0;
+  font-size: clamp(28px, 3.8vw, 52px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.st-act-body {
+  margin: 0;
+  font-size: clamp(14.5px, 1.25vw, 17px);
+  line-height: 1.65;
+  color: var(--st-muted);
+  max-width: 44ch;
+}
+
+/* Prompt Input Simulation Pill (Exact matheusgobbi.com!) */
+.st-prompt-pill {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  background: rgba(18, 18, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: 480px;
+}
+
+html[data-lang="ar"] .st-prompt-pill {
+  padding: 10px 18px 10px 10px;
+}
+
+.st-prompt-text {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.st-prompt-send {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Real 4K Project Frame That Materializes OUT OF the 3D Drone-Light Particle Cloud! */
+.st-act-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-materialize-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #08080a;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), 0 0 60px rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(10px);
+  transition: opacity 420ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 480ms ease;
+  cursor: pointer;
+}
+
+.st-materialize-card.is-materialized {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.st-materialize-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Signature Drone-Light Dot-Matrix Halftone Overlay on Materialized Frame */
+.st-materialize-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 6px 6px;
+  mix-blend-mode: overlay;
+  opacity: 0.48;
+  transition: opacity 420ms ease;
+}
+
+.st-materialize-card:hover::after {
+  opacity: 0.16;
+}
+
+.st-mat-bar {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: #ffffff;
+  z-index: 3;
+}
+
+.st-mat-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--act-accent, #e8b84a);
+}
+
+@media (max-width: 899px) {
+  .st-morph-runway { height: 380vh; }
+  .st-act-stage { aspect-ratio: 16 / 11; max-height: 36vh; }
+  .st-act-title { font-size: clamp(24px, 7.2vw, 34px); }
+  .st-act-body { font-size: 13.5px; }
+  .st-prompt-pill { padding: 8px 8px 8px 14px; }
+  .st-prompt-text { font-size: 12px; }
+}
+
+/* --------------------------------------------------------------------------
+   3. SOLID BLACK CONTENT BAND BELOW MORPH (CLEAN APPLE-DARK SECTIONS)
+   -------------------------------------------------------------------------- */
+.st-body-band {
+  position: relative;
+  z-index: 12;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, #000000 120px, #000000 100%);
+  padding-top: clamp(48px, 7vh, 88px);
+}
+
+.st-sec {
+  padding: clamp(56px, 8vh, 108px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.st-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.st-sec-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--st-accent);
+}
+
+.st-sec-title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.st-sec-sub {
+  margin: 0;
+  font-size: clamp(14.5px, 1.25vw, 17px);
+  line-height: 1.65;
+  color: var(--st-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. HANDS-ON INTERACTIVE STUDIO CONSOLE (EQUIVALENT TO RAIJIN SOUND GRID!)
+   -------------------------------------------------------------------------- */
+.st-console {
+  border-radius: 24px;
+  border: 1px solid var(--st-line);
+  background: var(--st-surface);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .st-console {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+.st-console-controls {
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 1px solid var(--st-line);
+}
+
+@media (min-width: 900px) {
+  .st-console-controls {
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--st-line);
+  }
+}
+
+.st-con-btn {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  color: #ffffff;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, transform 180ms ease;
+}
+
+.st-con-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.st-con-btn.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--st-accent);
+  box-shadow: 0 0 0 1px var(--st-accent);
+}
+
+.st-con-btn-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.st-con-btn-title {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.st-con-btn-sub {
+  font-size: 12.5px;
+  color: var(--st-muted);
+}
+
+.st-con-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.st-con-btn.is-active .st-con-pulse {
+  background: var(--st-accent);
+  box-shadow: 0 0 14px var(--st-accent);
+}
+
+.st-console-preview {
+  position: relative;
+  min-height: 320px;
+  background: #050507;
+  display: flex;
+  flex-direction: column;
+}
+
+.st-con-media {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.st-con-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 320ms ease, transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-con-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 6px 6px;
+  mix-blend-mode: overlay;
+  opacity: 0.42;
+}
+
+.st-con-foot {
+  padding: 16px 22px;
+  border-top: 1px solid var(--st-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--st-muted);
+}
+
+.st-con-foot strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   5. DEDICATED SERVICE DOORS (INSIDE /studio/ LINKING TO /developers /brands /partners)
+   -------------------------------------------------------------------------- */
+.st-doors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .st-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.st-door {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--st-line);
+  background: var(--st-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 260ms ease, border-color 260ms ease;
+}
+
+.st-door:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.st-door-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #08080a;
+}
+
+.st-door-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-door:hover .st-door-media img { transform: scale(1.05); }
+
+.st-door-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 5px 5px;
+  mix-blend-mode: overlay;
+  opacity: 0.46;
+}
+
+.st-door-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.st-door-idx {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--door-c, #e8b84a);
+}
+
+.st-door-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.st-door-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--st-muted);
+}
+
+.st-door-go {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--door-c, #e8b84a);
+}
+
+/* --------------------------------------------------------------------------
+   6. DRONE-LIGHT DOT-MATRIX PROJECT GALLERY (ALL 10 PROJECTS IN NEW IDENTITY!)
+   -------------------------------------------------------------------------- */
+.st-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.st-filter-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.st-filter-btn:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.36); }
+.st-filter-btn.is-active { background: #ffffff; color: #000000; border-color: #ffffff; }
+
+.st-drone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 760px) {
+  .st-drone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+.st-drone-card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0b0e;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-align: start;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 320ms ease;
+}
+
+.st-drone-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.st-drone-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #060608;
+}
+
+.st-drone-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease;
+}
+
+.st-drone-card:hover .st-drone-media img {
+  transform: scale(1.045);
+  filter: contrast(1.05) saturate(1.06);
+}
+
+/* Signature Drone-Light Dot-Matrix Halftone Layer on Every Project Photo! */
+.st-drone-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.38) 1px, transparent 1.1px),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+  background-size: 6px 6px, 100% 100%;
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+  transition: opacity 420ms ease;
+}
+
+.st-drone-card:hover .st-drone-dots {
+  opacity: 0.22;
+}
+
+/* Luminous Scan Line Sweep on Hover */
+.st-drone-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: -30%;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.st-drone-card:hover .st-drone-scan {
+  opacity: 1;
+  animation: stScanSweep 1.3s ease-out;
+}
+
+@keyframes stScanSweep {
+  from { top: -30%; }
+  to { top: 115%; }
+}
+
+.st-drone-idx {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 6, 9, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.st-drone-count {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 6, 9, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.st-drone-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-drone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.st-drone-title {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.st-drone-cat {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.st-drone-hook {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--st-muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. 3-STEP ZERO-FRICTION PROCESS + HONEST FAQ ACCORDION ("BEFORE WE START.")
+   -------------------------------------------------------------------------- */
+.st-steps-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 780px) {
+  .st-steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.st-step-card {
+  padding: 26px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--st-line);
+  background: var(--st-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-step-num {
+  font-family: ui-monospace, 'SF Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--st-accent);
+}
+
+.st-step-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.st-step-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--st-muted);
+}
+
+.st-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--st-line);
+  max-width: 860px;
+}
+
+.st-faq-item {
+  border-bottom: 1px solid var(--st-line);
+}
+
+.st-faq-q {
+  width: 100%;
+  padding: 20px 0;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: clamp(15.5px, 1.4vw, 18px);
+  font-weight: 500;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.st-faq-plus {
+  font-size: 20px;
+  color: var(--st-muted);
+  transition: transform 240ms ease;
+  flex-shrink: 0;
+}
+
+.st-faq-item.is-open .st-faq-plus {
+  transform: rotate(45deg);
+  color: #ffffff;
+}
+
+.st-faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1), padding 320ms ease;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--st-muted);
+}
+
+.st-faq-item.is-open .st-faq-a {
+  max-height: 280px;
+  padding-bottom: 20px;
+}
+
+/* Closing Offer Band */
+.st-offer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(64px, 10vh, 120px) 20px;
+}
+
+.st-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.st-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.st-cta-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Persistent Floating Bottom-Right CTA Pill (Exact matheusgobbi.com!) */
+.st-float-pill {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+html[data-lang="ar"] .st-float-pill {
+  padding: 6px 16px 6px 6px;
+}
+
+.st-float-btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.st-mini-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 0 96px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.st-mini-footer-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.st-mini-footer a:hover { color: #ffffff; }

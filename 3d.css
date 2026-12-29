@@ -1,0 +1,347 @@
+/* ==========================================================================
+   BAHAA JAHA — REAL-TIME 3D X-RAY + CRT FULL-BODY SCULPTURE HERO
+   ========================================================================== */
+
+.bj-3d-body,
+.bj-3d-page {
+  background: #000000;
+  color: var(--ink-white);
+  overflow: hidden;
+  height: 100svh;
+}
+
+.bj-3d-main {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.bj-3d-hero {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 60% 72% at 50% 48%, #0a0c10 0%, #030304 52%, #000000 100%);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle architectural dot/micro-grid texture in obsidian background */
+.bj-3d-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  opacity: 0.45;
+}
+
+/* Chromatic saturation boost overlay (exact reference texture pop) */
+.bj-3d-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(168, 202, 255, 0.06) 0%, transparent 62%);
+}
+
+/* 3-Column Architectural Layout around Centered Full-Body 3D Sculpture */
+.bj-3d-shell {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 112px clamp(20px, 4vw, 56px) 54px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(300px, 500px) minmax(220px, 1fr);
+  align-items: stretch;
+  gap: clamp(16px, 2.5vw, 40px);
+}
+
+.bj-3d-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 14px 0;
+  z-index: 4;
+}
+
+.bj-3d-col-end {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.bj-3d-hud-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.46);
+  text-transform: uppercase;
+}
+
+.bj-3d-hud-end {
+  align-items: flex-end;
+}
+
+.bj-3d-tag {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.bj-3d-coords {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bj-3d-coords b {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+}
+
+.bj-3d-status {
+  color: #9ecbff;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+html[data-lang="ar"] .bj-3d-status {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.bj-3d-copy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bj-3d-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+html[data-lang="ar"] .bj-3d-kicker {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.bj-3d-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 5.4vw, 94px);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-white);
+}
+
+html[data-lang="ar"] .bj-3d-headline {
+  font-family: var(--font-ar);
+  font-size: clamp(36px, 4.2vw, 66px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bj-3d-lead {
+  margin: 0;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.bj-3d-meta-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+/* Right manifesto lines */
+.bj-3d-lines > span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.56);
+  text-transform: uppercase;
+}
+
+html[data-lang="ar"] .bj-3d-lines > span {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.bj-3d-accent {
+  color: #a8d4ff;
+  font-weight: 600;
+}
+
+.bj-3d-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.bj-3d-switch-link {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.52);
+  transition: color 180ms var(--ease-std);
+}
+
+.bj-3d-switch-link:hover {
+  color: var(--accent);
+}
+
+/* Center Full-Height 3D Canvas Stage */
+.bj-3d-figure-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 110px);
+  align-self: center;
+  margin-top: -18px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.bj-3d-figure-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.bj-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bj-3d-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Bottom interaction hint bar */
+.bj-3d-bottombar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bj-3d-hint {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.44);
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-lang="ar"] .bj-3d-hint {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET & MOBILE (390px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .bj-3d-shell {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    padding: 0;
+  }
+
+  .bj-3d-figure-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 76px;
+    bottom: 112px;
+    width: 100%;
+    height: calc(100svh - 188px);
+    margin-top: 0;
+    z-index: 2;
+  }
+
+  .bj-3d-col-start {
+    position: absolute;
+    top: 84px;
+    inset-inline-start: 18px;
+    inset-inline-end: 18px;
+    z-index: 4;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .bj-3d-copy-stack,
+  .bj-3d-meta-foot,
+  .bj-3d-lines,
+  .bj-3d-hud-end {
+    display: none;
+  }
+
+  .bj-3d-col-end {
+    position: absolute;
+    bottom: 52px;
+    inset-inline-start: 18px;
+    inset-inline-end: 18px;
+    z-index: 4;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+
+  .bj-3d-actions {
+    align-items: center;
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .bj-3d-hint {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" />
+  <title>Bahaa Jaha — 3D Interactive X-Ray Hero</title>
+  <meta name="description" content="Bahaa Jaha — Real-time 3D WebGL sculpture with interactive liquid X-ray scan & CRT post-processing." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/BJ-Favicon-64px.svg" />
+  <link rel="preload" as="font" type="font/ttf" href="./assets/fonts/BJAHAEditorial.ttf" crossorigin />
+  <link rel="preload" as="fetch" href="./assets/3d/bahaa-body.bin?v=3d2" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./styles.css?v=final7" />
+  <link rel="stylesheet" href="./3d.css?v=3d2" />
+</head>
+<body class="bj-3d-body">
+  <div id="top" class="bj-page bj-3d-page">
+
+    <!-- ===================================================================
+         HEADER + 3-PANEL OVERLAY MENU (SHARED BAHAA JAHA ARCHITECTURE)
+         =================================================================== -->
+    <div class="bj-hd-root" data-bj="header" data-overlay="1">
+      <header class="bj-hd-bar" data-hd="bar">
+        <div class="bj-hd-inner">
+          <nav class="bj-hd-socials" aria-label="Direct contact and language">
+            <a
+              href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%AA%D9%83%D9%84%D9%85%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp +966 58 270 7520"
+              class="bj-hd-soc bj-desktop-only"
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 19.05 4.9 9.86 9.86 0 0 0 12.04 2zm5.82 14.08c-.24.69-1.43 1.32-1.99 1.41-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.35-5.11-4.55-.15-.2-1.22-1.62-1.22-3.09s.77-2.2 1.04-2.5c.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.6.83 2.07.9 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.32-.13.62.18.3.78 1.29 1.67 2.08 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.41z"/>
+              </svg>
+            </a>
+            <a href="tel:+966582707520" aria-label="Call +966 58 270 7520" class="bj-hd-soc bj-desktop-only">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </a>
+            <button type="button" class="bj-hd-lang" data-lang-toggle aria-label="Switch language">
+              <span class="t-en">عربي</span>
+              <span class="t-ar">EN</span>
+            </button>
+          </nav>
+
+          <a href="./index.html" class="bj-hd-brand" aria-label="Bahaa Jaha Home">
+            <span class="bj-seal bj-hd-logo" data-hd="logo" role="img" aria-label="Bahaa Jaha">
+              <img class="bj-seal-ring" src="./assets/logos/seal-ring.svg" alt="" aria-hidden="true" width="96" height="96" />
+              <img class="bj-seal-mark" src="./assets/logos/seal-mark.svg" alt="" aria-hidden="true" width="96" height="96" />
+            </span>
+          </a>
+
+          <div class="bj-hd-right">
+            <button type="button" class="bj-menu-toggle" data-hd="open" aria-expanded="false" aria-controls="bj-menu">
+              <span class="t-en">Menu</span>
+              <span class="t-ar">القائمة</span>
+              <span class="bj-bars" aria-hidden="true">
+                <span class="bj-bar bj-bar-1"></span>
+                <span class="bj-bar bj-bar-2"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3-Panel Overlay Menu -->
+      <div id="bj-menu" class="bj-menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+        <div class="bj-panel bj-menu-left" data-hd="left">
+          <img class="bj-menu-bg-img" src="./assets/bahaa-bw-portrait.webp?v=final7" alt="" aria-hidden="true" />
+          <div class="bj-menu-bg-scrim" aria-hidden="true"></div>
+          <a href="./index.html" class="bj-menu-seal-link" data-nav aria-label="Bahaa Jaha Home">
+            <span class="bj-seal bj-seal-sm" role="img" aria-label="Bahaa Jaha">
+              <img class="bj-seal-ring" src="./assets/logos/seal-ring.svg" alt="" aria-hidden="true" />
+              <img class="bj-seal-mark" src="./assets/logos/seal-mark.svg" alt="" aria-hidden="true" />
+            </span>
+          </a>
+          <div class="bj-menu-statement bj-reveal" data-rev="d3" data-rev-y="center">
+            <img class="bj-menu-wordmark t-en-img" src="./assets/logos/BJ-Wordmark-Ivory.svg" alt="BAHAA JAHA" width="180" height="41" />
+            <img class="bj-menu-wordmark bj-menu-wordmark-ar t-ar-img" src="./assets/logos/BJ-Arabic-Logotype-Ivory.svg" alt="بهاء جاها" width="160" height="47" />
+            <span class="bj-menu-eyebrow">
+              <span class="t-en">BAHAA JAHA — CREATIVE DIRECTOR</span>
+              <span class="t-ar">بهاء جاها — إخراج إبداعي متعدد التخصصات</span>
+            </span>
+            <span class="bj-menu-display">
+              <span class="t-en">Spaces, brands,<br>systems<span class="bj-accent">.</span></span>
+              <span class="t-ar">المكان، الهوية،<br>والمنصّة<span class="bj-accent">.</span></span>
+            </span>
+            <span class="bj-menu-bio">
+              <span class="t-en">Independent multidisciplinary practice shaping architecture, identities, and digital products — directly, without layers.</span>
+              <span class="t-ar">ممارسة إبداعية مستقلة تصنع المكان والهوية والمنصّات الرقمية — مباشرة وبعين واحدة.</span>
+            </span>
+          </div>
+          <span class="bj-menu-loc bj-reveal" data-rev="d4">
+            <span class="t-en">RIYADH · JEDDAH — SAUDI ARABIA</span>
+            <span class="t-ar">الرياض · جدة — المملكة العربية السعودية</span>
+          </span>
+        </div>
+
+        <div class="bj-menu-right">
+          <div class="bj-panel bj-menu-links" data-hd="top">
+            <button type="button" class="bj-menu-close" data-hd="close" aria-label="Close menu">
+              <span class="t-en">Close</span>
+              <span class="t-ar">إغلاق</span>
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                <path d="M5 5l14 14M19 5L5 19"></path>
+              </svg>
+            </button>
+            <div class="bj-menu-inner">
+              <nav class="bj-menu-col" aria-label="Sections">
+                <span class="bj-menu-kicker bj-reveal" data-rev="d1" data-rev-y="1">
+                  <span class="t-en">NAVIGATION</span>
+                  <span class="t-ar">الأقسام</span>
+                </span>
+                <a href="./index.html" class="bj-menu-link bj-reveal" data-nav data-rev="p0" data-rev-y="1">
+                  <span class="bj-menu-label bj-menu-label-big">
+                    <span class="t-en">2D Hero</span>
+                    <span class="t-ar">هيرو البورتريه</span>
+                  </span>
+                  <span class="bj-menu-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="./3d.html" class="bj-menu-link bj-reveal" data-nav data-rev="p0" data-rev-y="1">
+                  <span class="bj-menu-label bj-menu-label-big">
+                    <span class="t-en">3D X-Ray</span>
+                    <span class="t-ar">مجسّم X-Ray</span>
+                  </span>
+                  <span class="bj-menu-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bj-menu-link bj-reveal"
+                  data-rev="p1"
+                  data-rev-y="1"
+                >
+                  <span class="bj-menu-label bj-menu-label-big">
+                    <span class="t-en">Start a Project</span>
+                    <span class="t-ar">ابدأ مشروعك</span>
+                  </span>
+                  <span class="bj-menu-arrow" aria-hidden="true">↗</span>
+                </a>
+              </nav>
+
+              <div class="bj-menu-col bj-menu-col-secondary">
+                <span class="bj-menu-kicker bj-reveal" data-rev="d1" data-rev-y="1">
+                  <span class="t-en">DIRECT CONTACT</span>
+                  <span class="t-ar">تواصل مباشر</span>
+                </span>
+                <a href="https://wa.me/966582707520" target="_blank" rel="noopener noreferrer" class="bj-menu-link bj-reveal" data-rev="d2" data-rev-y="1">
+                  <span class="bj-menu-label" dir="ltr">+966 58 270 7520</span>
+                  <span class="bj-menu-arrow" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="bj-menu-lang-btn bj-reveal" data-lang-toggle data-rev="d3" data-rev-y="1">
+                  <span class="bj-menu-label">
+                    <span class="t-en">التبديل إلى العربية</span>
+                    <span class="t-ar">Switch to English</span>
+                  </span>
+                  <span class="bj-menu-arrow" aria-hidden="true">⇄</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bj-panel bj-menu-photo" data-hd="bottom">
+            <img class="bj-menu-photo-mark" src="./assets/logos/BJ-Apex-Mark-OnDark.svg" alt="" aria-hidden="true" />
+            <span class="bj-menu-photo-loc bj-reveal" data-rev="d4">
+              <span class="t-en">RIYADH · JEDDAH — WORKING GLOBALLY</span>
+              <span class="t-ar">الرياض · جدة — نعمل عالمياً</span>
+            </span>
+            <span class="bj-menu-photo-links bj-reveal" data-rev="d4">
+              <a href="https://wa.me/966582707520" target="_blank" rel="noopener noreferrer">
+                <span class="t-en">WhatsApp ↗</span>
+                <span class="t-ar">واتساب ↗</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening seal loader -->
+      <div class="bj-pl" data-hd="pl" role="status" aria-label="Loading" aria-hidden="false">
+        <span class="bj-seal bj-pl-seal" aria-hidden="true">
+          <img class="bj-pl-ring" src="./assets/logos/seal-ring.svg" alt="" />
+          <img class="bj-pl-mark" src="./assets/logos/seal-mark.svg" alt="" />
+        </span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         REAL-TIME 3D X-RAY + CRT FULL-BODY SCULPTURE HERO
+         =================================================================== -->
+    <main class="bj-3d-main">
+      <section class="bj-3d-hero" id="bj3dHero" aria-labelledby="bj3d-title">
+
+        <!-- Subtle architectural telemetry grid background -->
+        <div class="bj-3d-grid" aria-hidden="true"></div>
+
+        <!-- Subtle chromatic saturation layer (amplifies clay dither + X-ray edge glow like reference) -->
+        <div class="bj-3d-fx" aria-hidden="true"></div>
+
+        <!-- Flanking Editorial Manifesto & HUD Telemetry (semantic HTML around the 3D sculpture) -->
+        <div class="bj-3d-shell">
+          <!-- Left Editorial Column -->
+          <div class="bj-3d-col bj-3d-col-start">
+            <div class="bj-3d-hud-block">
+              <span class="bj-3d-tag" dir="ltr">CASE FILE // 01</span>
+              <div class="bj-3d-coords" dir="ltr">
+                <span>X <b data-hud="mx">000</b></span>
+                <span>Y <b data-hud="my">000</b></span>
+                <span>ROT <b data-hud="rot">000°</b></span>
+              </div>
+            </div>
+
+            <div class="bj-3d-copy-stack">
+              <p class="bj-3d-kicker">
+                <span class="t-en">THE EYE BEHIND THE SYSTEM</span>
+                <span class="t-ar">العين التي تقف خلف المنظومة</span>
+              </p>
+              <h1 id="bj3d-title" class="bj-3d-headline">
+                <span class="t-en">SPACES,<br />BRANDS &amp;<br />SYSTEMS.</span>
+                <span class="t-ar">المكان،<br />الهوية،<br />والمنصّة.</span>
+              </h1>
+              <p class="bj-3d-lead">
+                <span class="t-en">Bahaa Jaha — independent creative director across Riyadh &amp; Jeddah. Architecture, identities, and digital products built under one eye.</span>
+                <span class="t-ar">بهاء جاها — مخرج إبداعي مستقل بين الرياض وجدة. عمارة، هويات بصرية، ومنصّات رقمية تُصنع بعين واحدة.</span>
+              </p>
+            </div>
+
+            <div class="bj-3d-meta-foot" dir="ltr">
+              <span>24.7136° N · 46.6753° E</span>
+              <span>RIYADH / JEDDAH</span>
+            </div>
+          </div>
+
+          <!-- Center Real-Time Three.js WebGL Full-Body Figure Stage -->
+          <div class="bj-3d-figure-wrap" id="bj3dFigureWrap">
+            <canvas class="bj-3d-canvas" id="bj3dCanvas" aria-hidden="true"></canvas>
+            <!-- Graceful fallback poster if WebGL unavailable or context lost -->
+            <img class="bj-3d-fallback" id="bj3dFallback" src="./assets/bahaa-bw-portrait.webp?v=final7" alt="Bahaa Jaha 3D portrait" hidden />
+          </div>
+
+          <!-- Right Manifesto Column -->
+          <div class="bj-3d-col bj-3d-col-end">
+            <div class="bj-3d-hud-block bj-3d-hud-end">
+              <span class="bj-3d-tag" dir="ltr">SCAN MODE // X-RAY</span>
+              <span class="bj-3d-status" data-hud="status">
+                <span class="t-en">HOVER BODY TO REVEAL</span>
+                <span class="t-ar">مرّر الماوس على المجسّم للكشف</span>
+              </span>
+            </div>
+
+            <div class="bj-3d-lines">
+              <span class="t-en">
+                <span>ARCHITECTURE.</span>
+                <span>BRAND IDENTITY.</span>
+                <span>DIGITAL SYSTEMS.</span>
+                <span class="bj-3d-accent">NO LAYERS.</span>
+                <span>ONE DIRECTION.</span>
+                <span>CONCEPT TO SPACE.</span>
+              </span>
+              <span class="t-ar">
+                <span>العمارة والمكان.</span>
+                <span>الهوية البصرية.</span>
+                <span>الأنظمة الرقمية.</span>
+                <span class="bj-3d-accent">مباشرة بلا وسطاء.</span>
+                <span>اتجاه واحد.</span>
+                <span>من الفكرة حتى الواقع.</span>
+              </span>
+            </div>
+
+            <div class="bj-3d-actions">
+              <a
+                href="https://wa.me/966582707520?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D9%87%D8%A7%D8%A1%D8%8C%20%D8%AD%D8%A7%D8%A8%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bj-act2-cta"
+              >
+                <span class="t-en">Start a Project</span>
+                <span class="t-ar">ابدأ مشروعك</span>
+                <span class="bj-act2-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="./index.html" class="bj-3d-switch-link">
+                <span class="t-en">← Back to 2D Portrait</span>
+                <span class="t-ar">الرجوع لهيرو البورتريه ←</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom minimal interactive hint bar -->
+        <div class="bj-3d-bottombar" aria-hidden="true">
+          <span class="bj-3d-hint">
+            <span class="t-en">HOVER FOR LIQUID X-RAY · SCROLL OR DRAG TO SPIN 360°</span>
+            <span class="t-ar">مرّر الماوس لأشعة X-Ray السائلة · اسحب أو مرّر للدوران 360°</span>
+          </span>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script src="./assets/js/three.min.js?v=3d2" defer></script>
+  <script src="./3d.js?v=3d2" defer></script>
+</body>
+</html>
