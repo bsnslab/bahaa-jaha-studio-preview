@@ -399,7 +399,11 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   flex-direction: column;
   gap: 8px;
   text-align: start;
-  max-width: 480px;
+  max-width: 440px;
+  padding: 14px 18px;
+  margin-inline-start: -18px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse 100% 100% at 30% 40%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.32) 68%, rgba(0, 0, 0, 0) 100%);
   pointer-events: auto;
   will-change: transform, opacity, filter;
 }

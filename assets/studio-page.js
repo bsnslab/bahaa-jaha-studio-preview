@@ -617,9 +617,10 @@
       actCopyEl.style.filter = cVis < 0.95 ? ('blur(' + ((1 - cVis) * 5).toFixed(1) + 'px)') : 'none';
     }
 
-    // CENTER-STAGE MONUMENTAL 3D SCULPTURE (shiftX = 0, HUGE scale 1.18!)
+    // MONUMENTAL 3D SCULPTURE (slight 10% desktop offset away from caption for 100% crisp text contrast!)
+    var deskShift = isMob ? 0 : (isAr() ? -0.18 : 0.18);
     engine.setTransition(acts[actIdx].shapeIdx, acts[nextIdx].shapeIdx, morphT, {
-      shiftX: 0,
+      shiftX: deskShift,
       rotY: 0.30 + localP * 1.15,
       scale: isMob ? 0.96 : 1.18,
       fade: droneVis,
