@@ -467,6 +467,24 @@
   var acts = cfg.acts;
   var segEls = [];
   var activeActIdx = -1;
+  var floatPillEl = document.querySelector('.st-float-pill');
+
+  // Preload all morph act & console images immediately so rapid scroll never shows stale frames
+  var preloadedImgs = [];
+  acts.forEach(function (a) {
+    var im = new Image();
+    im.decoding = 'async';
+    im.src = asset(a.img);
+    preloadedImgs.push(im);
+  });
+  if (cfg.consoleItems) {
+    cfg.consoleItems.forEach(function (c) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = asset(c.img);
+      preloadedImgs.push(im);
+    });
+  }
 
   if (storiesEl) {
     storiesEl.innerHTML = acts.map(function (a, i) {
@@ -502,7 +520,17 @@
       var nextSrc = asset(a.img);
       if (matImgEl.getAttribute('data-src') !== nextSrc) {
         matImgEl.setAttribute('data-src', nextSrc);
-        matImgEl.src = nextSrc;
+        var cached = preloadedImgs.find(function (im) { return im.getAttribute('src') === nextSrc && im.complete && im.naturalWidth > 0; });
+        if (cached) {
+          matImgEl.style.opacity = '1';
+          matImgEl.src = nextSrc;
+        } else {
+          matImgEl.style.opacity = '0';
+          matImgEl.onload = function () {
+            if (matImgEl.getAttribute('data-src') === nextSrc) matImgEl.style.opacity = '1';
+          };
+          matImgEl.src = nextSrc;
+        }
       }
       matImgEl.alt = ar ? a.capAr : a.capEn;
     }
@@ -516,6 +544,10 @@
     var vw = window.innerWidth || 1440;
     var isMob = vw < 900;
     var sy = window.scrollY || 0;
+
+    if (floatPillEl) {
+      floatPillEl.classList.toggle('is-visible', sy > vh * 0.52);
+    }
 
     if (!runwayEl) {
       engine.setTransition(0, 0, 0, { shiftX: 0, fade: 1, scale: 1 });

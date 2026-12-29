@@ -151,29 +151,29 @@
         var glow = 0.85 + rng() * 0.15;
         setPt(b, i, lx, ly, lz, 0.95 * glow, 0.96 * glow, 1.0 * glow, 1.6 + rng() * 1.1);
       } else if (i < nWord + nSky) {
-        // Architectural skyline towers along y = -0.34 .. -0.02
+        // Architectural skyline towers along y = -0.34 .. 0.02
         var bldg = Math.floor(rng() * 34);
         var bx = -2.2 + (bldg / 34) * 4.4 + (rng() - 0.5) * 0.11;
-        var bh = 0.08 + ((Math.sin(bldg * 1.7 + 0.4) * 0.5 + 0.5) * 0.34);
-        var by = -0.36 + rng() * bh;
-        var bz = -0.35 + (rng() - 0.5) * 0.25;
-        var lit = rng() > 0.72;
+        var bh = 0.10 + ((Math.sin(bldg * 1.7 + 0.4) * 0.5 + 0.5) * 0.38);
+        var by = -0.35 + rng() * bh;
+        var bz = -0.32 + (rng() - 0.5) * 0.24;
+        var lit = rng() > 0.52;
         if (lit) {
-          setPt(b, i, bx, by, bz, ar, ag, ab, 1.2 + rng() * 0.8);
+          setPt(b, i, bx, by, bz, Math.min(1, ar * 1.15), Math.min(1, ag * 1.15), Math.min(1, ab * 1.15), 1.65 + rng() * 1.1);
         } else {
-          setPt(b, i, bx, by, bz, 0.35, 0.38, 0.44, 0.7 + rng() * 0.5);
+          setPt(b, i, bx, by, bz, 0.52, 0.56, 0.66, 1.05 + rng() * 0.7);
         }
       } else if (i < nWord + nSky + nWater) {
-        // Shimmering dark water reflection below y = -0.36
+        // Shimmering night-water reflection below y = -0.35
         var wx = (rng() - 0.5) * 4.4;
-        var wy = -0.37 - Math.pow(rng(), 0.75) * 0.78;
-        var wz = 0.05 + (rng() - 0.5) * 0.3;
-        var nearCenter = Math.max(0, 1 - Math.abs(wx) / 1.45);
-        var bright = 0.22 + nearCenter * 0.45 * rng();
-        setPt(b, i, wx, wy, wz, ar * bright + 0.15, ag * bright + 0.15, ab * bright + 0.18, 0.9 + rng() * 0.9);
+        var wy = -0.36 - Math.pow(rng(), 0.72) * 0.80;
+        var wz = 0.05 + (rng() - 0.5) * 0.28;
+        var nearCenter = Math.max(0, 1 - Math.abs(wx) / 1.55);
+        var bright = 0.36 + nearCenter * 0.62 * rng();
+        setPt(b, i, wx, wy, wz, Math.min(1, ar * bright + 0.22), Math.min(1, ag * bright + 0.20), Math.min(1, ab * bright + 0.24), 1.35 + rng() * 1.15);
       } else {
         // Subtle atmospheric drone bokeh stars
-        setPt(b, i, (rng() - 0.5) * 4.6, -0.2 + rng() * 1.6, -0.6 + rng() * 0.8, 0.65, 0.72, 0.85, 0.55 + rng() * 0.65);
+        setPt(b, i, (rng() - 0.5) * 4.6, -0.2 + rng() * 1.6, -0.6 + rng() * 0.8, 0.78, 0.84, 0.96, 0.8 + rng() * 0.85);
       }
     }
     return b;

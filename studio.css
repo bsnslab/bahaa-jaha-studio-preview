@@ -296,13 +296,19 @@
 /* Stories-style Segmented Top Progress Bar (Exact matheusgobbi.com!) */
 .st-stories {
   position: absolute;
-  top: clamp(58px, 7vh, 72px);
+  top: calc(64px + env(safe-area-inset-top, 0px));
   inset-inline: clamp(18px, 4.5vw, 56px);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 8px;
   z-index: 15;
+}
+
+@media (min-width: 820px) {
+  .st-stories {
+    top: calc(74px + env(safe-area-inset-top, 0px));
+  }
 }
 
 .st-story-seg {
@@ -1123,7 +1129,7 @@ html[data-lang="ar"] .st-prompt-pill {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* Persistent Floating Bottom-Right CTA Pill (Exact matheusgobbi.com!) */
+/* Persistent Floating Bottom-Right CTA Pill (Appears cleanly after leaving Hero!) */
 .st-float-pill {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -1141,6 +1147,16 @@ html[data-lang="ar"] .st-prompt-pill {
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.82);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 280ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-float-pill.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
 }
 
 html[data-lang="ar"] .st-float-pill {
