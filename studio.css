@@ -50,6 +50,8 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
   z-index: 0;
   pointer-events: none;
   display: block;
+  transform-origin: center 75%;
+  will-change: transform, opacity;
 }
 
 /* Fixed Full-Viewport WebGL2 3D Drone-Light Morph Canvas */
@@ -182,22 +184,19 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
   border-color: #ffffff;
 }
 
-/* Signature Soft Silver-to-White Light-Sweep Heading Reveal */
+/* Signature Word-by-Word Scroll-Lit Typography (Apple / Onlines feel) */
 .st-dia {
   display: inline-block;
-  background: linear-gradient(96deg, #ffffff 0%, #ffffff 42%, #cbe2ff 56%, rgba(255, 255, 255, 0.22) 80%, rgba(255, 255, 255, 0.14) 100%);
-  background-size: 260% 100%;
-  background-position: 100% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: background-position 1.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
-  opacity: 0.4;
+  color: #ffffff;
 }
 
-.st-dia.is-lit {
-  background-position: 0% 50%;
-  opacity: 1;
+.st-word {
+  display: inline-block;
+  margin-inline-end: 0.24em;
+  opacity: var(--w-o, 0.16);
+  filter: blur(var(--w-b, 2px));
+  transform: translate3d(0, var(--w-y, 10px), 0);
+  will-change: opacity, filter, transform;
 }
 
 /* Scroll-choreographed Cinematic Entrance */
@@ -210,6 +209,36 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 .st-reveal.is-in {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+/* Subtle Frosted Desktop Cursor Halo on Interactive Showcase Frames */
+.st-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #000000;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(0.72);
+  transition: opacity 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+.st-cursor.is-on {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .st-cursor { display: none !important; }
 }
 
 /* --------------------------------------------------------------------------
@@ -320,35 +349,53 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 }
 
 /* --------------------------------------------------------------------------
-   2. FULL-VIEWPORT 1080p APPLE-COMMERCIAL 3D TRANSFORMATION STAGE (#st-morph-runway)
-      Real photorealistic 1080p CGI morph floating on pure #000000 void!
-      Zero scroll-jacking · Zero dead black voids · Instant seamless autoplay!
+   2. APPLE-KEYNOTE 60fps SCROLL-SCRUBBED 3D MORPH RUNWAY (#st-morph-runway)
+      108 razor-sharp frames scrubbed smoothly by scroll forward & backward!
+      Dynamic color-morphing studio halo + 3D perspective + zero dead voids!
    -------------------------------------------------------------------------- */
 .st-morph-runway {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 290vh;
   background: #000000;
   z-index: 12;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .st-morph-sticky {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(78px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 56px) calc(26px + env(safe-area-inset-bottom, 0px));
+  padding: calc(74px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 56px) calc(22px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
-  gap: 18px;
+  gap: 14px;
+}
+
+/* Ambient Studio Rim Spotlight behind the 3D Morphing Object (Gold -> Orange -> Turquoise) */
+.st-morph-halo {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 18%;
+  width: min(62vw, 760px);
+  height: min(62vw, 760px);
+  transform: translate3d(0, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--halo-color, rgba(232, 184, 74, 0.22)) 0%, rgba(0, 0, 0, 0) 68%);
+  filter: blur(44px);
+  opacity: var(--halo-op, 0.85);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 480ms ease;
+  will-change: transform, opacity;
 }
 
 .st-stories {
   position: relative;
-  width: min(1320px, 100%);
+  width: min(1360px, 100%);
   margin: 0 auto;
   display: grid;
   grid-auto-flow: column;
@@ -379,22 +426,24 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 
 html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
-/* Balanced Apple Keynote 2-Column Stage: Left crisp narrative · Right seamless 1080p 3D Commercial Film! */
+/* Balanced Apple Keynote 2-Column Stage: Left kinetic narrative · Right HUGE 60fps 3D Morph! */
 .st-morph-grid {
-  width: min(1340px, 100%);
+  position: relative;
+  width: min(1380px, 100%);
   flex: 1;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
   align-items: center;
   z-index: 10;
+  perspective: 1200px;
 }
 
 @media (min-width: 920px) {
   .st-morph-grid {
-    grid-template-columns: 0.72fr 1.28fr;
-    gap: clamp(28px, 4vw, 64px);
+    grid-template-columns: 0.64fr 1.36fr;
+    gap: clamp(20px, 3vw, 48px);
   }
 }
 
@@ -405,7 +454,13 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   flex-direction: column;
   gap: 12px;
   text-align: start;
-  transition: opacity 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+}
+
+.st-act-copy.is-swapping {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  filter: blur(6px);
 }
 
 .st-act-kicker {
@@ -418,8 +473,8 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-act-title {
   margin: 0;
-  font-size: clamp(26px, 3.5vw, 46px);
-  line-height: 1.07;
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.06;
   font-weight: 500;
   letter-spacing: -0.032em;
   color: #ffffff;
@@ -427,10 +482,10 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-act-body {
   margin: 0;
-  font-size: clamp(14px, 1.15vw, 16px);
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.64);
-  max-width: 40ch;
+  max-width: 38ch;
 }
 
 .st-act-actions {
@@ -460,37 +515,30 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   gap: 11px;
 }
 
-/* Frameless 1080p 3D Commercial Film Stage — Pure #000000 Edge-Feathered Void (ZERO box border!) */
+/* Frameless 60fps Scroll-Scrubbed 3D Morph Canvas — Pure #000000 Floating Object! */
 .st-reel-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   background: #000000;
   cursor: pointer;
-  /* Soft radial feather into #000000 so the 3D object floats weightlessly on the page! */
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--stage-sc, 1)) translate3d(0, var(--float-y, 0px), 0);
+  will-change: transform;
   -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, transparent 100%);
   mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, transparent 100%);
 }
 
-.st-cinema-video {
-  position: absolute;
-  inset: 0;
+.st-morph-canvas {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #000000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 220ms ease;
 }
 
-.st-cinema-video.is-active {
-  opacity: 1;
-}
-
-/* Sleek Chapter & Playback Control Pill Centered Below the 1080p Commercial */
+/* Sleek Chapter & Playback Control Pill Centered Below the 3D Morph */
 .st-morph-dock {
   position: relative;
   z-index: 16;
@@ -543,11 +591,14 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-dock-btn.is-active { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
 
 @media (max-width: 919px) {
-  .st-morph-sticky { min-height: auto; padding-top: 72px; padding-bottom: 36px; gap: 20px; }
-  .st-act-title { font-size: clamp(24px, 6.8vw, 34px); }
-  .st-act-body { font-size: 13.5px; }
-  .st-dock-btn { padding: 0 10px; font-size: 11px; height: 30px; }
-  .st-dock-play { padding: 0 12px; font-size: 11.5px; height: 30px; }
+  .st-morph-runway { height: 240vh; }
+  .st-morph-sticky { padding-top: 66px; padding-bottom: 18px; gap: 10px; }
+  .st-morph-halo { inset-inline-end: 50%; transform: translate3d(50%, -35%, 0); width: 92vw; height: 92vw; }
+  .st-morph-grid { align-content: center; gap: 12px; }
+  .st-act-title { font-size: clamp(22px, 6.2vw, 30px); }
+  .st-act-body { font-size: 13px; line-height: 1.5; }
+  .st-dock-btn { padding: 0 9px; font-size: 11px; height: 29px; }
+  .st-dock-play { padding: 0 11px; font-size: 11.5px; height: 29px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -749,10 +800,9 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   display: flex;
   flex-direction: column;
   gap: 10px;
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 720ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 140ms);
+  opacity: var(--step-o, 1);
+  transform: translate3d(0, var(--step-y, 0px), 0);
+  will-change: transform, opacity;
 }
 
 .st-step::before {
@@ -763,21 +813,11 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   height: 1px;
   background: linear-gradient(90deg, var(--st-accent), rgba(255, 255, 255, 0.14));
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 160ms);
+  transform: scaleX(var(--step-line, 1));
+  will-change: transform;
 }
 
 html[data-lang="ar"] .st-step::before { transform-origin: right center; }
-
-.st-step.is-in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.st-step.is-in::before {
-  transform: scaleX(1);
-}
 
 .st-step-n {
   font-family: ui-monospace, 'SF Mono', monospace;

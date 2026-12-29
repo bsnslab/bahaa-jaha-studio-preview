@@ -1,9 +1,9 @@
 /* ==========================================================================
    BAHAA JAHA — PHOTOREAL JEDDAH WATERFRONT + WEBGL2 HEX DRONE-LIGHT SKY (2026)
-   - Dedicated strictly to what Drone Lights do best: luminous hex-packed
-     drone constellations floating in Jeddah's real midnight sky above
-     King Fahd's Fountain, Lamar Towers, HQ Tower & live rippling Red Sea!
-   - Zero procedural wireframe clutter!
+   - Scroll-driven 3D camera push-in over Jeddah Corniche & live Red Sea ripples
+   - 18,000-point WebGL2 hexagonal drone constellation that flies toward camera
+     on Hero exit (3D Z-tunnel starlight rush) and assembles cleanly into crisp
+     formation inside the Jeddah Sky Window Finale!
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -35,7 +35,7 @@
     }
 
     var ctx = bg.getContext('2d');
-    if (!ctx) return { render: function () {}, setAlpha: function () {} };
+    if (!ctx) return { render: function () {}, setState: function () {} };
 
     var photo = new Image();
     photo.decoding = 'async';
@@ -45,6 +45,8 @@
     var staticCtx = staticBuf.getContext('2d');
     var W = 1440, H = 900, DPR = 1, waterY = 660;
     var alpha = 1, targetAlpha = 1;
+    var zoom = 1, targetZoom = 1;
+    var shiftY = 0, targetShiftY = 0;
 
     function rebuild() {
       DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -61,17 +63,15 @@
       staticCtx.fillRect(0, 0, W, H);
 
       if (loaded && photo.naturalWidth > 0) {
-        // Cover-fit photoreal Jeddah skyline aligned so horizon sits cleanly at ~75% height!
         var scale = Math.max(W / photo.naturalWidth, H / photo.naturalHeight);
         if (W < 768) scale = Math.max(scale, (H * 0.88) / photo.naturalHeight);
         var dw = photo.naturalWidth * scale;
         var dh = photo.naturalHeight * scale;
-        // Center horizontally focusing right on King Fahd Fountain + Lamar + HQ Tower!
         var dx = (W - dw) * (W < 768 ? 0.42 : 0.50);
         var dy = H - dh + (W < 768 ? H * 0.03 : H * 0.02);
         staticCtx.drawImage(photo, dx, dy, dw, dh);
 
-        // Seamless pure #000000 sky fade at top (so headline + drone word sit in pitch black!)
+        // Seamless pitch-black top fade so headline + drone constellation read crisply
         var topFade = staticCtx.createLinearGradient(0, 0, 0, H * 0.44);
         topFade.addColorStop(0.0, '#000000');
         topFade.addColorStop(0.58, 'rgba(0, 0, 0, 0.78)');
@@ -79,7 +79,7 @@
         staticCtx.fillStyle = topFade;
         staticCtx.fillRect(0, 0, W, H * 0.45);
 
-        // Gentle obsidian bottom vignette so white CTA pill reads crisply over the Red Sea
+        // Gentle obsidian bottom vignette so white CTA pill pops cleanly over Red Sea
         var botFade = staticCtx.createLinearGradient(0, H * 0.78, 0, H);
         botFade.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
         botFade.addColorStop(0.75, 'rgba(0, 0, 0, 0.52)');
@@ -99,17 +99,23 @@
 
     function render(elapsed) {
       alpha += (targetAlpha - alpha) * 0.14;
+      zoom += (targetZoom - zoom) * 0.12;
+      shiftY += (targetShiftY - shiftY) * 0.12;
+
       if (alpha <= 0.008) {
         if (bg.style.opacity !== '0') bg.style.opacity = '0';
         return;
       }
       bg.style.opacity = alpha.toFixed(3);
+      if (!REDUCE) {
+        bg.style.transform = 'translate3d(0,' + shiftY.toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ')';
+      }
 
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(staticBuf, 0, 0, W, H);
 
-      // Subtle living liquid Red Sea water shimmer over the real photographic water band!
+      // Subtle living liquid Red Sea water shimmer over the real photographic water band
       if (loaded && !REDUCE) {
         var waterH = Math.max(1, H - waterY);
         var stripH = W < 768 ? 4 : 3;
@@ -127,7 +133,11 @@
 
     return {
       render: render,
-      setAlpha: function (a) { targetAlpha = Math.max(0, Math.min(1, a)); }
+      setState: function (a, z, y) {
+        if (a !== undefined) targetAlpha = Math.max(0, Math.min(1, a));
+        if (z !== undefined) targetZoom = z;
+        if (y !== undefined) targetShiftY = y;
+      }
     };
   }
 
@@ -228,6 +238,7 @@
     'in float aSize;',
     'in float aSeed;',
     'uniform float uDisperse;',
+    'uniform float uRush;',
     'uniform float uTime;',
     'uniform float uAspect;',
     'uniform float uDpr;',
@@ -238,18 +249,19 @@
     'out float vAlpha;',
     'void main() {',
     '  vec3 pos = aPos;',
-    '  // Gentle drone-swarm lift & scatter as user scrolls away from Jeddah Hero',
+    '  // 3D Z-tunnel starlight rush on Hero exit OR graceful swarm assembly on Finale',
     '  float d = uDisperse;',
     '  if (d > 0.001) {',
-    '    float ang = d * (1.8 + aSeed * 2.2);',
+    '    float ang = d * (1.4 + aSeed * 2.4) * (aSeed > 0.5 ? 1.0 : -1.0);',
     '    float cs = cos(ang), sn = sin(ang);',
     '    pos.xz = mat2(cs, -sn, sn, cs) * pos.xz;',
-    '    pos.y += d * (0.45 + aSeed * 0.65);',
-    '    pos.z += (aSeed - 0.5) * d * 1.1;',
+    '    pos.xy *= (1.0 + d * (0.35 + aSeed * 0.85));',
+    '    pos.y += (aSeed - 0.42) * d * 0.85;',
+    '    pos.z += uRush * d * (1.15 + aSeed * 1.95) + (1.0 - abs(uRush)) * (aSeed - 0.5) * d * 1.6;',
     '  }',
-    '  pos.y += sin(uTime * 1.25 + aSeed * 28.0) * 0.005;',
-    '  float ry = uMouse.x * 0.06;',
-    '  float rx = uMouse.y * 0.03;',
+    '  pos.y += sin(uTime * 1.35 + aSeed * 28.0) * 0.006;',
+    '  float ry = uMouse.x * 0.08;',
+    '  float rx = uMouse.y * 0.04;',
     '  float cy = cos(ry), sy = sin(ry);',
     '  pos.xz = mat2(cy, -sy, sy, cy) * pos.xz;',
     '  float cx = cos(rx), sx = sin(rx);',
@@ -257,14 +269,15 @@
     '  pos *= uScale;',
     '  float camZ = 3.12;',
     '  float z = camZ - pos.z;',
-    '  vec2 proj = (pos.xy * 1.68) / max(0.45, z);',
+    '  vec2 proj = (pos.xy * 1.68) / max(0.32, z);',
     '  proj.x /= max(0.5, uAspect);',
     '  gl_Position = vec4(proj, clamp((z - 0.5) / 8.0, -1.0, 1.0), 1.0);',
-    '  float depthScale = clamp(2.8 / max(0.8, z), 0.6, 2.2);',
-    '  gl_PointSize = clamp(aSize * depthScale * uDpr * 1.62, 1.3, 16.0);',
+    '  float depthScale = clamp(2.85 / max(0.55, z), 0.6, 2.8);',
+    '  gl_PointSize = clamp(aSize * depthScale * uDpr * 1.62, 1.3, 18.0);',
     '  vCol = aCol;',
     '  float twinkle = 0.85 + 0.15 * sin(uTime * 2.2 + aSeed * 90.0);',
-    '  vAlpha = clamp(twinkle * uFade * (1.0 - d * 0.85), 0.0, 1.0);',
+    '  float nearFade = smoothstep(0.28, 0.72, z);',
+    '  vAlpha = clamp(twinkle * uFade * nearFade * (1.0 - d * 0.65), 0.0, 1.0);',
     '}'
   ].join('\n');
 
@@ -302,6 +315,7 @@
     var state = {
       fade: 1, targetFade: 1,
       disperse: 0, targetDisperse: 0,
+      rush: 1, targetRush: 1,
       scale: 1, targetScale: 1,
       mouseX: 0, mouseY: 0, tMouseX: 0, tMouseY: 0
     };
@@ -319,7 +333,7 @@
       requestAnimationFrame(tickFallback);
       return {
         setHeroState: function (opts) {
-          if (opts && opts.heroBg !== undefined) jeddahBg.setAlpha(opts.heroBg);
+          if (opts) jeddahBg.setState(opts.heroBg, opts.bgZoom, opts.bgShiftY);
         }
       };
     }
@@ -351,6 +365,7 @@
       aSize: gl.getAttribLocation(prog, 'aSize'),
       aSeed: gl.getAttribLocation(prog, 'aSeed'),
       uDisperse: gl.getUniformLocation(prog, 'uDisperse'),
+      uRush: gl.getUniformLocation(prog, 'uRush'),
       uTime: gl.getUniformLocation(prog, 'uTime'),
       uAspect: gl.getUniformLocation(prog, 'uAspect'),
       uDpr: gl.getUniformLocation(prog, 'uDpr'),
@@ -386,6 +401,7 @@
       state.mouseY += (state.tMouseY - state.mouseY) * 0.06;
       state.fade += (state.targetFade - state.fade) * 0.12;
       state.disperse += (state.targetDisperse - state.disperse) * 0.12;
+      state.rush += (state.targetRush - state.rush) * 0.12;
       state.scale += (state.targetScale - state.scale) * 0.12;
 
       gl.clearColor(0, 0, 0, 0);
@@ -395,6 +411,7 @@
         gl.useProgram(prog);
         gl.bindVertexArray(vao);
         gl.uniform1f(loc.uDisperse, state.disperse);
+        gl.uniform1f(loc.uRush, state.rush);
         gl.uniform1f(loc.uTime, REDUCE ? 0 : elapsed);
         gl.uniform1f(loc.uAspect, canvas.width / Math.max(1, canvas.height));
         gl.uniform1f(loc.uDpr, dpr);
@@ -412,8 +429,9 @@
         if (!opts) return;
         if (opts.fade !== undefined) state.targetFade = opts.fade;
         if (opts.disperse !== undefined) state.targetDisperse = opts.disperse;
+        if (opts.rush !== undefined) state.targetRush = opts.rush;
         if (opts.scale !== undefined) state.targetScale = opts.scale;
-        if (opts.heroBg !== undefined) jeddahBg.setAlpha(opts.heroBg);
+        jeddahBg.setState(opts.heroBg, opts.bgZoom, opts.bgShiftY);
       }
     };
   }
