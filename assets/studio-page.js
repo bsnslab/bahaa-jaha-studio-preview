@@ -1,9 +1,11 @@
 /* ==========================================================================
-   BAHAA JAHA — 9.5+ CONTINUOUS CINEMA MOTION CONTROLLER (v2026_tbp46)
-   - Continuous Scroll Crystallization (3D Drone Vortex <-> Crisp 4K Cinema)
-   - Smooth Ken Burns Drift + Optical Cross-Dissolve between 4K plates
-   - Lerped Velvet Frame Scrubbing on MAVNA 4K Walkthrough
-   - Hero Depth Parallax + Self-Drawing Hairline Steps + Top Scroll Hairline
+   BAHAA JAHA — PHOTOREAL JEDDAH HERO + SEAMLESS 1080p 3D COMMERCIAL MORPH (v2026_tbp49)
+   - Photoreal Jeddah Corniche Night Hero + Live Red Sea Shimmer + Hex Drone Word
+   - Seamless 3-Clip 1080p Apple-Studio 3D Commercial Morph:
+       Clip 1: Travertine Villa Scale Model -> Explodes into Floating Layers
+       Clip 2: Exploded Villa Layers -> Matte-Obsidian FORMA Box + Signal-Orange Cards
+       Clip 3: FORMA Luxury Box -> Smoked Glass & Titanium AI Monolith (#00E1B3)
+   - Zero procedural wireframe dots · Zero scroll-jacking · Zero dead voids!
    ========================================================================== */
 (function () {
   'use strict';
@@ -25,7 +27,7 @@
     return t * t * (3 - 2 * t);
   }
 
-  // Inject ultra-quiet 2px scroll progress hairline at very top edge
+  // Ultra-quiet 2px top scroll hairline
   var barWrap = document.createElement('div');
   barWrap.className = 'st-scroll-bar';
   barWrap.setAttribute('aria-hidden', 'true');
@@ -33,107 +35,64 @@
   barWrap.appendChild(barFill);
   document.body.appendChild(barWrap);
 
-  function buildMavnaFrames() {
-    var out = [];
-    for (var i = 0; i < 300; i += 5) {
-      var s = String(i);
-      while (s.length < 3) s = '0' + s;
-      out.push('assets/mavna-walk/w_' + s + '.webp');
+  /* ------------------------------------------------------------------------
+     THE 3 SEAMLESS 1080p GOOGLE-FLOW APPLE COMMERCIAL MORPH CHAPTERS
+     ------------------------------------------------------------------------ */
+  var COMMERCIAL_CLIPS = [
+    {
+      clip: 'assets/morph-video/clip1.mp4',
+      accent: '#e8b84a',
+      dockEn: '01 Villa → Explode',
+      dockAr: '01 الفيلا ← تفكيك',
+      kickerEn: '01 · SPACE & ARCHITECTURE',
+      kickerAr: '01 · المكان والعمارة',
+      titleEn: 'Architecture that sells before excavation.',
+      titleAr: 'عمارة ترفع قيمة المتر قبل تحفر الأرض.',
+      bodyEn: 'Watch the travertine villa separate into floating architectural layers — roof, bronze Mashrabiya, majlis & pool — delivered in 4K and printed as a 3D scale model.',
+      bodyAr: 'شاهد فيلا الترافرتين تتفكك لطبقاتها المعمارية بالهواء — السقف، المشربية البرونزية، المجلس والمسبح — تُسلّم بدقة 4K ومجسّم 3D مطبوع.',
+      href: '../developers/',
+      linkEn: 'Explore Space Track →',
+      linkAr: 'ادخل مسار المكان ←',
+      projectId: 'arch-athar'
+    },
+    {
+      clip: 'assets/morph-video/clip2.mp4',
+      accent: '#ff4f1a',
+      dockEn: '02 Explode → Brand Box',
+      dockAr: '02 التحوّل ← صندوق فورما',
+      kickerEn: '02 · BRAND IDENTITY & PRINT',
+      kickerAr: '02 · الهوية البصرية والتغليف',
+      titleEn: 'Identities that justify your price.',
+      titleAr: 'هويات تبرّر سعرك قبل تتكلم.',
+      bodyEn: 'The architectural layers fold inward and transform directly into FORMA’s matte-obsidian rigid box opening to reveal glowing Signal-Orange die-cut cards.',
+      bodyAr: 'تنطوي طبقات العمارة وتتحول مباشرة لصندوق فورما الأسود المطفي وهو يفتح ببطاقاته ذات الحافة البرتقالية البارزة — فخامة تُحس من أول لمسة.',
+      href: '../brands/',
+      linkEn: 'Explore Identity Track →',
+      linkAr: 'ادخل مسار الهوية ←',
+      projectId: 'brand-forma'
+    },
+    {
+      clip: 'assets/morph-video/clip3.mp4',
+      accent: '#00e1b3',
+      dockEn: '03 Brand Box → AI OS',
+      dockAr: '03 الصندوق ← الأنظمة الذكية',
+      kickerEn: '03 · AI PRODUCTION SYSTEMS',
+      kickerAr: '03 · الأنظمة الذكية ووكلاء AI',
+      titleEn: 'Weeks of work. Shipped in days.',
+      titleAr: 'شغل شهور. يُسلّم في أيام.',
+      bodyEn: 'The luxury packaging closes and morphs into our smoked-crystal & titanium AI spatial monolith — powering custom agents and interactive websites 3× faster.',
+      bodyAr: 'ينغلق الصندوق ويتحول لمنصّة الزجاج والتيتانيوم والإشارة الفيروزية للأنظمة الذكية — وكلاء ذكاء صناعي ومواقع تفاعلية تنجز شغلك أسرع ٣ أضعاف.',
+      href: '../partners/',
+      linkEn: 'Explore AI Systems →',
+      linkAr: 'ادخل مسار الأنظمة ←',
+      projectId: 'sys-relay'
     }
-    return out;
-  }
-  function buildBrandReelFrames() {
-    var out = [];
-    for (var i = 0; i < 35; i++) {
-      var s = String(i);
-      while (s.length < 3) s = '0' + s;
-      out.push('assets/brand-reel/b_' + s + '.webp');
-    }
-    return out;
-  }
+  ];
 
-  var MAVNA_FRAMES = buildMavnaFrames();
-  var BRAND_FRAMES = buildBrandReelFrames();
-
-  var CONFIGS = {
+  var PAGE_META = {
     all: {
       heroWord: 'ONE MIND',
-      heroAccent: [0.96, 0.82, 0.56],
-      shapes: ['hero', 'villa', 'brandbox', 'mascot', 'aiportal'],
-      acts: [
-        {
-          shapeIdx: 1,
-          accent: '#e8b84a',
-          dockEn: '01 Villa',
-          dockAr: '01 الفيلا',
-          kickerEn: '01 · SPACE & ARCHITECTURE',
-          kickerAr: '01 · المكان والعمارة',
-          titleEn: 'Buildings that sell before excavation.',
-          titleAr: 'عمارة ترفع قيمة المتر قبل تحفر الأرض.',
-          bodyEn: 'Watch the villa explode into architectural layers — roof, limestone facade, bronze louvers & pool — built in 4K and printed in 3D.',
-          bodyAr: 'شاهد الفيلا تتفكك لطبقاتها المعمارية — السقف، الترافرتين، المشربية، والمسبح — تُسلّم بدقة 4K ومجسّم 3D مطبوع.',
-          href: '../developers/',
-          linkEn: 'Explore Space Track →',
-          linkAr: 'ادخل مسار المكان ←',
-          reelType: 'mavna',
-          frames: MAVNA_FRAMES,
-          projectId: 'arch-athar'
-        },
-        {
-          shapeIdx: 2,
-          accent: '#ff4f1a',
-          dockEn: '02 Brand Box',
-          dockAr: '02 الهوية',
-          kickerEn: '02 · IDENTITY & PRINT',
-          kickerAr: '02 · الهوية البصرية والتغليف',
-          titleEn: 'Identities that justify your price.',
-          titleAr: 'هويات تبرّر سعرك قبل تتكلم.',
-          bodyEn: 'The architecture dissolves into FORMA’s obsidian presentation box & flying Signal-Orange die-cut cards.',
-          bodyAr: 'تتحول العمارة لصندوق فورما المطفي وبطاقاته ذات الحافة البرتقالية البارزة — هويات تفرض هيبتها من أول لمسة.',
-          href: '../brands/',
-          linkEn: 'Explore Identity Track →',
-          linkAr: 'ادخل مسار الهوية ←',
-          reelType: 'brandreel',
-          frames: BRAND_FRAMES,
-          projectId: 'brand-forma'
-        },
-        {
-          shapeIdx: 3,
-          accent: '#b8f24a',
-          dockEn: '03 Mascot',
-          dockAr: '03 الشخصية',
-          kickerEn: '03 · 3D MASCOTS & CULTURE',
-          kickerAr: '03 · الشخصيات والعوالم الجريئة',
-          titleEn: 'Worlds built to own stages & feeds.',
-          titleAr: 'شخصيات 3D وعوالم تخطف المسرح والسوشل.',
-          bodyEn: 'The packaging bursts into PHVSE’s 3D pixel BIT character, neon headphones & spinning vinyl grooves.',
-          bodyAr: 'ينفجر الصندوق إلى شخصية BIT الثلاثية الأبعاد مع سماعات النيون والفينيل الدوّار على شبكة هندسية واحدة.',
-          href: '../brands/',
-          linkEn: 'See Brand Worlds →',
-          linkAr: 'شاهد عوالم الهويات ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p02-phvse/cover.webp', 'assets/works/p02-phvse/g_01.webp', 'assets/works/p02-phvse/g_07.webp', 'assets/works/p02-phvse/g_14.webp'],
-          projectId: 'brand-phvse'
-        },
-        {
-          shapeIdx: 4,
-          accent: '#00e1b3',
-          dockEn: '04 AI Portal',
-          dockAr: '04 الأنظمة',
-          kickerEn: '04 · AI PRODUCTION SYSTEMS',
-          kickerAr: '04 · الأنظمة الذكية ووكلاء AI',
-          titleEn: 'Weeks of work. Shipped in days.',
-          titleAr: 'شغل شهور. يُسلّم في أيام.',
-          bodyEn: 'Re-wires mid-air into MAKE+ODD’s luminous portal, RELAY’s interlocking bars & orbiting autonomous AI agents.',
-          bodyAr: 'تُعاد صياغتها بالهواء لبوابة ميك أود وشريطي ريلاي المتداخلين ومدارات الوكلاء الذكيين — لتسريع شغلك ٣ أضعاف.',
-          href: '../partners/',
-          linkEn: 'Explore AI Systems →',
-          linkAr: 'ادخل الأنظمة الذكية ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p10-relay-sys/cover.webp', 'assets/works/p09-makeodd/g_27.webp', 'assets/works/p10-relay-sys/g_03.webp', 'assets/works/p10-relay-sys/g_06.webp'],
-          projectId: 'sys-relay'
-        }
-      ],
+      startClip: 0,
       strips: [
         {
           color: '#e8b84a',
@@ -196,67 +155,9 @@
         }
       ]
     },
-
     space: {
       heroWord: 'SPACE',
-      heroAccent: [0.96, 0.80, 0.50],
-      shapes: ['hero', 'villa', 'roshan', 'lantern'],
-      acts: [
-        {
-          shapeIdx: 1,
-          accent: '#e8b84a',
-          dockEn: '01 Villa',
-          dockAr: '01 الفيلا',
-          kickerEn: '01 · COURTYARD VILLAS',
-          kickerAr: '01 · فلل الفناء الخاصة',
-          titleEn: 'Privacy outside. Sunlight within.',
-          titleAr: 'خصوصية من الشارع. وضوء في قلب البيت.',
-          bodyEn: 'Warm travertine massing, recessed thresholds, and a double-height majlis walked through in 4K before excavation begins.',
-          bodyAr: 'ترافرتين دافئ، مدخل غائر، ومجلس مزدوج الارتفاع تمشي بداخله بدقة 4K قبل تبدأ أعمال الحفر.',
-          href: '../book/?track=arch',
-          linkEn: 'Book Villa Call →',
-          linkAr: 'احجز استشارة فيلتك ←',
-          reelType: 'mavna',
-          frames: MAVNA_FRAMES,
-          projectId: 'arch-athar'
-        },
-        {
-          shapeIdx: 2,
-          accent: '#d4a36a',
-          dockEn: '02 Roshan',
-          dockAr: '02 الروشان',
-          kickerEn: '02 · CONTEMPORARY HIJAZI',
-          kickerAr: '02 · واجهات حجازية معاصرة',
-          titleEn: 'Living roshan craft built for Jeddah.',
-          titleAr: 'رواشين ساج متحركة بروح جدة.',
-          bodyEn: 'Pale limestone proportions paired with folding teak louvers and shaded balconies tuned to coastal sun and privacy.',
-          bodyAr: 'حجر جيري فاتح مع درفات ساج قابلة للطي وشرفات مظلّلة مصمّمة لشمس الساحل والخصوصية السعودية.',
-          href: '../book/?track=arch',
-          linkEn: 'Discuss Your Facade →',
-          linkAr: 'ناقش واجهة مشروعك ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p07-riwaq/cover.webp', 'assets/works/p07-riwaq/g_01.webp', 'assets/works/p07-riwaq/g_02.webp', 'assets/works/p07-riwaq/g_04.webp'],
-          projectId: 'arch-riwaq'
-        },
-        {
-          shapeIdx: 3,
-          accent: '#5eb3ff',
-          dockEn: '03 Lantern HQ',
-          dockAr: '03 الفانوس',
-          kickerEn: '03 · BLUE-HOUR LANDMARKS',
-          kickerAr: '03 · الإضاءة الليلية ومقرات الأعمال',
-          titleEn: 'A lantern whose rhythm reads from afar.',
-          titleAr: 'فانوس معماري يُقرأ إيقاعه من بعيد.',
-          bodyEn: 'Calibrated 2700K evening grazing, stone-and-walnut executive lobbies, and a printed 3D scale model ready for investors.',
-          bodyAr: 'إضاءة معمارية مسائية 2700K، مكاتب تنفيذية، ومجسّم 3D مطبوع جاهز لعرضه على المستثمرين والمشترين.',
-          href: '../book/?track=arch',
-          linkEn: 'Book Developer Call →',
-          linkAr: 'احجز مكالمة مطورين ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p08-madar/cover.webp', 'assets/works/p08-madar/g_03.webp', 'assets/works/p06-naseem/g_03.webp', 'assets/works/p08-madar/g_05.webp'],
-          projectId: 'arch-madar'
-        }
-      ],
+      startClip: 0,
       strips: [
         {
           color: '#e8b84a',
@@ -297,67 +198,9 @@
         }
       ]
     },
-
     brand: {
       heroWord: 'BRAND',
-      heroAccent: [1.0, 0.34, 0.14],
-      shapes: ['hero', 'brandbox', 'mascot', 'aiportal'],
-      acts: [
-        {
-          shapeIdx: 1,
-          accent: '#ff4f1a',
-          dockEn: '01 Brand Box',
-          dockAr: '01 الصندوق',
-          kickerEn: '01 · WORDMARKS & PRINT',
-          kickerAr: '01 · الشعارات والمطبوعات',
-          titleEn: 'Show. Never claim.',
-          titleAr: 'اختلافك، له حضور يُحس قبل يُقرأ.',
-          bodyEn: 'Precision vector wordmarks, painted-edge stationery, and tactile boxes crafted so buyers feel your premium at first touch.',
-          bodyAr: 'شعارات مرسومة بدقة هندسية وحواف مطبوعة بارزة وصناديق تسليم تخلي عميلك يحس بفخامة علامتك من أول لمسة.',
-          href: '../book/?track=brand',
-          linkEn: 'Book Identity Call →',
-          linkAr: 'احجز استشارة هويتك ←',
-          reelType: 'brandreel',
-          frames: BRAND_FRAMES,
-          projectId: 'brand-forma'
-        },
-        {
-          shapeIdx: 2,
-          accent: '#b8f24a',
-          dockEn: '02 BIT Mascot',
-          dockAr: '02 الشخصية',
-          kickerEn: '02 · MASCOTS & STAGE WORLDS',
-          kickerAr: '02 · الشخصيات وعوالم المسارح',
-          titleEn: 'Built to own stages and feeds.',
-          titleAr: 'هويات جريئة تخطف المسارح والسوشل.',
-          bodyEn: 'One 12×13 geometric grid powering characters, vinyl packaging, acoustic hardware, and live concert LED stages.',
-          bodyAr: 'شبكة هندسية واحدة تحكم الشخصية والأسطوانات والتغليف وشاشات الحفلات لتبني مجتمعاً حقيقياً حول علامتك.',
-          href: '../book/?track=brand',
-          linkEn: 'Build a Brand World →',
-          linkAr: 'ابنِ عالم علامتك ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p02-phvse/cover.webp', 'assets/works/p02-phvse/g_01.webp', 'assets/works/p02-phvse/g_07.webp', 'assets/works/p02-phvse/g_14.webp'],
-          projectId: 'brand-phvse'
-        },
-        {
-          shapeIdx: 3,
-          accent: '#00e1b3',
-          dockEn: '03 Signal',
-          dockAr: '03 الإشارة',
-          kickerEn: '03 · BILINGUAL SYSTEMS',
-          kickerAr: '03 · أنظمة عربية وإنجليزية',
-          titleEn: 'One colour. One clear signal.',
-          titleAr: 'لون واحد، لمعنى واحد لا يُخطئ.',
-          bodyEn: 'Sharp Arabic & Latin poster systems, wayfinding signage, and practical brand books built to scale without dilution.',
-          bodyAr: 'بوسترات عربية وإنجليزية حادة، لافتات مكاتب، ودليل هوية عملي يضمن ثبات علامتك مهما توسّعت.',
-          href: '../book/?track=brand',
-          linkEn: 'Start Your Rebrand →',
-          linkAr: 'ابدأ تطوير هويتك ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p03-relay/cover.webp', 'assets/works/p03-relay/g_08.webp', 'assets/works/p03-relay/g_12.webp', 'assets/works/p01-mavna/g_01.webp'],
-          projectId: 'brand-relay'
-        }
-      ],
+      startClip: 1,
       strips: [
         {
           color: '#ff4f1a',
@@ -397,67 +240,9 @@
         }
       ]
     },
-
     ai: {
       heroWord: 'SYSTEMS',
-      heroAccent: [0.0, 0.90, 0.72],
-      shapes: ['hero', 'aiportal', 'brandbox', 'villa'],
-      acts: [
-        {
-          shapeIdx: 1,
-          accent: '#00e1b3',
-          dockEn: '01 AI Portal',
-          dockAr: '01 البوابة',
-          kickerEn: '01 · AI WORKFLOWS',
-          kickerAr: '01 · وكلاء الذكاء الصناعي',
-          titleEn: 'The system prepares. You decide.',
-          titleAr: 'النظام يجهّز الشغل. وفريقك يقرّر.',
-          bodyEn: 'Structured brief intake, parallel AI agents drafting & QA-checking outputs, and instant mobile Turquoise approvals.',
-          bodyAr: 'بريف منظّم من أول رسالة، وكلاء يعملون بالتوازي لتجهيز المسودات، واعتماد فوري من جوالك بدون فوضى.',
-          href: '../book/?track=ai',
-          linkEn: 'Book AI Call →',
-          linkAr: 'احجز استشارة نظامك ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p10-relay-sys/cover.webp', 'assets/works/p10-relay-sys/g_09.webp', 'assets/works/p10-relay-sys/g_07.webp', 'assets/works/p10-relay-sys/g_06.webp', 'assets/works/p10-relay-sys/g_08.webp'],
-          projectId: 'sys-relay'
-        },
-        {
-          shapeIdx: 2,
-          accent: '#dfff24',
-          dockEn: '02 Arabic OS',
-          dockAr: '02 المنصّة',
-          kickerEn: '02 · NATIVE ARABIC PLATFORMS',
-          kickerAr: '02 · منصّات وتطبيقات عربية',
-          titleEn: 'Native software craft in Arabic.',
-          titleAr: 'واجهات عربية بمستوى التطبيقات العالمية.',
-          bodyEn: 'Calm dark & light RTL workspaces uniting studio operations, 2D-to-3D architectural tools, and live client reviews.',
-          bodyAr: 'مساحات عمل عربية داكنة وفاتحة تجمع إدارة المشاريع والمراجعة المباشرة وأدوات الـ 3D بسلاسة فائقة.',
-          href: '../book/?track=ai',
-          linkEn: 'Build Your Platform →',
-          linkAr: 'ابنِ منصّتك العربية ←',
-          reelType: 'sequence',
-          frames: ['assets/works/p09-makeodd/cover.webp', 'assets/works/p09-makeodd/g_27.webp', 'assets/works/p09-makeodd/g_14.webp', 'assets/works/p09-makeodd/g_21.webp'],
-          projectId: 'sys-makeodd'
-        },
-        {
-          shapeIdx: 3,
-          accent: '#5eb3ff',
-          dockEn: '03 WebGL',
-          dockAr: '03 الويب',
-          kickerEn: '03 · INTERACTIVE WEB & CRM',
-          kickerAr: '03 · مواقع تفاعلية ومسارات CRM',
-          titleEn: 'Websites engineered to close.',
-          titleAr: 'مواقع تفاعلية مصمّمة لتقفيل الصفقات.',
-          bodyEn: 'Fast mobile-first sites with live WebGL motion, segmented buyer landing pages, and instant WhatsApp & call booking.',
-          bodyAr: 'مواقع سريعة الجوال أولاً بلمسة WebGL حية وصفحات هبوط مخصصة لكل شريحة عملاء وحجز مباشر عبر واتساب.',
-          href: '../book/?track=ai',
-          linkEn: 'Launch Your Site →',
-          linkAr: 'أطلق موقعك التفاعلي ←',
-          reelType: 'mavna',
-          frames: MAVNA_FRAMES,
-          projectId: 'sys-relay'
-        }
-      ],
+      startClip: 2,
       strips: [
         {
           color: '#00e1b3',
@@ -498,27 +283,81 @@
     }
   };
 
-  var cfg = CONFIGS[pageType] || CONFIGS.all;
+  var cfg = PAGE_META[pageType] || PAGE_META.all;
 
   /* ------------------------------------------------------------------------
-     1. MOUNT WEBGL2 DRONE-LIGHT ENGINE + JEDDAH WATERFRONT SKYLINE
+     1. MOUNT PHOTOREAL JEDDAH WATERFRONT + HEX DRONE-LIGHT SKY
      ------------------------------------------------------------------------ */
   var canvas = document.getElementById('st-drone-canvas');
   var engine = (canvas && window.BJDroneEngine)
     ? window.BJDroneEngine.mount(canvas, {
         heroWord: cfg.heroWord,
-        heroAccent: cfg.heroAccent,
-        shapes: cfg.shapes
+        jeddahImg: asset('assets/jeddah-skyline-hero.jpg')
       })
     : null;
 
-  /* ------------------------------------------------------------------------
-     2. CONTINUOUS SCROLL CRYSTALLIZATION + KEN BURNS CROSS-DISSOLVE ENGINE
-     ------------------------------------------------------------------------ */
   var heroTopEl = document.querySelector('.st-hero-top');
   var heroBotEl = document.querySelector('.st-hero-bottom');
-  var runwayEl = document.getElementById('st-morph-runway');
   var finaleEl = document.getElementById('st-finale');
+
+  function updateHeroAndFinale() {
+    var vh = window.innerHeight || 900;
+    var sy = window.scrollY || 0;
+    var docSpan = Math.max(1, document.documentElement.scrollHeight - vh);
+    barFill.style.setProperty('--p', clamp01(sy / docSpan).toFixed(4));
+
+    var heroP = clamp01(sy / Math.max(1, vh * 0.85));
+    if (heroTopEl) {
+      heroTopEl.style.transform = 'translate3d(0,' + (-heroP * 40).toFixed(1) + 'px,0)';
+      heroTopEl.style.opacity = String(Math.max(0, 1 - heroP * 1.45).toFixed(3));
+    }
+    if (heroBotEl) {
+      heroBotEl.style.transform = 'translate3d(0,' + (heroP * 24).toFixed(1) + 'px,0)';
+      heroBotEl.style.opacity = String(Math.max(0, 1 - heroP * 1.6).toFixed(3));
+    }
+
+    if (!engine) return;
+
+    var finRect = finaleEl ? finaleEl.getBoundingClientRect() : null;
+    var inFinale = finRect && finRect.top < vh * 0.94 && finRect.bottom > vh * 0.06;
+    if (inFinale) {
+      var enterP = smoothstep(vh * 0.94, vh * 0.14, finRect.top);
+      var leaveP = smoothstep(0, vh * 0.42, finRect.bottom);
+      var skyVis = Math.min(enterP, leaveP);
+      engine.setHeroState({ fade: skyVis, disperse: (1 - skyVis) * 0.4, scale: 0.94 + skyVis * 0.06, heroBg: skyVis });
+      return;
+    }
+
+    var heroVis = Math.pow(Math.max(0, 1 - heroP * 1.15), 1.3);
+    engine.setHeroState({
+      fade: heroVis,
+      disperse: heroP * 0.9,
+      scale: 1.0 + heroP * 0.08,
+      heroBg: heroVis
+    });
+  }
+
+  var scrollRaf = 0;
+  var scrollVel = 0;
+  var lastScrollY = window.scrollY || 0;
+  window.addEventListener('scroll', function () {
+    var curY = window.scrollY || 0;
+    scrollVel = Math.max(-28, Math.min(28, (curY - lastScrollY) * 0.35));
+    lastScrollY = curY;
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        updateHeroAndFinale();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateHeroAndFinale, { passive: true });
+  updateHeroAndFinale();
+
+  /* ------------------------------------------------------------------------
+     2. SEAMLESS 3-CLIP 1080p APPLE-STUDIO 3D COMMERCIAL MORPH PLAYER
+     ------------------------------------------------------------------------ */
+  var runwayEl = document.getElementById('st-morph-runway');
   var storiesEl = document.getElementById('st-stories');
   var actCopyEl = document.getElementById('st-act-copy');
   var actKickerEl = document.getElementById('st-act-kicker');
@@ -526,388 +365,163 @@
   var actBodyEl = document.getElementById('st-act-body');
   var actLinkEl = document.getElementById('st-act-link');
   var reelWrapEl = document.getElementById('st-reel-wrap');
-  var reelCanvasEl = document.getElementById('st-reel-canvas');
 
-  var acts = cfg.acts;
+  var videos = [];
   var segEls = [];
-  var activeActIdx = -1;
-  var targetLocalP = 0;
-  var smoothLocalP = 0;
+  var activeClipIdx = cfg.startClip || 0;
+  var isPlaying = true;
+  var dockEl = null;
 
-  // One-Click Continuous Showreel Player ("Play Full Morph" -> Villa -> Explode -> 2s 4K Flash -> Box -> Mascot -> AI!)
-  var dockEl = document.createElement('div');
-  dockEl.className = 'st-morph-dock';
-  dockEl.id = 'st-morph-dock';
-  var morphSticky = runwayEl ? runwayEl.querySelector('.st-morph-sticky') : null;
-  if (morphSticky) morphSticky.appendChild(dockEl);
-
-  var playMode = false;
-  var playProgress = 0; // 0..1 across all acts continuously
-  var playLastTs = 0;
-  var jumpAnim = null;
-
-  function renderDock() {
-    if (!dockEl) return;
-    var ar = isAr();
-    var playLbl = playMode
-      ? (ar ? '■ إيقاف العرض' : '■ Pause Morph')
-      : (ar ? '▶ شغّل التحوّل الكامل' : '▶ Play Full Morph');
-    var btns = acts.map(function (a, i) {
-      var lbl = ar ? (a.dockAr || ('0' + (i + 1))) : (a.dockEn || ('0' + (i + 1)));
-      var actCls = i === Math.max(0, activeActIdx) ? ' is-active' : '';
-      return '<button type="button" class="st-dock-btn' + actCls + '" data-dock-idx="' + i + '">' + lbl + '</button>';
-    }).join('');
-    dockEl.innerHTML = '<button type="button" class="st-dock-play" data-dock-play>' + playLbl + '</button>' + btns;
-  }
-
-  function applyShowcaseProgress(runP) {
-    if (!engine) return;
-    var vw = window.innerWidth || 1440;
-    var isMob = vw < 900;
-    runP = clamp01(runP);
-    var scaled = runP * acts.length;
-    var actIdx = Math.min(acts.length - 1, Math.floor(scaled));
-    var localP = scaled - actIdx;
-    targetLocalP = localP;
-
-    if (actIdx !== activeActIdx) {
-      activeActIdx = actIdx;
-      applyActContent(actIdx);
-      renderDock();
-    }
-
-    segEls.forEach(function (s, i) {
-      var fill = i < actIdx ? 1 : (i === actIdx ? clamp01(localP) : 0);
-      s.style.setProperty('--v', fill.toFixed(3));
-    });
-
-    var isLast = actIdx === acts.length - 1;
-    var nextIdx = Math.min(acts.length - 1, actIdx + 1);
-
-    // 82% GIANT 3D EXPLODING DRONE SCULPTURE / 18% BRIEF 2-SECOND REAL 4K PROOF FLASH!
-    // 0.00..0.24 -> Giant 3D Sculpture Assembles & Orbits Center-Stage (100% Drones, explode = 0)
-    // 0.24..0.46 -> 3D EXPLODED-VIEW FLEX (layers separate in 3D space!)
-    // 0.46..0.62 -> BRIEF 2s REAL 4K PROOF FLASH in center -> IMMEDIATELY shatters back into drones!
-    // 0.62..1.00 -> FULL 3D HELICAL VORTEX TRANSFORMATION into Next Giant Sculpture!
-    var explodeAmt = smoothstep(0.20, 0.42, localP) * (1.0 - smoothstep(0.68, 0.86, localP));
-    var flashIn = smoothstep(0.43, 0.50, localP);
-    var flashOut = 1.0 - smoothstep(0.56, 0.64, localP);
-    var reelVis = flashIn * flashOut;
-    // Drones stay visible & glowing around the brief 4K flash, then blaze to 100% on shatter & vortex!
-    var droneVis = 1.0 - reelVis * 0.68;
-
-    var morphT = isLast ? 0 : smoothstep(0.64, 0.98, localP);
-
-    if (reelWrapEl) {
-      var rScale = 0.82 + flashIn * 0.18 + (1 - flashOut) * 0.14;
-      var rBlur = (1 - reelVis) * 14;
-      reelWrapEl.style.opacity = reelVis.toFixed(3);
-      reelWrapEl.style.transform = 'translate(-50%, -48%) scale(' + rScale.toFixed(4) + ')';
-      reelWrapEl.style.filter = rBlur > 0.2 ? ('blur(' + rBlur.toFixed(1) + 'px)') : 'none';
-      reelWrapEl.style.pointerEvents = reelVis > 0.45 ? 'auto' : 'none';
-    }
-
-    if (actCopyEl) {
-      var copyIn = smoothstep(0.0, 0.12, localP);
-      var copyOut = isLast ? 1.0 : (1.0 - smoothstep(0.86, 0.99, localP));
-      var cVis = copyIn * copyOut;
-      var cY = (1 - copyIn) * 18 - (1 - copyOut) * 18;
-      actCopyEl.style.opacity = cVis.toFixed(3);
-      actCopyEl.style.transform = 'translate3d(0,' + cY.toFixed(1) + 'px,0)';
-      actCopyEl.style.filter = cVis < 0.95 ? ('blur(' + ((1 - cVis) * 5).toFixed(1) + 'px)') : 'none';
-    }
-
-    // MONUMENTAL 3D SCULPTURE (slight 10% desktop offset away from caption for 100% crisp text contrast!)
-    var deskShift = isMob ? 0 : (isAr() ? -0.18 : 0.18);
-    engine.setTransition(acts[actIdx].shapeIdx, acts[nextIdx].shapeIdx, morphT, {
-      shiftX: deskShift,
-      rotY: 0.30 + localP * 1.15,
-      scale: isMob ? 0.96 : 1.18,
-      fade: droneVis,
-      explode: explodeAmt,
-      heroBg: 0
+  if (reelWrapEl) {
+    reelWrapEl.innerHTML = '';
+    COMMERCIAL_CLIPS.forEach(function (c, idx) {
+      var v = document.createElement('video');
+      v.className = 'st-cinema-video' + (idx === activeClipIdx ? ' is-active' : '');
+      v.src = asset(c.clip);
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('muted', '');
+      v.preload = 'auto';
+      if (idx === 0) v.poster = asset('assets/morph-video/poster.jpg');
+      v.addEventListener('ended', function () {
+        if (!isPlaying) return;
+        switchClip((idx + 1) % COMMERCIAL_CLIPS.length, true);
+      });
+      reelWrapEl.appendChild(v);
+      videos.push(v);
     });
   }
-
-  dockEl.addEventListener('click', function (ev) {
-    var pBtn = ev.target.closest('[data-dock-play]');
-    if (pBtn) {
-      playMode = !playMode;
-      jumpAnim = null;
-      if (playMode) {
-        playLastTs = performance.now();
-        if (playProgress > 0.95) playProgress = 0.02;
-      }
-      renderDock();
-      return;
-    }
-    var idxBtn = ev.target.closest('[data-dock-idx]');
-    if (idxBtn) {
-      var targetIdx = parseInt(idxBtn.getAttribute('data-dock-idx'), 10) || 0;
-      playMode = false;
-      var targetP = (targetIdx + 0.34) / acts.length; // Lands cleanly on Exploded-View showcase!
-      jumpAnim = { from: playProgress, to: targetP, t0: performance.now(), dur: 1150 };
-      renderDock();
-    }
-  });
-
-  function tickAutoMorph(now) {
-    if (playMode) {
-      var dt = Math.min(0.05, (now - playLastTs) * 0.001);
-      playLastTs = now;
-      playProgress = (playProgress + dt / (acts.length * 3.8)) % 1;
-      applyShowcaseProgress(playProgress);
-    } else if (jumpAnim) {
-      var u = clamp01((now - jumpAnim.t0) / jumpAnim.dur);
-      var e = u * u * (3 - 2 * u);
-      playProgress = jumpAnim.from + (jumpAnim.to - jumpAnim.from) * e;
-      applyShowcaseProgress(playProgress);
-      if (u >= 1) jumpAnim = null;
-    }
-    requestAnimationFrame(tickAutoMorph);
-  }
-  requestAnimationFrame(tickAutoMorph);
-
-  var reelCache = {};
-  function getImg(rel) {
-    var src = asset(rel);
-    if (!reelCache[src]) {
-      var im = new Image();
-      im.decoding = 'async';
-      im.src = src;
-      reelCache[src] = im;
-    }
-    return reelCache[src];
-  }
-  acts.forEach(function (a) {
-    for (var k = 0; k < Math.min(10, a.frames.length); k++) getImg(a.frames[k]);
-  });
 
   if (storiesEl) {
-    storiesEl.innerHTML = acts.map(function (a, i) {
-      return '<button type="button" class="st-story-seg" data-story-jump="' + i + '" aria-label="Act ' + (i + 1) + '"><i></i></button>';
+    storiesEl.innerHTML = COMMERCIAL_CLIPS.map(function (c, i) {
+      return '<button type="button" class="st-story-seg" data-clip-jump="' + i + '" aria-label="Chapter ' + (i + 1) + '"><i></i></button>';
     }).join('');
     segEls = Array.prototype.slice.call(storiesEl.querySelectorAll('.st-story-seg'));
     segEls.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        if (!runwayEl) return;
-        var vh = window.innerHeight || 900;
-        var top = runwayEl.getBoundingClientRect().top + window.scrollY;
-        var span = Math.max(1, runwayEl.offsetHeight - vh);
-        var target = top + ((idx + 0.44) / acts.length) * span;
-        window.scrollTo({ top: Math.round(target), behavior: 'smooth' });
+        switchClip(idx, true);
       });
     });
   }
 
-  function applyActContent(idx) {
-    idx = Math.max(0, Math.min(acts.length - 1, idx));
-    var a = acts[idx];
+  var morphSticky = runwayEl ? runwayEl.querySelector('.st-morph-sticky') : null;
+  if (morphSticky) {
+    dockEl = document.createElement('div');
+    dockEl.className = 'st-morph-dock';
+    dockEl.id = 'st-morph-dock';
+    morphSticky.appendChild(dockEl);
+  }
+
+  function renderDock() {
+    if (!dockEl) return;
     var ar = isAr();
-    if (actCopyEl) actCopyEl.style.setProperty('--act-accent', a.accent);
-    if (reelWrapEl) reelWrapEl.setAttribute('data-open-project', a.projectId);
-    if (actKickerEl) actKickerEl.textContent = ar ? a.kickerAr : a.kickerEn;
-    if (actTitleEl) actTitleEl.textContent = ar ? a.titleAr : a.titleEn;
-    if (actBodyEl) actBodyEl.textContent = ar ? a.bodyAr : a.bodyEn;
+    var playLbl = isPlaying
+      ? (ar ? '⏸ إيقاف مؤقت' : '⏸ Pause')
+      : (ar ? '▶ شغّل التحوّل الكامل' : '▶ Play Full Morph');
+    var btns = COMMERCIAL_CLIPS.map(function (c, i) {
+      var lbl = ar ? c.dockAr : c.dockEn;
+      return '<button type="button" class="st-dock-btn' + (i === activeClipIdx ? ' is-active' : '') + '" data-clip-jump="' + i + '">' + lbl + '</button>';
+    }).join('');
+    dockEl.innerHTML = '<button type="button" class="st-dock-play" data-dock-toggle>' + playLbl + '</button>' + btns;
+  }
+
+  function applyChapterCopy(idx) {
+    var c = COMMERCIAL_CLIPS[idx];
+    var ar = isAr();
+    if (actCopyEl) actCopyEl.style.setProperty('--act-accent', c.accent);
+    if (reelWrapEl) reelWrapEl.setAttribute('data-open-project', c.projectId);
+    if (actKickerEl) actKickerEl.textContent = ar ? c.kickerAr : c.kickerEn;
+    if (actTitleEl) actTitleEl.textContent = ar ? c.titleAr : c.titleEn;
+    if (actBodyEl) actBodyEl.textContent = ar ? c.bodyAr : c.bodyEn;
     if (actLinkEl) {
-      actLinkEl.href = a.href;
-      actLinkEl.textContent = ar ? a.linkAr : a.linkEn;
+      actLinkEl.href = c.href;
+      actLinkEl.textContent = ar ? c.linkAr : c.linkEn;
     }
-    for (var k = 0; k < a.frames.length; k++) getImg(a.frames[k]);
   }
 
-  // Helper: cover-draw an image with subtle Ken Burns zoom & alpha!
-  function drawCover(ctx, im, pw, ph, zoom, alpha) {
-    if (!im || !im.complete || !im.naturalWidth) return;
-    var baseScale = Math.max(pw / im.naturalWidth, ph / im.naturalHeight);
-    var sc = baseScale * (zoom || 1);
-    var dw = im.naturalWidth * sc;
-    var dh = im.naturalHeight * sc;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(im, (pw - dw) * 0.5, (ph - dh) * 0.5, dw, dh);
-    ctx.restore();
-  }
+  function switchClip(idx, shouldPlay) {
+    idx = ((idx % COMMERCIAL_CLIPS.length) + COMMERCIAL_CLIPS.length) % COMMERCIAL_CLIPS.length;
+    activeClipIdx = idx;
+    if (shouldPlay !== undefined) isPlaying = shouldPlay;
 
-  var reelCtx = reelCanvasEl ? reelCanvasEl.getContext('2d') : null;
-  var runwayInView = true;
-
-  function renderLiveReel(now) {
-    // Velvet lerp on scroll progress for buttery MAVNA frame scrubbing!
-    smoothLocalP += (targetLocalP - smoothLocalP) * 0.14;
-
-    if (runwayInView && activeActIdx >= 0 && reelCtx && reelCanvasEl) {
-      var a = acts[activeActIdx];
-      var t = now * 0.001;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var rw = reelCanvasEl.clientWidth || 760;
-      var rh = reelCanvasEl.clientHeight || 475;
-      var pw = Math.round(rw * dpr);
-      var ph = Math.round(rh * dpr);
-      if (reelCanvasEl.width !== pw || reelCanvasEl.height !== ph) {
-        reelCanvasEl.width = pw;
-        reelCanvasEl.height = ph;
-      }
-
-      if (a.reelType === 'mavna') {
-        // Lerped smooth walkthrough frame + gentle crossfade to next frame for liquid 60fps flow!
-        var p = clamp01((smoothLocalP - 0.10) / 0.68);
-        var exact = (((p * 0.84 + ((t * 0.045) % 0.16)) % 1) * (a.frames.length - 1));
-        var i0 = Math.floor(exact);
-        var i1 = Math.min(a.frames.length - 1, i0 + 1);
-        var frac = exact - i0;
-        drawCover(reelCtx, getImg(a.frames[i0]), pw, ph, 1.02, 1);
-        if (frac > 0.02) drawCover(reelCtx, getImg(a.frames[i1]), pw, ph, 1.02, frac);
-      } else if (a.reelType === 'brandreel') {
-        // High-craft rhythmic brand showreel with ultra-fast optical crossfade
-        var exactB = (t * 4.8) % a.frames.length;
-        var b0 = Math.floor(exactB);
-        var b1 = (b0 + 1) % a.frames.length;
-        var bf = smoothstep(0.65, 1.0, exactB - b0);
-        drawCover(reelCtx, getImg(a.frames[b0]), pw, ph, 1.0 + (exactB - b0) * 0.03, 1);
-        if (bf > 0.01) drawCover(reelCtx, getImg(a.frames[b1]), pw, ph, 1.0, bf);
-      } else {
-        // Editorial Ken Burns slow zoom (1.00 -> 1.07) + silky 550ms cross-dissolve between 4K plates!
-        var dur = 2.6;
-        var pos = (t / dur) % a.frames.length;
-        var s0 = Math.floor(pos);
-        var s1 = (s0 + 1) % a.frames.length;
-        var local = pos - s0; // 0..1 inside this plate
-        var zoom0 = 1.0 + local * 0.065;
-        var blend = smoothstep(0.76, 1.0, local);
-        drawCover(reelCtx, getImg(a.frames[s0]), pw, ph, zoom0, 1);
-        if (blend > 0.005) {
-          drawCover(reelCtx, getImg(a.frames[s1]), pw, ph, 1.0 + (1 - blend) * 0.015, blend);
+    videos.forEach(function (v, i) {
+      var active = i === idx;
+      v.classList.toggle('is-active', active);
+      if (active) {
+        try { v.currentTime = 0; } catch (e) {}
+        if (isPlaying) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
         }
+      } else {
+        v.pause();
+        try { v.currentTime = 0; } catch (e) {}
       }
-    }
-    requestAnimationFrame(renderLiveReel);
+    });
+
+    applyChapterCopy(idx);
+    renderDock();
   }
-  requestAnimationFrame(renderLiveReel);
 
-  function updateMorphOnScroll() {
-    var vh = window.innerHeight || 900;
-    var vw = window.innerWidth || 1440;
-    var isMob = vw < 900;
-    var sy = window.scrollY || 0;
-    var docSpan = Math.max(1, document.documentElement.scrollHeight - vh);
-    barFill.style.setProperty('--p', clamp01(sy / docSpan).toFixed(4));
-
-    // Hero depth parallax on scroll out
-    var heroP = clamp01(sy / Math.max(1, vh * 0.78));
-    if (heroTopEl) {
-      heroTopEl.style.transform = 'translate3d(0,' + (-heroP * 44).toFixed(1) + 'px,0)';
-      heroTopEl.style.opacity = String(Math.max(0, 1 - heroP * 1.45).toFixed(3));
-    }
-    if (heroBotEl) {
-      heroBotEl.style.transform = 'translate3d(0,' + (heroP * 26).toFixed(1) + 'px,0)';
-      heroBotEl.style.opacity = String(Math.max(0, 1 - heroP * 1.6).toFixed(3));
-    }
-
-    if (!engine) return;
-
-    // Closing Transparent Jeddah Sky Window (#st-finale)
-    var finRect = finaleEl ? finaleEl.getBoundingClientRect() : null;
-    var inFinale = finRect && finRect.top < vh * 0.94 && finRect.bottom > vh * 0.06;
-    if (inFinale) {
-      runwayInView = false;
-      var enterP = smoothstep(vh * 0.94, vh * 0.14, finRect.top);
-      var leaveP = smoothstep(0, vh * 0.42, finRect.bottom);
-      var skyVis = Math.min(enterP, leaveP);
-      engine.setTransition(0, 0, 0, {
-        shiftX: 0,
-        rotY: 0,
-        scale: (isMob ? 0.92 : 0.95) + skyVis * 0.05,
-        fade: skyVis,
-        heroBg: skyVis
-      });
-      return;
-    }
-
-    if (!runwayEl) {
-      engine.setTransition(0, 0, 0, { shiftX: 0, fade: 1, scale: 1, heroBg: 1 });
-      return;
-    }
-
-    var rRect = runwayEl.getBoundingClientRect();
-    var span = Math.max(1, runwayEl.offsetHeight - vh);
-    var heroOutP = clamp01(sy / Math.max(1, vh * 0.92));
-    var runP = clamp01(-rRect.top / span);
-
-    // Phase 1: Jeddah Waterfront Hero -> Lifts off & swirls right into GIANT Center-Stage Act 0 Sculpture!
-    if (rRect.top > 0) {
-      playMode = false;
-      jumpAnim = null;
-      runwayInView = heroOutP > 0.55;
-      var jeddahAlpha = Math.pow(Math.max(0, 1 - heroOutP * 1.18), 1.35);
-      engine.setTransition(0, acts[0].shapeIdx, heroOutP, {
-        shiftX: 0,
-        rotY: heroOutP * 0.45,
-        scale: (isMob ? 0.96 : 1.0) + heroOutP * (isMob ? 0.0 : 0.18),
-        fade: 1.0,
-        explode: 0,
-        heroBg: jeddahAlpha
-      });
-      if (activeActIdx !== 0) {
-        activeActIdx = 0;
-        applyActContent(0);
+  if (dockEl) {
+    dockEl.addEventListener('click', function (ev) {
+      var tBtn = ev.target.closest('[data-dock-toggle]');
+      if (tBtn) {
+        isPlaying = !isPlaying;
+        var curV = videos[activeClipIdx];
+        if (curV) {
+          if (isPlaying) {
+            var p = curV.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            curV.pause();
+          }
+        }
         renderDock();
+        return;
       }
-      if (reelWrapEl) {
-        reelWrapEl.style.opacity = '0';
-        reelWrapEl.style.transform = 'translate(-50%, -48%) scale(0.84)';
-        reelWrapEl.style.filter = 'blur(12px)';
+      var jBtn = ev.target.closest('[data-clip-jump]');
+      if (jBtn) {
+        switchClip(parseInt(jBtn.getAttribute('data-clip-jump'), 10) || 0, true);
       }
-      if (actCopyEl) {
-        var cIn = smoothstep(0.45, 0.95, heroOutP);
-        actCopyEl.style.opacity = cIn.toFixed(3);
-        actCopyEl.style.transform = 'translate3d(0,' + ((1 - cIn) * 24).toFixed(1) + 'px,0)';
-      }
-      segEls.forEach(function (s) { s.style.setProperty('--v', '0'); });
-      return;
-    }
-
-    // Phase 3: Past runway -> Clean 0% opacity over solid #000 band
-    if (rRect.bottom < vh) {
-      playMode = false;
-      jumpAnim = null;
-      runwayInView = rRect.bottom > 100;
-      var exitFade = smoothstep(0, vh * 0.65, rRect.bottom);
-      var lastShape = acts[acts.length - 1].shapeIdx;
-      engine.setTransition(lastShape, lastShape, 0, {
-        shiftX: 0, rotY: 0.45, scale: isMob ? 0.96 : 1.18, fade: exitFade, explode: 0, heroBg: 0
-      });
-      segEls.forEach(function (s) { s.style.setProperty('--v', '1'); });
-      return;
-    }
-
-    // Phase 2: GIANT 3D EXPLODING DRONE SCULPTURES + BRIEF 2s 4K PROOF FLASH!
-    runwayInView = true;
-    if (!playMode && !jumpAnim) {
-      playProgress = runP;
-      applyShowcaseProgress(runP);
-    }
+    });
   }
 
-  var scrollRaf = 0;
-  var scrollVel = 0;
-  var lastScrollY = window.scrollY || 0;
-  function onScroll() {
-    var curY = window.scrollY || 0;
-    scrollVel = Math.max(-28, Math.min(28, (curY - lastScrollY) * 0.35));
-    lastScrollY = curY;
-    if (!scrollRaf) {
-      scrollRaf = requestAnimationFrame(function () {
-        scrollRaf = 0;
-        updateMorphOnScroll();
+  // Sync Stories progress bar smoothly with live 1080p video playback!
+  function syncVideoProgress() {
+    var curV = videos[activeClipIdx];
+    if (curV && curV.duration > 0) {
+      var frac = clamp01(curV.currentTime / curV.duration);
+      segEls.forEach(function (s, i) {
+        var v = i < activeClipIdx ? 1 : (i === activeClipIdx ? frac : 0);
+        s.style.setProperty('--v', v.toFixed(3));
       });
     }
+    requestAnimationFrame(syncVideoProgress);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  applyActContent(0);
+  requestAnimationFrame(syncVideoProgress);
+
+  // Autoplay cleanly when the 3D Commercial Stage enters viewport, pause when far offscreen!
+  applyChapterCopy(activeClipIdx);
   renderDock();
-  updateMorphOnScroll();
+  if (runwayEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      var curV = videos[activeClipIdx];
+      if (!curV) return;
+      if (vis && isPlaying) {
+        var p = curV.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (!vis) {
+        curV.pause();
+      }
+    }, { threshold: 0.25 }).observe(runwayEl);
+  } else {
+    switchClip(activeClipIdx, true);
+  }
 
   /* ------------------------------------------------------------------------
      3. VELVET-SMOOTH FULL-BLEED 4K CINEMA STRIPS (MAGNETIC FOCUS ON HOVER)
@@ -963,9 +577,6 @@
     observeReveals();
   }
 
-  /* ------------------------------------------------------------------------
-     4. INTERSECTION OBSERVER (.st-dia LIGHT SWEEPS · .st-reveal · .st-step)
-     ------------------------------------------------------------------------ */
   var revealObserver = null;
   function observeReveals() {
     if (!('IntersectionObserver' in window)) {
@@ -1012,7 +623,7 @@
   requestAnimationFrame(animateFilmstrips);
 
   /* ------------------------------------------------------------------------
-     5. FAQ ACCORDION + LANG SYNC
+     4. FAQ ACCORDION + LANG SYNC
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.st-faq-q').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1025,9 +636,8 @@
   });
 
   window.BJ_SYNC_STUDIO_LANG = function () {
-    applyActContent(Math.max(0, activeActIdx));
+    applyChapterCopy(activeClipIdx);
     renderDock();
     renderFilmstrips();
-    updateMorphOnScroll();
   };
 })();
