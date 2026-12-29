@@ -702,7 +702,7 @@
         var lbl = ar ? f.lblAr : f.lblEn;
         return (
           '<button type="button" class="st-strip-frame" data-open-project="' + f.pid + '" aria-label="' + lbl + '">' +
-            '<img src="' + asset(f.img) + '" alt="' + lbl + '" loading="lazy" decoding="async" />' +
+            '<img src="' + asset(f.img) + '" alt="' + lbl + '" loading="eager" decoding="async" />' +
             '<span class="st-strip-tag">' + lbl + '</span>' +
           '</button>'
         );
