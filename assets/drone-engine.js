@@ -975,46 +975,59 @@
     'uniform float uScale;',
     'uniform float uFade;',
     'uniform float uHeroMix;',
+    'uniform float uExplode;',
     'out vec3 vCol;',
     'out float vAlpha;',
     'void main() {',
     '  // Per-particle staggered morph timing for organic liquid transition!',
-    '  float delay = aSeed * 0.26;',
-    '  float t = clamp((uMorph - delay) / (1.0 - 0.26), 0.0, 1.0);',
+    '  float delay = aSeed * 0.24;',
+    '  float t = clamp((uMorph - delay) / (1.0 - 0.24), 0.0, 1.0);',
     '  float ease = t * t * (3.0 - 2.0 * t);',
     '  vec3 pos = mix(aPosA, aPosB, ease);',
-    '  // 3D Helical Vortex Burst mid-transition (Camera -> Perfume -> Package energy!)',
+    '  // REAL 3D ARCHITECTURAL / PRODUCT EXPLODED-VIEW SEPARATION (Camera -> Perfume -> Box flex!)',
+    '  float ex = uExplode * (1.0 - uHeroMix);',
+    '  if (ex > 0.001) {',
+    '    float topLift = smoothstep(0.14, 0.42, pos.y) * 0.46;',
+    '    float botDrop = smoothstep(-0.12, -0.34, pos.y) * 0.28;',
+    '    float frontOut = smoothstep(0.14, 0.44, pos.z) * 0.52;',
+    '    float sideOut = smoothstep(0.32, 0.85, abs(pos.x)) * sign(pos.x) * 0.34;',
+    '    pos.y += (topLift - botDrop) * ex;',
+    '    pos.z += frontOut * ex;',
+    '    pos.x += sideOut * ex;',
+    '  }',
+    '  // 3D Helical Vortex Burst mid-transition (28,000 drones swirling into next sculpture!)',
     '  float burst = sin(ease * 3.14159265);',
-    '  float swirl = burst * (2.6 + aSeed * 2.2);',
+    '  float swirl = burst * (2.9 + aSeed * 2.4);',
     '  float cs = cos(swirl);',
     '  float sn = sin(swirl);',
     '  pos.xz = mat2(cs, -sn, sn, cs) * pos.xz;',
-    '  pos.xy += vec2(cos(aSeed * 62.83 + uTime * 1.4), sin(aSeed * 41.2 - uTime * 1.2)) * burst * 0.28;',
-    '  pos.z += (aSeed - 0.5) * burst * 0.9;',
+    '  pos.xy += vec2(cos(aSeed * 62.83 + uTime * 1.6), sin(aSeed * 41.2 - uTime * 1.4)) * burst * 0.34;',
+    '  pos.z += (aSeed - 0.5) * burst * 1.05;',
     '  // Gentle living drone-hover breathing',
-    '  pos.y += sin(uTime * 1.25 + aSeed * 28.0) * (0.005 + 0.005 * (1.0 - uHeroMix));',
-    '  // Keep Hero Drone Word crisp & level over Jeddah skyline, full 3D orbit once morphing!',
-    '  float ry = mix(uRotY + uMouse.x * 0.22, uMouse.x * 0.06, uHeroMix);',
-    '  float rx = mix(0.10 + uMouse.y * 0.14, uMouse.y * 0.03, uHeroMix);',
+    '  pos.y += sin(uTime * 1.35 + aSeed * 28.0) * (0.005 + 0.006 * (1.0 - uHeroMix));',
+    '  // Keep Hero Drone Word crisp & level over Jeddah skyline, full 3D orbit for giant sculptures!',
+    '  float ry = mix(uRotY + uMouse.x * 0.28, uMouse.x * 0.06, uHeroMix);',
+    '  float rx = mix(0.14 + uMouse.y * 0.16, uMouse.y * 0.03, uHeroMix);',
     '  float cy = cos(ry), sy = sin(ry);',
     '  pos.xz = mat2(cy, -sy, sy, cy) * pos.xz;',
     '  float cx = cos(rx), sx = sin(rx);',
     '  pos.yz = mat2(cx, -sx, sx, cx) * pos.yz;',
     '  pos *= uScale;',
     '  pos.x += uShiftX;',
-    '  // Perspective Projection',
-    '  float camZ = 3.15;',
+    '  // Monumental Camera Presence for 3D Sculptures (fills 65-75% of screen!), crisp distance for Jeddah Hero!',
+    '  float camZ = mix(2.48, 3.14, uHeroMix);',
     '  float z = camZ - pos.z;',
-    '  float fov = 1.68;',
+    '  float fov = mix(1.94, 1.68, uHeroMix);',
     '  vec2 proj = (pos.xy * fov) / max(0.45, z);',
     '  proj.x /= max(0.5, uAspect);',
     '  gl_Position = vec4(proj, clamp((z - 0.5) / 8.0, -1.0, 1.0), 1.0);',
     '  float sz = mix(aSizeA, aSizeB, ease);',
-    '  float depthScale = clamp(2.8 / max(0.8, z), 0.55, 2.2);',
-    '  gl_PointSize = clamp((sz * depthScale * (1.0 + burst * 0.55)) * uDpr * 1.55, 1.2, 16.0);',
-    '  vCol = mix(aColA, aColB, ease);',
-    '  float twinkle = 0.84 + 0.16 * sin(uTime * 2.2 + aSeed * 90.0);',
-    '  vAlpha = clamp(twinkle * uFade * clamp(1.35 - z * 0.18, 0.25, 1.0), 0.0, 1.0);',
+    '  float depthScale = clamp(2.8 / max(0.75, z), 0.6, 2.35);',
+    '  float sizeBoost = mix(1.92, 1.58, uHeroMix);',
+    '  gl_PointSize = clamp((sz * depthScale * (1.0 + burst * 0.55 + ex * 0.18)) * uDpr * sizeBoost, 1.4, 20.0);',
+    '  vCol = mix(aColA, aColB, ease) * (1.0 + ex * 0.18);',
+    '  float twinkle = 0.86 + 0.14 * sin(uTime * 2.4 + aSeed * 90.0);',
+    '  vAlpha = clamp(twinkle * uFade * clamp(1.42 - z * 0.16, 0.35, 1.0), 0.0, 1.0);',
     '}'
   ].join('\n');
 
@@ -1028,9 +1041,9 @@
     '  vec2 uv = gl_PointCoord - 0.5;',
     '  float d = length(uv);',
     '  if (d > 0.5) discard;',
-    '  // Crisp glowing drone-light core + soft bokeh halo',
-    '  float core = smoothstep(0.5, 0.06, d);',
-    '  float hot = smoothstep(0.24, 0.0, d) * 0.45;',
+    '  // Razor-sharp glowing drone-light LED core + luminous bokeh halo',
+    '  float core = smoothstep(0.5, 0.05, d);',
+    '  float hot = smoothstep(0.26, 0.0, d) * 0.62;',
     '  vec3 col = vCol + vec3(hot);',
     '  fragColor = vec4(col * core * vAlpha, core * vAlpha);',
     '}'
@@ -1081,10 +1094,12 @@
       rotY: 0,
       scale: 1,
       fade: 1,
+      explode: 0,
       targetShiftX: 0,
       targetRotY: 0,
       targetScale: 1,
       targetFade: 1,
+      targetExplode: 0,
       mouseX: 0,
       mouseY: 0,
       tMouseX: 0,
@@ -1178,7 +1193,8 @@
       uRotY: gl.getUniformLocation(prog, 'uRotY'),
       uScale: gl.getUniformLocation(prog, 'uScale'),
       uFade: gl.getUniformLocation(prog, 'uFade'),
-      uHeroMix: gl.getUniformLocation(prog, 'uHeroMix')
+      uHeroMix: gl.getUniformLocation(prog, 'uHeroMix'),
+      uExplode: gl.getUniformLocation(prog, 'uExplode')
     };
 
     var vao = gl.createVertexArray();
@@ -1231,6 +1247,7 @@
       state.rotY += (state.targetRotY - state.rotY) * 0.09;
       state.scale += (state.targetScale - state.scale) * 0.09;
       state.fade += (state.targetFade - state.fade) * 0.1;
+      state.explode += (state.targetExplode - state.explode) * 0.1;
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -1245,13 +1262,14 @@
         gl.uniform1f(loc.uDpr, dpr);
         gl.uniform2f(loc.uMouse, state.mouseX, state.mouseY);
         gl.uniform1f(loc.uShiftX, state.shiftX);
-        // Gentle idle orbit when beyond hero skyline
-        var autoSpin = (!REDUCE && (state.idxA > 0 || state.idxB > 0)) ? Math.sin(elapsed * 0.35) * 0.24 : 0;
+        // Continuous sculptural showcase spin when viewing 3D Drone objects!
+        var autoSpin = (!REDUCE && (state.idxA > 0 || state.idxB > 0)) ? Math.sin(elapsed * 0.48) * 0.42 : 0;
         var heroMix = (state.idxA === 0 && state.idxB === 0) ? 1.0 : (state.idxA === 0 ? Math.max(0, 1.0 - state.morph * 2.2) : 0.0);
         gl.uniform1f(loc.uRotY, state.rotY + autoSpin);
         gl.uniform1f(loc.uScale, state.scale);
         gl.uniform1f(loc.uFade, state.fade);
         gl.uniform1f(loc.uHeroMix, heroMix);
+        gl.uniform1f(loc.uExplode, state.explode);
         gl.drawArrays(gl.POINTS, 0, COUNT);
       }
 
@@ -1269,6 +1287,7 @@
           if (opts.rotY !== undefined) state.targetRotY = opts.rotY;
           if (opts.scale !== undefined) state.targetScale = opts.scale;
           if (opts.fade !== undefined) state.targetFade = opts.fade;
+          if (opts.explode !== undefined) state.targetExplode = opts.explode;
           if (opts.heroBg !== undefined) jeddahBg.setAlpha(opts.heroBg);
         }
       }

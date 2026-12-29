@@ -320,12 +320,13 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 }
 
 /* --------------------------------------------------------------------------
-   2. CONTINUOUS SCROLL-CRYSTALLIZED 3-ACT TRANSFORMATION (#st-morph-runway)
-      Zero snap · Silky Ken Burns + Cross-Dissolve 4K <-> 3D Drone Vortex Morph
+   2. MONUMENTAL CENTER-STAGE 3D DRONE SHOWCASE (#st-morph-runway)
+      82% GIANT 3D EXPLODING DRONE SCULPTURES + 18% BRIEF 2s 4K PROOF FLASH!
+      Includes one-click "Play Full Morph" & Sculpture Selector Bar!
    -------------------------------------------------------------------------- */
 .st-morph-runway {
   position: relative;
-  height: 410vh;
+  height: 440vh;
 }
 
 .st-morph-sticky {
@@ -336,15 +337,15 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: calc(74px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 68px) clamp(28px, 4vh, 48px);
+  justify-content: space-between;
+  padding: calc(82px + env(safe-area-inset-top, 0px)) clamp(18px, 4.5vw, 56px) calc(22px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
 }
 
 .st-stories {
   position: absolute;
   top: calc(64px + env(safe-area-inset-top, 0px));
-  inset-inline: clamp(20px, 5vw, 68px);
+  inset-inline: clamp(18px, 4.5vw, 56px);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -353,7 +354,7 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 }
 
 @media (min-width: 780px) {
-  .st-stories { top: calc(72px + env(safe-area-inset-top, 0px)); }
+  .st-stories { top: calc(70px + env(safe-area-inset-top, 0px)); }
 }
 
 .st-story-seg {
@@ -378,69 +379,69 @@ html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 
 html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
+/* Full-Viewport Center Stage: Giant 3D Drone Sculpture OWNS the center; copy floats cleanly at top-start! */
 .st-morph-grid {
-  width: min(1320px, 100%);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: center;
   position: relative;
-  z-index: 10;
-}
-
-@media (min-width: 900px) {
-  .st-morph-grid {
-    grid-template-columns: 0.72fr 1.28fr;
-    gap: clamp(36px, 5vw, 76px);
-  }
-}
-
-/* Left Act Copy — Smooth Scroll-Linked Parallax & Blur Reveal */
-.st-act-copy {
+  width: min(1360px, 100%);
+  flex: 1;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.st-act-copy {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   text-align: start;
+  max-width: 480px;
+  pointer-events: auto;
   will-change: transform, opacity, filter;
 }
 
 .st-act-kicker {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--act-accent, #e8b84a);
 }
 
 .st-act-title {
   margin: 0;
-  font-size: clamp(28px, 3.7vw, 50px);
-  line-height: 1.07;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.08;
   font-weight: 500;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.03em;
   color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
 }
 
 .st-act-body {
   margin: 0;
-  font-size: clamp(14.5px, 1.18vw, 16.5px);
-  line-height: 1.68;
-  color: var(--st-muted);
-  max-width: 40ch;
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 44ch;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
 }
 
 .st-act-link {
-  margin-top: 8px;
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   align-self: flex-start;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  padding-bottom: 3px;
+  padding-bottom: 2px;
   transition: border-color 220ms ease, color 220ms ease, gap 220ms ease;
 }
 
@@ -450,24 +451,23 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   gap: 11px;
 }
 
-/* Continuously Scroll-Crystallized 4K Cinema Stage (driven directly by scroll math!) */
+/* Brief 2-Second 4K Proof Flash Aperture — Centered RIGHT OVER the 3D Drones at peak moment, then SHATTERS back! */
 .st-reel-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 84vw);
+  aspect-ratio: 16 / 9.6;
   border-radius: 16px;
   overflow: hidden;
   background: #050507;
   cursor: pointer;
   opacity: 0;
-  transform: scale(0.90);
+  transform: translate(-50%, -48%) scale(0.84);
   will-change: transform, opacity, filter;
-  box-shadow: 0 34px 96px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: box-shadow 360ms ease;
-}
-
-.st-reel-wrap:hover {
-  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.22);
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 8;
 }
 
 .st-reel-canvas {
@@ -476,15 +476,70 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   display: block;
 }
 
+/* One-Click "Play Full Morph" + Sculpture Selector Dock at Bottom Center */
+.st-morph-dock {
+  position: relative;
+  z-index: 16;
+  margin: auto auto 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(12, 12, 16, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.st-dock-play {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffffff;
+  color: #000000;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.st-dock-play:hover { transform: scale(1.03); }
+
+.st-dock-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.st-dock-btn:hover { color: #ffffff; }
+.st-dock-btn.is-active { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
 @media (max-width: 899px) {
-  .st-morph-runway { height: 350vh; }
-  .st-reel-wrap { aspect-ratio: 16 / 10.5; max-height: 37vh; }
-  .st-act-title { font-size: clamp(24px, 7vw, 34px); }
-  .st-act-body { font-size: 13.5px; }
+  .st-morph-runway { height: 360vh; }
+  .st-act-title { font-size: clamp(22px, 6.2vw, 30px); }
+  .st-act-body { font-size: 12.5px; }
+  .st-reel-wrap { width: 92vw; aspect-ratio: 16 / 10; }
+  .st-dock-btn { padding: 0 10px; font-size: 11px; height: 30px; }
+  .st-dock-play { padding: 0 12px; font-size: 11.5px; height: 30px; }
 }
 
 /* --------------------------------------------------------------------------
-   3. PURE #000000 EDITORIAL BAND (MAGNETIC 4K CINEMA STRIPS + ANIMATED STEPS)
+   3. PURE #000000 EDITORIAL BAND — TIGHT ZERO-DEAD-SPACE PACING!
    -------------------------------------------------------------------------- */
 .st-band {
   position: relative;
@@ -493,16 +548,16 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 }
 
 .st-sec {
-  padding: clamp(76px, 10.5vh, 136px) 0;
+  padding: clamp(44px, 6vh, 72px) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .st-sec-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   max-width: 680px;
-  margin-bottom: clamp(42px, 5.5vw, 72px);
+  margin-bottom: clamp(26px, 3.5vw, 42px);
 }
 
 .st-sec-kicker {
@@ -515,7 +570,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-sec-title {
   margin: 0;
-  font-size: clamp(30px, 4.3vw, 54px);
+  font-size: clamp(28px, 4vw, 48px);
   line-height: 1.07;
   font-weight: 500;
   letter-spacing: -0.032em;
@@ -524,8 +579,8 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-sec-sub {
   margin: 0;
-  font-size: clamp(14.5px, 1.2vw, 16.5px);
-  line-height: 1.65;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.6;
   color: var(--st-muted);
 }
 
@@ -533,7 +588,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-pack-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(76px, 10.5vh, 128px);
+  gap: clamp(42px, 5.5vh, 68px);
 }
 
 .st-pack-row {
@@ -739,15 +794,15 @@ html[data-lang="ar"] .st-step::before { transform-origin: right center; }
 .st-finale {
   position: relative;
   z-index: 4;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 88vh;
+  min-height: 88dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: center;
   justify-items: center;
   text-align: center;
-  padding: clamp(84px, 11vh, 128px) 20px clamp(44px, 6.5vh, 72px);
-  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.34) 18%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.86) 94%, #000000 100%);
+  padding: clamp(56px, 8vh, 88px) 20px clamp(36px, 5vh, 56px);
+  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.30) 16%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.86) 94%, #000000 100%);
 }
 
 .st-finale-head {
@@ -759,7 +814,7 @@ html[data-lang="ar"] .st-step::before { transform-origin: right center; }
 }
 
 .st-finale-sky {
-  min-height: clamp(220px, 36vh, 380px);
+  min-height: clamp(190px, 32vh, 320px);
   width: 100%;
   pointer-events: none;
 }
@@ -801,7 +856,7 @@ html[data-lang="ar"] .st-step::before { transform-origin: right center; }
   position: relative;
   z-index: 12;
   background: #000000;
-  padding: clamp(56px, 8vh, 96px) 0 0;
+  padding: clamp(36px, 5vh, 56px) 0 0;
 }
 
 .st-faq-list {
