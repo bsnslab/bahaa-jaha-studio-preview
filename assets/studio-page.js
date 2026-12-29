@@ -23,7 +23,8 @@
   }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function smoothstep(a, b, x) {
-    var t = clamp01((x - a) / Math.max(0.0001, b - a));
+    if (Math.abs(b - a) < 0.0001) return x >= b ? 1 : 0;
+    var t = clamp01((x - a) / (b - a));
     return t * t * (3 - 2 * t);
   }
 

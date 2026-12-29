@@ -443,6 +443,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-act-link {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 7px;
   font-size: 13.5px;
