@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BAHAA JAHA — ULTRA-CALM APPLE-KEYNOTE DRONE-LIGHT ARCHITECTURE (v2026_tbp44)
-   Zero clutter. Zero muddy overlays. Pure #000000 breathing room & 4K clarity.
+   BAHAA JAHA — 9.5+ APPLE-KEYNOTE DRONE-LIGHT & CINEMA MOTION (v2026_tbp46)
+   Pure #000000 restraint · Continuous scroll crystallization · Magnetic focus
    Used by: /studio/ (All) · /developers/ (Space) · /brands/ (Identity) · /partners/ (AI)
    ========================================================================== */
 .is-drone-page {
@@ -8,14 +8,37 @@
   color: #ffffff;
   --st-bg: #000000;
   --st-ink: #ffffff;
-  --st-muted: rgba(255, 255, 255, 0.58);
+  --st-muted: rgba(255, 255, 255, 0.62);
   --st-dim: rgba(255, 255, 255, 0.36);
-  --st-line: rgba(255, 255, 255, 0.10);
+  --st-line: rgba(255, 255, 255, 0.11);
   --st-accent: #e8b84a;
 }
 
 .is-drone-page[data-st-theme="brand"] { --st-accent: #ff4f1a; }
 .is-drone-page[data-st-theme="ai"] { --st-accent: #00e1b3; }
+
+/* Ultra-quiet 2px Scroll Progress Hairline at Very Top Edge */
+.st-scroll-bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 70;
+  pointer-events: none;
+  background: transparent;
+}
+
+.st-scroll-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), var(--st-accent));
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  will-change: transform;
+}
+
+html[data-lang="ar"] .st-scroll-bar i { transform-origin: right center; }
 
 /* Fixed Full-Viewport Jeddah Corniche Waterfront & Red Sea Reflection */
 .st-jeddah-canvas {
@@ -47,7 +70,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   0. ULTRA-MINIMAL FLOATING HEADER (LOGO · QUIET PILLS · LANG ONLY)
+   0. ULTRA-MINIMAL FLOATING HEADER
    -------------------------------------------------------------------------- */
 .st-top {
   position: fixed;
@@ -59,15 +82,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .st-top-logo {
   display: inline-flex;
   align-items: center;
+  transition: opacity 200ms ease;
 }
+
+.st-top-logo:hover { opacity: 0.82; }
 
 .st-top-logo img {
   height: 19px;
@@ -83,8 +109,8 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 @media (min-width: 780px) {
@@ -97,10 +123,10 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(255, 255, 255, 0.58);
   display: inline-flex;
   align-items: center;
-  transition: background 200ms ease, color 200ms ease;
+  transition: background 220ms ease, color 220ms ease;
 }
 
 .st-top-pill:hover { color: #ffffff; }
@@ -143,7 +169,7 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(10, 10, 14, 0.72);
   display: inline-flex;
@@ -156,17 +182,17 @@
   border-color: #ffffff;
 }
 
-/* Signature Soft White Light-Sweep Heading Reveal */
+/* Signature Soft Silver-to-White Light-Sweep Heading Reveal */
 .st-dia {
   display: inline-block;
-  background: linear-gradient(96deg, #ffffff 0%, #ffffff 42%, #b8d8ff 58%, rgba(255, 255, 255, 0.2) 82%, rgba(255, 255, 255, 0.16) 100%);
+  background: linear-gradient(96deg, #ffffff 0%, #ffffff 42%, #cbe2ff 56%, rgba(255, 255, 255, 0.22) 80%, rgba(255, 255, 255, 0.14) 100%);
   background-size: 260% 100%;
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transition: background-position 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
-  opacity: 0.45;
+  transition: background-position 1.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+  opacity: 0.4;
 }
 
 .st-dia.is-lit {
@@ -174,8 +200,20 @@
   opacity: 1;
 }
 
+/* Scroll-choreographed Cinematic Entrance */
+.st-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-reveal.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* --------------------------------------------------------------------------
-   1. JEDDAH WATERFRONT HERO (PURE CALM · 2 LINES TOP · 1 CTA BOTTOM)
+   1. JEDDAH WATERFRONT HERO (PARALLAX DEPTH ON SCROLL)
    -------------------------------------------------------------------------- */
 .st-hero {
   position: relative;
@@ -193,26 +231,34 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  max-width: 720px;
+  gap: 12px;
+  max-width: 760px;
+  will-change: transform, opacity;
 }
 
 .st-hero-h1 {
   margin: 0;
-  font-size: clamp(32px, 4.6vw, 58px);
-  line-height: 1.08;
+  font-size: clamp(32px, 4.7vw, 60px);
+  line-height: 1.07;
   font-weight: 500;
   letter-spacing: -0.032em;
   color: #ffffff;
   text-wrap: balance;
+  animation: stHeroRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .st-hero-sub {
   margin: 0;
   font-size: clamp(14.5px, 1.3vw, 17.5px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.58);
-  max-width: 44ch;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 48ch;
+  animation: stHeroRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@keyframes stHeroRise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
 }
 
 .st-hero-bottom {
@@ -221,6 +267,8 @@
   align-items: center;
   gap: 14px;
   margin-top: auto;
+  will-change: transform, opacity;
+  animation: stHeroRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 
 .st-cta-white {
@@ -229,38 +277,55 @@
   justify-content: center;
   gap: 8px;
   height: 46px;
-  padding: 0 26px;
+  padding: 0 28px;
   border-radius: 999px;
   background: #ffffff;
   color: #000000;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-  transition: transform 220ms ease, opacity 180ms ease;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
 
-.st-cta-white:hover { transform: translateY(-2px); opacity: 0.94; }
+.st-cta-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 48px rgba(255, 255, 255, 0.16);
+}
 
 .st-cta-dim {
   font-weight: 500;
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(0, 0, 0, 0.50);
 }
 
 .st-scroll-hint {
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.st-scroll-hint::after {
+  content: '↓';
+  display: inline-block;
+  animation: stFloatArrow 2.2s ease-in-out infinite;
+}
+
+@keyframes stFloatArrow {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(4px); opacity: 0.95; }
 }
 
 /* --------------------------------------------------------------------------
-   2. CLEAN 3-ACT SCROLL TRANSFORMATION (#st-morph-runway)
-      ZERO PROMPT BOX · ZERO HUD CHROME · ZERO OVERLAP BETWEEN 4K & DRONES!
+   2. CONTINUOUS SCROLL-CRYSTALLIZED 3-ACT TRANSFORMATION (#st-morph-runway)
+      Zero snap · Silky Ken Burns + Cross-Dissolve 4K <-> 3D Drone Vortex Morph
    -------------------------------------------------------------------------- */
 .st-morph-runway {
   position: relative;
-  height: 360vh;
+  height: 410vh;
 }
 
 .st-morph-sticky {
@@ -294,7 +359,7 @@
 .st-story-seg {
   height: 2px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
   border: 0;
   padding: 0;
@@ -308,7 +373,7 @@
   background: #ffffff;
   transform-origin: left center;
   transform: scaleX(var(--v, 0));
-  transition: transform 80ms linear;
+  will-change: transform;
 }
 
 html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
@@ -331,11 +396,13 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   }
 }
 
+/* Left Act Copy — Smooth Scroll-Linked Parallax & Blur Reveal */
 .st-act-copy {
   display: flex;
   flex-direction: column;
   gap: 14px;
   text-align: start;
+  will-change: transform, opacity, filter;
 }
 
 .st-act-kicker {
@@ -348,8 +415,8 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-act-title {
   margin: 0;
-  font-size: clamp(28px, 3.6vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(28px, 3.7vw, 50px);
+  line-height: 1.07;
   font-weight: 500;
   letter-spacing: -0.032em;
   color: #ffffff;
@@ -358,31 +425,32 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-act-body {
   margin: 0;
   font-size: clamp(14.5px, 1.18vw, 16.5px);
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--st-muted);
-  max-width: 38ch;
+  max-width: 40ch;
 }
 
 .st-act-link {
-  margin-top: 6px;
+  margin-top: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   align-self: flex-start;
   font-size: 13.5px;
   font-weight: 500;
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   padding-bottom: 3px;
-  transition: border-color 180ms ease, color 180ms ease;
+  transition: border-color 220ms ease, color 220ms ease, gap 220ms ease;
 }
 
 .st-act-link:hover {
   color: var(--act-accent, #ffffff);
   border-color: var(--act-accent, #ffffff);
+  gap: 11px;
 }
 
-/* Crisp 4K Cinema Frame — ZERO HUD overlays, ZERO muddy dots, cleanly alternates with 3D Drone Vortex! */
+/* Continuously Scroll-Crystallized 4K Cinema Stage (driven directly by scroll math!) */
 .st-reel-wrap {
   position: relative;
   width: 100%;
@@ -392,16 +460,14 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   background: #050507;
   cursor: pointer;
   opacity: 0;
-  transform: scale(0.95);
-  filter: blur(8px);
-  transition: opacity 420ms ease, transform 560ms cubic-bezier(0.22, 1, 0.36, 1), filter 460ms ease;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  transform: scale(0.90);
+  will-change: transform, opacity, filter;
+  box-shadow: 0 34px 96px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 360ms ease;
 }
 
-.st-reel-wrap.is-live {
-  opacity: 1;
-  transform: scale(1);
-  filter: blur(0);
+.st-reel-wrap:hover {
+  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
 .st-reel-canvas {
@@ -411,14 +477,14 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 }
 
 @media (max-width: 899px) {
-  .st-morph-runway { height: 320vh; }
-  .st-reel-wrap { aspect-ratio: 16 / 10.5; max-height: 36vh; }
+  .st-morph-runway { height: 350vh; }
+  .st-reel-wrap { aspect-ratio: 16 / 10.5; max-height: 37vh; }
   .st-act-title { font-size: clamp(24px, 7vw, 34px); }
   .st-act-body { font-size: 13.5px; }
 }
 
 /* --------------------------------------------------------------------------
-   3. PURE #000000 EDITORIAL BAND (CRISP 4K CINEMA STRIPS + 3 CLEAN STEPS)
+   3. PURE #000000 EDITORIAL BAND (MAGNETIC 4K CINEMA STRIPS + ANIMATED STEPS)
    -------------------------------------------------------------------------- */
 .st-band {
   position: relative;
@@ -427,7 +493,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 }
 
 .st-sec {
-  padding: clamp(72px, 10vh, 132px) 0;
+  padding: clamp(76px, 10.5vh, 136px) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -435,8 +501,8 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 660px;
-  margin-bottom: clamp(40px, 5.5vw, 68px);
+  max-width: 680px;
+  margin-bottom: clamp(42px, 5.5vw, 72px);
 }
 
 .st-sec-kicker {
@@ -449,8 +515,8 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 
 .st-sec-title {
   margin: 0;
-  font-size: clamp(30px, 4.2vw, 52px);
-  line-height: 1.08;
+  font-size: clamp(30px, 4.3vw, 54px);
+  line-height: 1.07;
   font-weight: 500;
   letter-spacing: -0.032em;
   color: #ffffff;
@@ -463,11 +529,11 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   color: var(--st-muted);
 }
 
-/* Velvet-Smooth Full-Bleed 4K Cinema Strips (100% CRISP PHOTOS, ZERO MUD!) */
+/* Velvet-Smooth Full-Bleed 4K Cinema Strips with Magnetic Focus Hover */
 .st-pack-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(72px, 10vh, 120px);
+  gap: clamp(76px, 10.5vh, 128px);
 }
 
 .st-pack-row {
@@ -487,7 +553,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-row-title-wrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .st-row-name {
@@ -510,13 +576,14 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
 .st-row-go:hover {
   background: #ffffff;
   color: #000000;
   border-color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .st-strip-outer {
@@ -533,12 +600,12 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   gap: 16px;
   width: max-content;
   will-change: transform;
-  padding: 4px 0;
+  padding: 10px 0;
 }
 
 .st-strip-frame {
   position: relative;
-  height: clamp(210px, 26vw, 310px);
+  height: clamp(210px, 26vw, 316px);
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
@@ -547,6 +614,20 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   cursor: pointer;
   border: 0;
   padding: 0;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, box-shadow 380ms ease;
+}
+
+/* Magnetic Gallery Focus: hovering any frame elevates it & gently softens siblings! */
+@media (hover: hover) {
+  .st-strip-track:hover .st-strip-frame {
+    opacity: 0.52;
+  }
+  .st-strip-track .st-strip-frame:hover {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.24);
+    z-index: 4;
+  }
 }
 
 .st-strip-frame img {
@@ -554,10 +635,10 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.st-strip-frame:hover img { transform: scale(1.045); }
+.st-strip-frame:hover img { transform: scale(1.05); }
 
 .st-strip-tag {
   position: absolute;
@@ -565,41 +646,70 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   inset-inline-start: 12px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.76);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 12px;
   font-weight: 500;
   color: #ffffff;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 220ms ease, transform 220ms ease;
+  transform: translateY(6px);
+  transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .st-strip-frame:hover .st-strip-tag { opacity: 1; transform: translateY(0); }
 
 /* --------------------------------------------------------------------------
-   4. PURE MINIMAL 3-STEP PROCESS (ZERO FAKE TERMINALS, ZERO HEAVY BOXES)
+   4. STAGGERED SELF-DRAWING HAIRLINE 3-STEP PROCESS
    -------------------------------------------------------------------------- */
 .st-steps {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 34px;
 }
 
 @media (min-width: 820px) {
   .st-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px;
+    gap: 52px;
   }
 }
 
 .st-step {
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  padding-top: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 720ms ease, transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+
+.st-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--st-accent), rgba(255, 255, 255, 0.14));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 160ms);
+}
+
+html[data-lang="ar"] .st-step::before { transform-origin: right center; }
+
+.st-step.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.st-step.is-in::before {
+  transform: scaleX(1);
 }
 
 .st-step-n {
@@ -619,12 +729,12 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-step-d {
   margin: 0;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--st-muted);
 }
 
 /* --------------------------------------------------------------------------
-   5. TRANSPARENT JEDDAH SKY WINDOW FINALE (SIGNATURE RE-EMERGENCE!)
+   5. TRANSPARENT JEDDAH SKY WINDOW FINALE (MOVIE-POSTER CLIMAX)
    -------------------------------------------------------------------------- */
 .st-finale {
   position: relative;
@@ -637,7 +747,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   justify-items: center;
   text-align: center;
   padding: clamp(84px, 11vh, 128px) 20px clamp(44px, 6.5vh, 72px);
-  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.36) 18%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.86) 94%, #000000 100%);
+  background: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.34) 18%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.86) 94%, #000000 100%);
 }
 
 .st-finale-head {
@@ -645,7 +755,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  max-width: 680px;
+  max-width: 720px;
 }
 
 .st-finale-sky {
@@ -675,12 +785,13 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
   color: #ffffff;
   font-size: 14px;
   font-weight: 500;
-  transition: background 200ms ease, border-color 200ms ease;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
 .st-cta-ghost:hover {
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.48);
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
@@ -723,7 +834,7 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-faq-plus {
   font-size: 18px;
   color: var(--st-muted);
-  transition: transform 240ms ease;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
   flex-shrink: 0;
 }
 
@@ -735,9 +846,9 @@ html[data-lang="ar"] .st-story-seg i { transform-origin: right center; }
 .st-faq-a {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1), padding 320ms ease;
+  transition: max-height 340ms cubic-bezier(0.22, 1, 0.36, 1), padding 340ms ease;
   font-size: 14.5px;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--st-muted);
 }
 

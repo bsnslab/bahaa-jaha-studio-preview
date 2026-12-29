@@ -1,9 +1,9 @@
 /* ==========================================================================
-   BAHAA JAHA — ULTRA-CALM KINETIC DRONE-LIGHT CONTROLLER (v2026_tbp44)
-   - Clean Jeddah Corniche Hero + Transparent Jeddah Sky Window Finale
-   - Clean alternating 4K Live Cinema <-> 3D Drone-Light Vortex Morph (ZERO overlap!)
-   - Velvet-smooth full-bleed 4K Cinema Strips (clicking any frame opens full Case Study!)
-   - Zero fake prompt boxes, zero blurry dot-mosaics, zero floating-pill collisions!
+   BAHAA JAHA — 9.5+ CONTINUOUS CINEMA MOTION CONTROLLER (v2026_tbp46)
+   - Continuous Scroll Crystallization (3D Drone Vortex <-> Crisp 4K Cinema)
+   - Smooth Ken Burns Drift + Optical Cross-Dissolve between 4K plates
+   - Lerped Velvet Frame Scrubbing on MAVNA 4K Walkthrough
+   - Hero Depth Parallax + Self-Drawing Hairline Steps + Top Scroll Hairline
    ========================================================================== */
 (function () {
   'use strict';
@@ -20,10 +20,22 @@
     return (html.getAttribute('data-lang') || 'en') === 'ar';
   }
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function smoothstep(a, b, x) {
+    var t = clamp01((x - a) / Math.max(0.0001, b - a));
+    return t * t * (3 - 2 * t);
+  }
+
+  // Inject ultra-quiet 2px scroll progress hairline at very top edge
+  var barWrap = document.createElement('div');
+  barWrap.className = 'st-scroll-bar';
+  barWrap.setAttribute('aria-hidden', 'true');
+  var barFill = document.createElement('i');
+  barWrap.appendChild(barFill);
+  document.body.appendChild(barWrap);
 
   function buildMavnaFrames() {
     var out = [];
-    for (var i = 0; i < 300; i += 6) {
+    for (var i = 0; i < 300; i += 5) {
       var s = String(i);
       while (s.length < 3) s = '0' + s;
       out.push('assets/mavna-walk/w_' + s + '.webp');
@@ -53,14 +65,14 @@
           shapeIdx: 1,
           accent: '#e8b84a',
           kickerEn: '01 · SPACE',
-          kickerAr: '01 · المكان',
-          titleEn: 'Architecture that sells off-plan.',
-          titleAr: 'عمارة ترفع قيمة المشروع قبل الحفر.',
-          bodyEn: 'Villas, modern facades, Saudi interiors, 4K walkthroughs, and a printed 3D scale model.',
-          bodyAr: 'فلل، واجهات عصرية، تصميم داخلي ومجالس، جولات 4K ومجسّم 3D مطبوع لمشروعك.',
+          kickerAr: '01 · المكان والعمارة',
+          titleEn: 'Buildings that sell before excavation.',
+          titleAr: 'عمارة ترفع قيمة المتر قبل تحفر الأرض.',
+          bodyEn: 'Private villas, limestone facades, Saudi interiors, 4K walkthroughs, and a printed 3D model you hold before pouring concrete.',
+          bodyAr: 'فلل خاصة، واجهات حجرية وإضاءة ليلية، مجالس سعودية معاصرة، جولة 4K ومجسّم 3D تمسكه بيدك قبل تصب الخرسانة.',
           href: '../developers/',
-          linkEn: 'Explore Space →',
-          linkAr: 'استعرض مسار المكان ←',
+          linkEn: 'Explore Space Track →',
+          linkAr: 'ادخل مسار المكان ←',
           reelType: 'mavna',
           frames: MAVNA_FRAMES,
           projectId: 'arch-athar'
@@ -69,14 +81,14 @@
           shapeIdx: 2,
           accent: '#ff4f1a',
           kickerEn: '02 · IDENTITY',
-          kickerAr: '02 · الهوية',
-          titleEn: 'Identities that command premium.',
-          titleAr: 'هويات جريئة تبرّر سعرك من أول لمسة.',
-          bodyEn: 'Custom wordmarks, bespoke typography, 3D mascots, and tactile print editions.',
-          bodyAr: 'شعارات مرسومة بدقة، خطوط مخصصة، شخصيات 3D، وتغليف ومطبوعات فاخرة.',
+          kickerAr: '02 · الهوية البصرية',
+          titleEn: 'Identities that justify your price.',
+          titleAr: 'هويات تبرّر سعرك قبل تتكلم.',
+          bodyEn: 'Custom-drawn marks, bespoke Arabic & Latin type, 3D mascots, and tactile print editions built so clients never negotiate your value.',
+          bodyAr: 'شعارات مرسومة هندسياً، خطوط عربية وإنجليزية خاصة، شخصيات 3D، ومطبوعات وتغليف تقنع عميلك بقيمتك من أول لمسة.',
           href: '../brands/',
-          linkEn: 'Explore Identity →',
-          linkAr: 'استعرض مسار الهوية ←',
+          linkEn: 'Explore Identity Track →',
+          linkAr: 'ادخل مسار الهوية ←',
           reelType: 'brandreel',
           frames: BRAND_FRAMES,
           projectId: 'brand-forma'
@@ -86,15 +98,15 @@
           accent: '#00e1b3',
           kickerEn: '03 · AI SYSTEMS',
           kickerAr: '03 · الأنظمة الذكية',
-          titleEn: 'Systems built 3× faster.',
-          titleAr: 'أنظمة ذكية تختصر الشهور لأيام.',
-          bodyEn: 'Interactive websites and custom AI workflows tailored around your real business.',
-          bodyAr: 'مواقع تفاعلية ووكلاء ذكاء صناعي مبنيون خصيصاً لتسريع المبيعات والإنتاج.',
+          titleEn: 'Weeks of work. Shipped in days.',
+          titleAr: 'شغل شهور. يُسلّم في أيام.',
+          bodyEn: 'Interactive WebGL websites and custom AI production pipelines engineered around your team — turning slow agency cycles into instant momentum.',
+          bodyAr: 'مواقع WebGL تفاعلية وأنظمة وكلاء ذكاء صناعي مبنية على أدواتك الحالية — تختصر بطء الوكالات التقليدية وتسرّع إغلاق صفقاتك.',
           href: '../partners/',
           linkEn: 'Explore AI Systems →',
-          linkAr: 'استعرض الأنظمة الذكية ←',
+          linkAr: 'ادخل مسار الأنظمة الذكية ←',
           reelType: 'sequence',
-          frames: ['assets/works/p10-relay-sys/cover.webp', 'assets/works/p10-relay-sys/g_03.webp', 'assets/works/p09-makeodd/g_27.webp', 'assets/works/p10-relay-sys/g_06.webp', 'assets/works/p09-makeodd/cover.webp'],
+          frames: ['assets/works/p10-relay-sys/cover.webp', 'assets/works/p09-makeodd/g_27.webp', 'assets/works/p10-relay-sys/g_03.webp', 'assets/works/p10-relay-sys/g_06.webp', 'assets/works/p09-makeodd/cover.webp'],
           projectId: 'sys-relay'
         }
       ],
@@ -103,8 +115,8 @@
           color: '#e8b84a',
           nameEn: '01 · Space & Architecture',
           nameAr: '01 · المكان والعمارة',
-          subEn: 'ATHAR · NASEEM · RIWAQ · MADAR',
-          subAr: 'فيلا أثر · فيلا نسيم · رواق · مقر مدار',
+          subEn: 'Villas, modern facades & Saudi interiors crafted to command top value.',
+          subAr: 'فلل خاصة، واجهات عصرية، ومجالس سعودية ترفع قيمة العقار.',
           href: '../developers/',
           linkEn: 'Open Space Page →',
           linkAr: 'صفحة العمارة ←',
@@ -123,15 +135,15 @@
           color: '#ff4f1a',
           nameEn: '02 · Brand Identity & Print',
           nameAr: '02 · الهوية البصرية والتغليف',
-          subEn: 'FORMA · MAVNA · PHVSE · RELAY',
-          subAr: 'فورما · مافنا · فيز · ريلاي',
+          subEn: 'Approved brand worlds — zero stock templates, pure tactile craft.',
+          subAr: 'هويات بصرية معتمدة بصفر قوالب جاهزة وبحضور مطبوع يفرض نفسه.',
           href: '../brands/',
           linkEn: 'Open Identity Page →',
           linkAr: 'صفحة الهويات ←',
           speed: -16,
           frames: [
             { img: 'assets/works/p04-forma/cover.webp', pid: 'brand-forma', lblEn: 'FORMA STUDIO', lblAr: 'استوديو فورما' },
-            { img: 'assets/works/p04-forma/g_13.webp', pid: 'brand-forma', lblEn: 'FORMA Identity System', lblAr: 'نظام فورما' },
+            { img: 'assets/works/p04-forma/g_13.webp', pid: 'brand-forma', lblEn: 'FORMA System', lblAr: 'نظام فورما' },
             { img: 'assets/works/p01-mavna/cover.webp', pid: 'brand-mavna', lblEn: 'MAVNA STUDIO', lblAr: 'مافنا ستوديو' },
             { img: 'assets/works/p01-mavna/g_01.webp', pid: 'brand-mavna', lblEn: 'MAVNA Handover Box', lblAr: 'صندوق مافنا' },
             { img: 'assets/works/p02-phvse/cover.webp', pid: 'brand-phvse', lblEn: 'PHVSE Stage World', lblAr: 'هوية فيز' },
@@ -143,8 +155,8 @@
           color: '#00e1b3',
           nameEn: '03 · AI & Digital Systems',
           nameAr: '03 · الأنظمة الذكية ووكلاء AI',
-          subEn: 'RELAY Production OS · MAKE+ODD Native Studio',
-          subAr: 'نظام ريلاي الذكي · منصّة ميك أود',
+          subEn: 'Native Arabic platforms & AI workflows running real daily operations.',
+          subAr: 'منصّات عربية ووكلاء ذكاء صناعي تعمل فعلياً لتسريع الإنتاج والمبيعات.',
           href: '../partners/',
           linkEn: 'Open AI Systems Page →',
           linkAr: 'صفحة الأنظمة الذكية ←',
@@ -169,12 +181,12 @@
         {
           shapeIdx: 1,
           accent: '#e8b84a',
-          kickerEn: '01 · PRIVATE VILLAS',
-          kickerAr: '01 · الفلل الخاصة',
+          kickerEn: '01 · COURTYARD VILLAS',
+          kickerAr: '01 · فلل الفناء الخاصة',
           titleEn: 'Privacy outside. Sunlight within.',
           titleAr: 'خصوصية من الشارع. وضوء في قلب البيت.',
-          bodyEn: 'Limestone courtyards, bronze screens, and double-height Saudi majlis spaces walked through in 4K.',
-          bodyAr: 'أفنية ترافرتينية ومشربيات برونزية ومجالس مرتفعة تستعرضها بجولة 4K قبل الحفر.',
+          bodyEn: 'Warm travertine massing, recessed thresholds, and a double-height majlis walked through in 4K before excavation begins.',
+          bodyAr: 'ترافرتين دافئ، مدخل غائر، ومجلس مزدوج الارتفاع تمشي بداخله بدقة 4K قبل تبدأ أعمال الحفر.',
           href: '../book/?track=arch',
           linkEn: 'Book Villa Call →',
           linkAr: 'احجز استشارة فيلتك ←',
@@ -185,12 +197,12 @@
         {
           shapeIdx: 2,
           accent: '#d4a36a',
-          kickerEn: '02 · CONTEMPORARY FACADES',
-          kickerAr: '02 · الواجهات الحجازية المعاصرة',
-          titleEn: 'Living roshan craft for Jeddah.',
+          kickerEn: '02 · CONTEMPORARY HIJAZI',
+          kickerAr: '02 · واجهات حجازية معاصرة',
+          titleEn: 'Living roshan craft built for Jeddah.',
           titleAr: 'رواشين ساج متحركة بروح جدة.',
-          bodyEn: 'Folding teak louvers, pale limestone proportions, and shaded balconies engineered for coastal sun.',
-          bodyAr: 'درفات ساج قابلة للطي وحجر جيري فاتح وشرفات مظلّلة مصمّمة لشمس الساحل.',
+          bodyEn: 'Pale limestone proportions paired with folding teak louvers and shaded balconies tuned to coastal sun and privacy.',
+          bodyAr: 'حجر جيري فاتح مع درفات ساج قابلة للطي وشرفات مظلّلة مصمّمة لشمس الساحل والخصوصية السعودية.',
           href: '../book/?track=arch',
           linkEn: 'Discuss Your Facade →',
           linkAr: 'ناقش واجهة مشروعك ←',
@@ -201,12 +213,12 @@
         {
           shapeIdx: 3,
           accent: '#5eb3ff',
-          kickerEn: '03 · NIGHT LIGHTING & LANDMARKS',
+          kickerEn: '03 · BLUE-HOUR LANDMARKS',
           kickerAr: '03 · الإضاءة الليلية ومقرات الأعمال',
-          titleEn: 'A lantern that reads from afar.',
+          titleEn: 'A lantern whose rhythm reads from afar.',
           titleAr: 'فانوس معماري يُقرأ إيقاعه من بعيد.',
-          bodyEn: 'Calibrated 2700K architectural grazing, executive interiors, and printed 3D scale models.',
-          bodyAr: 'إضاءة معمارية 2700K، مكاتب تنفيذية، ومجسّم 3D مطبوع لمشروعك.',
+          bodyEn: 'Calibrated 2700K evening grazing, stone-and-walnut executive lobbies, and a printed 3D scale model ready for investors.',
+          bodyAr: 'إضاءة معمارية مسائية 2700K، مكاتب تنفيذية، ومجسّم 3D مطبوع جاهز لعرضه على المستثمرين والمشترين.',
           href: '../book/?track=arch',
           linkEn: 'Book Developer Call →',
           linkAr: 'احجز مكالمة مطورين ←',
@@ -220,8 +232,8 @@
           color: '#e8b84a',
           nameEn: 'Private Villas & Interiors',
           nameAr: 'الفلل الخاصة والتصميم الداخلي',
-          subEn: 'ATHAR · NASEEM — Tap any frame to open the full 4K case study',
-          subAr: 'فيلا أثر · فيلا نسيم — اضغط على أي لقطة لفتح الملف الكامل',
+          subEn: 'Exterior architecture, night lighting & interior majlis speaking one language.',
+          subAr: 'تكامل الواجهة والإضاءة الليلية والمجلس الداخلي بلغة معمارية واحدة.',
           href: '../book/?track=arch',
           linkEn: 'Book Free Call →',
           linkAr: 'احجز استشارة ←',
@@ -238,9 +250,9 @@
         {
           color: '#5eb3ff',
           nameEn: 'Facades, Apartments & Landmarks',
-          nameAr: 'الواجهات ومقرات الأعمال',
-          subEn: 'RIWAQ · MADAR · MAVNA Project Identity',
-          subAr: 'مشروع رواق · مقر مدار · وهوية مافنا',
+          nameAr: 'الواجهات والعمائر ومقرات الأعمال',
+          subEn: 'Designed to elevate price per square meter and close off-plan buyers faster.',
+          subAr: 'مصمّمة لرفع سعر المتر وتقفيل مبيعات الوحدات على الخارطة بشكل أسرع.',
           href: '../studio/',
           linkEn: 'All Services →',
           linkAr: 'كل الخدمات ←',
@@ -250,7 +262,7 @@
             { img: 'assets/works/p07-riwaq/g_02.webp', pid: 'arch-riwaq', lblEn: 'RIWAQ Lobby', lblAr: 'ردهة رواق' },
             { img: 'assets/works/p08-madar/cover.webp', pid: 'arch-madar', lblEn: 'MADAR Dusk', lblAr: 'مقر مدار' },
             { img: 'assets/works/p08-madar/g_03.webp', pid: 'arch-madar', lblEn: 'MADAR Interior', lblAr: 'استقبال مدار' },
-            { img: 'assets/works/p01-mavna/cover.webp', pid: 'brand-mavna', lblEn: 'MAVNA Hoarding', lblAr: 'هوية مافنا' }
+            { img: 'assets/works/p01-mavna/cover.webp', pid: 'brand-mavna', lblEn: 'MAVNA Project Brand', lblAr: 'هوية مافنا' }
           ]
         }
       ]
@@ -268,8 +280,8 @@
           kickerAr: '01 · الشعارات والمطبوعات',
           titleEn: 'Show. Never claim.',
           titleAr: 'اختلافك، له حضور يُحس قبل يُقرأ.',
-          bodyEn: 'Custom drawn vector marks, bespoke typography, and tactile painted-edge print editions.',
-          bodyAr: 'شعارات مرسومة بدقة، خطوط مخصصة، وحواف مطبوعة بارزة ترفع هيبة علامتك.',
+          bodyEn: 'Precision vector wordmarks, painted-edge stationery, and tactile boxes crafted so buyers feel your premium at first touch.',
+          bodyAr: 'شعارات مرسومة بدقة هندسية وحواف مطبوعة بارزة وصناديق تسليم تخلي عميلك يحس بفخامة علامتك من أول لمسة.',
           href: '../book/?track=brand',
           linkEn: 'Book Identity Call →',
           linkAr: 'احجز استشارة هويتك ←',
@@ -284,10 +296,10 @@
           kickerAr: '02 · الشخصيات وعوالم المسارح',
           titleEn: 'Built to own stages and feeds.',
           titleAr: 'هويات جريئة تخطف المسارح والسوشل.',
-          bodyEn: 'Unified geometric character bibles, concert LED visuals, vinyl sleeves, and merch.',
-          bodyAr: 'شخصيات 3D وبكسل بشبكة هندسية واحدة تمتد لشاشات المسارح والتغليف.',
+          bodyEn: 'One 12×13 geometric grid powering characters, vinyl packaging, acoustic hardware, and live concert LED stages.',
+          bodyAr: 'شبكة هندسية واحدة تحكم الشخصية والأسطوانات والتغليف وشاشات الحفلات لتبني مجتمعاً حقيقياً حول علامتك.',
           href: '../book/?track=brand',
-          linkEn: 'Create a Brand World →',
+          linkEn: 'Build a Brand World →',
           linkAr: 'ابنِ عالم علامتك ←',
           reelType: 'sequence',
           frames: ['assets/works/p02-phvse/cover.webp', 'assets/works/p02-phvse/g_01.webp', 'assets/works/p02-phvse/g_07.webp', 'assets/works/p02-phvse/g_14.webp'],
@@ -300,8 +312,8 @@
           kickerAr: '03 · أنظمة عربية وإنجليزية',
           titleEn: 'One colour. One clear signal.',
           titleAr: 'لون واحد، لمعنى واحد لا يُخطئ.',
-          bodyEn: 'Arabic & Latin posters, packaging, signage, and practical brand books built to scale.',
-          bodyAr: 'بوسترات ثنائية اللغة، تغليف، لافتات، ودليل هوية عملي جاهز للتوسع.',
+          bodyEn: 'Sharp Arabic & Latin poster systems, wayfinding signage, and practical brand books built to scale without dilution.',
+          bodyAr: 'بوسترات عربية وإنجليزية حادة، لافتات مكاتب، ودليل هوية عملي يضمن ثبات علامتك مهما توسّعت.',
           href: '../book/?track=brand',
           linkEn: 'Start Your Rebrand →',
           linkAr: 'ابدأ تطوير هويتك ←',
@@ -315,8 +327,8 @@
           color: '#ff4f1a',
           nameEn: 'FORMA & MAVNA — Tactile Print',
           nameAr: 'فورما ومافنا — الطباعة والفخامة',
-          subEn: 'Vector wordmarks · Painted-edge stationery · Handover monographs',
-          subAr: 'شعارات فيكتور · حواف مطبوعة · صناديق تسليم فاخرة',
+          subEn: 'Matte obsidian, Signal Orange painted edges & travertine handover editions.',
+          subAr: 'أسود مطفي وحواف برتقالية بارزة وصناديق تسليم بطابع معماري فاخر.',
           href: '../book/?track=brand',
           linkEn: 'Book Free Call →',
           linkAr: 'احجز استشارة ←',
@@ -333,8 +345,8 @@
           color: '#b8f24a',
           nameEn: 'PHVSE & RELAY — Culture & Tech',
           nameAr: 'فيز وريلاي — الثقافة والتقنية',
-          subEn: 'BIT Character · Stage LEDs · Bilingual Arabic Posters',
-          subAr: 'شخصية BIT · شاشات مسارح · بوسترات عربية',
+          subEn: 'High-voltage visual languages built to lead social feeds and modern companies.',
+          subAr: 'لغات بصرية جريئة مصمّمة لتتصدر السوشل وشركات التقنية الحديثة.',
           href: '../studio/',
           linkEn: 'All Services →',
           linkAr: 'كل الخدمات ←',
@@ -362,8 +374,8 @@
           kickerAr: '01 · وكلاء الذكاء الصناعي',
           titleEn: 'The system prepares. You decide.',
           titleAr: 'النظام يجهّز الشغل. وفريقك يقرّر.',
-          bodyEn: 'Structured brief intake, parallel AI agents, and instant mobile sign-off gates.',
-          bodyAr: 'تنظيم البريف، وكلاء يعملون بالتوازي، واعتماد فوري من الجوال بدون فوضى.',
+          bodyEn: 'Structured brief intake, parallel AI agents drafting & QA-checking outputs, and instant mobile Turquoise approvals.',
+          bodyAr: 'بريف منظّم من أول رسالة، وكلاء يعملون بالتوازي لتجهيز المسودات، واعتماد فوري من جوالك بدون فوضى.',
           href: '../book/?track=ai',
           linkEn: 'Book AI Call →',
           linkAr: 'احجز استشارة نظامك ←',
@@ -376,10 +388,10 @@
           accent: '#dfff24',
           kickerEn: '02 · NATIVE ARABIC PLATFORMS',
           kickerAr: '02 · منصّات وتطبيقات عربية',
-          titleEn: 'Built like a flagship native app.',
-          titleAr: 'واجهات بمستوى التطبيقات العالمية.',
-          bodyEn: 'Dual dark & light RTL workspaces uniting creative operations, 3D tools, and client portals.',
-          bodyAr: 'مساحات عمل عربية داكنة وفاتحة تجمع إدارة المشاريع والمراجعة وأدوات الـ 3D.',
+          titleEn: 'Native software craft in Arabic.',
+          titleAr: 'واجهات عربية بمستوى التطبيقات العالمية.',
+          bodyEn: 'Calm dark & light RTL workspaces uniting studio operations, 2D-to-3D architectural tools, and live client reviews.',
+          bodyAr: 'مساحات عمل عربية داكنة وفاتحة تجمع إدارة المشاريع والمراجعة المباشرة وأدوات الـ 3D بسلاسة فائقة.',
           href: '../book/?track=ai',
           linkEn: 'Build Your Platform →',
           linkAr: 'ابنِ منصّتك العربية ←',
@@ -394,8 +406,8 @@
           kickerAr: '03 · مواقع تفاعلية ومسارات CRM',
           titleEn: 'Websites engineered to close.',
           titleAr: 'مواقع تفاعلية مصمّمة لتقفيل الصفقات.',
-          bodyEn: 'Fast mobile-first sites with bespoke WebGL motion and direct WhatsApp & call booking.',
-          bodyAr: 'مواقع سريعة الجوال أولاً بلمسة WebGL حية وحجز مباشر عبر واتساب.',
+          bodyEn: 'Fast mobile-first sites with live WebGL motion, segmented buyer landing pages, and instant WhatsApp & call booking.',
+          bodyAr: 'مواقع سريعة الجوال أولاً بلمسة WebGL حية وصفحات هبوط مخصصة لكل شريحة عملاء وحجز مباشر عبر واتساب.',
           href: '../book/?track=ai',
           linkEn: 'Launch Your Site →',
           linkAr: 'أطلق موقعك التفاعلي ←',
@@ -409,8 +421,8 @@
           color: '#00e1b3',
           nameEn: 'RELAY — Autonomous Studio OS',
           nameAr: 'ريلاي — نظام الإنتاج الذكي',
-          subEn: 'Brief intake · Parallel AI agents · Mobile approval & 3D delivery',
-          subAr: 'بريف منظّم · وكلاء ذكيون · اعتماد من الجوال وتسليم 3D',
+          subEn: 'From scattered WhatsApp messages to structured briefs and 48-hour delivery.',
+          subAr: 'من فوضى رسائل الواتساب إلى بريف منظّم وتسليم في ٤٨ ساعة.',
           href: '../book/?track=ai',
           linkEn: 'Book Free Call →',
           linkAr: 'احجز استشارة ←',
@@ -427,8 +439,8 @@
           color: '#dfff24',
           nameEn: 'MAKE+ODD — Native Arabic Workspace',
           nameAr: 'ميك أود — المنصّة الإبداعية العربية',
-          subEn: 'Dark & light RTL product UI · 2D-to-3D Architectural Studio',
-          subAr: 'واجهات عربية داكنة وفاتحة · الاستوديو المعماري الذكي',
+          subEn: 'Flagship RTL product UI uniting four creative disciplines in one app.',
+          subAr: 'تجربة منتج عربي فاخر تجمع أربعة استوديوهات إبداعية في تطبيق واحد.',
           href: '../studio/',
           linkEn: 'All Services →',
           linkAr: 'كل الخدمات ←',
@@ -459,8 +471,10 @@
     : null;
 
   /* ------------------------------------------------------------------------
-     2. CLEAN SCROLL DIRECTOR: ZERO OVERLAP BETWEEN 4K CINEMA & 3D DRONES!
+     2. CONTINUOUS SCROLL CRYSTALLIZATION + KEN BURNS CROSS-DISSOLVE ENGINE
      ------------------------------------------------------------------------ */
+  var heroTopEl = document.querySelector('.st-hero-top');
+  var heroBotEl = document.querySelector('.st-hero-bottom');
   var runwayEl = document.getElementById('st-morph-runway');
   var finaleEl = document.getElementById('st-finale');
   var storiesEl = document.getElementById('st-stories');
@@ -475,7 +489,8 @@
   var acts = cfg.acts;
   var segEls = [];
   var activeActIdx = -1;
-  var activeLocalP = 0;
+  var targetLocalP = 0;
+  var smoothLocalP = 0;
 
   var reelCache = {};
   function getImg(rel) {
@@ -489,7 +504,7 @@
     return reelCache[src];
   }
   acts.forEach(function (a) {
-    for (var k = 0; k < Math.min(8, a.frames.length); k++) getImg(a.frames[k]);
+    for (var k = 0; k < Math.min(10, a.frames.length); k++) getImg(a.frames[k]);
   });
 
   if (storiesEl) {
@@ -503,7 +518,7 @@
         var vh = window.innerHeight || 900;
         var top = runwayEl.getBoundingClientRect().top + window.scrollY;
         var span = Math.max(1, runwayEl.offsetHeight - vh);
-        var target = top + ((idx + 0.45) / acts.length) * span;
+        var target = top + ((idx + 0.44) / acts.length) * span;
         window.scrollTo({ top: Math.round(target), behavior: 'smooth' });
       });
     });
@@ -525,11 +540,26 @@
     for (var k = 0; k < a.frames.length; k++) getImg(a.frames[k]);
   }
 
-  // Crisp 4K Live Cinema Reel (ZERO scanlines, ZERO dots, 100% pure 4K clarity!)
+  // Helper: cover-draw an image with subtle Ken Burns zoom & alpha!
+  function drawCover(ctx, im, pw, ph, zoom, alpha) {
+    if (!im || !im.complete || !im.naturalWidth) return;
+    var baseScale = Math.max(pw / im.naturalWidth, ph / im.naturalHeight);
+    var sc = baseScale * (zoom || 1);
+    var dw = im.naturalWidth * sc;
+    var dh = im.naturalHeight * sc;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(im, (pw - dw) * 0.5, (ph - dh) * 0.5, dw, dh);
+    ctx.restore();
+  }
+
   var reelCtx = reelCanvasEl ? reelCanvasEl.getContext('2d') : null;
   var runwayInView = true;
 
   function renderLiveReel(now) {
+    // Velvet lerp on scroll progress for buttery MAVNA frame scrubbing!
+    smoothLocalP += (targetLocalP - smoothLocalP) * 0.14;
+
     if (runwayInView && activeActIdx >= 0 && reelCtx && reelCanvasEl) {
       var a = acts[activeActIdx];
       var t = now * 0.001;
@@ -543,22 +573,36 @@
         reelCanvasEl.height = ph;
       }
 
-      var fIdx = 0;
       if (a.reelType === 'mavna') {
-        var p = clamp01((activeLocalP - 0.14) / 0.62);
-        fIdx = Math.floor(((p * 0.82 + ((t * 0.06) % 0.18)) % 1) * a.frames.length);
+        // Lerped smooth walkthrough frame + gentle crossfade to next frame for liquid 60fps flow!
+        var p = clamp01((smoothLocalP - 0.10) / 0.68);
+        var exact = (((p * 0.84 + ((t * 0.045) % 0.16)) % 1) * (a.frames.length - 1));
+        var i0 = Math.floor(exact);
+        var i1 = Math.min(a.frames.length - 1, i0 + 1);
+        var frac = exact - i0;
+        drawCover(reelCtx, getImg(a.frames[i0]), pw, ph, 1.02, 1);
+        if (frac > 0.02) drawCover(reelCtx, getImg(a.frames[i1]), pw, ph, 1.02, frac);
       } else if (a.reelType === 'brandreel') {
-        fIdx = Math.floor(t * 6.0) % a.frames.length;
+        // High-craft rhythmic brand showreel with ultra-fast optical crossfade
+        var exactB = (t * 4.8) % a.frames.length;
+        var b0 = Math.floor(exactB);
+        var b1 = (b0 + 1) % a.frames.length;
+        var bf = smoothstep(0.65, 1.0, exactB - b0);
+        drawCover(reelCtx, getImg(a.frames[b0]), pw, ph, 1.0 + (exactB - b0) * 0.03, 1);
+        if (bf > 0.01) drawCover(reelCtx, getImg(a.frames[b1]), pw, ph, 1.0, bf);
       } else {
-        fIdx = Math.floor(t * 0.72) % a.frames.length;
-      }
-
-      var im = getImg(a.frames[fIdx]);
-      if (im && im.complete && im.naturalWidth > 0) {
-        var scale = Math.max(pw / im.naturalWidth, ph / im.naturalHeight);
-        var dw = im.naturalWidth * scale;
-        var dh = im.naturalHeight * scale;
-        reelCtx.drawImage(im, (pw - dw) * 0.5, (ph - dh) * 0.5, dw, dh);
+        // Editorial Ken Burns slow zoom (1.00 -> 1.07) + silky 550ms cross-dissolve between 4K plates!
+        var dur = 2.6;
+        var pos = (t / dur) % a.frames.length;
+        var s0 = Math.floor(pos);
+        var s1 = (s0 + 1) % a.frames.length;
+        var local = pos - s0; // 0..1 inside this plate
+        var zoom0 = 1.0 + local * 0.065;
+        var blend = smoothstep(0.76, 1.0, local);
+        drawCover(reelCtx, getImg(a.frames[s0]), pw, ph, zoom0, 1);
+        if (blend > 0.005) {
+          drawCover(reelCtx, getImg(a.frames[s1]), pw, ph, 1.0 + (1 - blend) * 0.015, blend);
+        }
       }
     }
     requestAnimationFrame(renderLiveReel);
@@ -566,22 +610,40 @@
   requestAnimationFrame(renderLiveReel);
 
   function updateMorphOnScroll() {
-    if (!engine) return;
     var vh = window.innerHeight || 900;
     var vw = window.innerWidth || 1440;
     var isMob = vw < 900;
     var sy = window.scrollY || 0;
+    var docSpan = Math.max(1, document.documentElement.scrollHeight - vh);
+    barFill.style.setProperty('--p', clamp01(sy / docSpan).toFixed(4));
+
+    // Hero depth parallax on scroll out
+    var heroP = clamp01(sy / Math.max(1, vh * 0.78));
+    if (heroTopEl) {
+      heroTopEl.style.transform = 'translate3d(0,' + (-heroP * 44).toFixed(1) + 'px,0)';
+      heroTopEl.style.opacity = String(Math.max(0, 1 - heroP * 1.45).toFixed(3));
+    }
+    if (heroBotEl) {
+      heroBotEl.style.transform = 'translate3d(0,' + (heroP * 26).toFixed(1) + 'px,0)';
+      heroBotEl.style.opacity = String(Math.max(0, 1 - heroP * 1.6).toFixed(3));
+    }
+
+    if (!engine) return;
 
     // Closing Transparent Jeddah Sky Window (#st-finale)
     var finRect = finaleEl ? finaleEl.getBoundingClientRect() : null;
-    var inFinale = finRect && finRect.top < vh * 0.92 && finRect.bottom > vh * 0.08;
+    var inFinale = finRect && finRect.top < vh * 0.94 && finRect.bottom > vh * 0.06;
     if (inFinale) {
       runwayInView = false;
-      var enterP = clamp01((vh - finRect.top) / (vh * 0.75));
-      var leaveP = clamp01(finRect.bottom / (vh * 0.45));
+      var enterP = smoothstep(vh * 0.94, vh * 0.14, finRect.top);
+      var leaveP = smoothstep(0, vh * 0.42, finRect.bottom);
       var skyVis = Math.min(enterP, leaveP);
       engine.setTransition(0, 0, 0, {
-        shiftX: 0, rotY: 0, scale: isMob ? 0.96 : 1.0, fade: skyVis, heroBg: skyVis
+        shiftX: 0,
+        rotY: 0,
+        scale: (isMob ? 0.92 : 0.95) + skyVis * 0.05,
+        fade: skyVis,
+        heroBg: skyVis
       });
       return;
     }
@@ -596,15 +658,15 @@
     var heroOutP = clamp01(sy / Math.max(1, vh * 0.92));
     var runP = clamp01(-rRect.top / span);
 
-    // Phase 1: Jeddah Waterfront Hero -> Morph smoothly into Act 0 3D Drone Formation
+    // Phase 1: Jeddah Waterfront Hero -> Lifts off & swirls into Act 0 3D Sculpture
     if (rRect.top > 0) {
-      runwayInView = heroOutP > 0.6;
+      runwayInView = heroOutP > 0.55;
       var dirShift = isMob ? 0 : (isAr() ? -0.52 : 0.52);
-      var jeddahAlpha = Math.pow(Math.max(0, 1 - heroOutP * 1.15), 1.35);
+      var jeddahAlpha = Math.pow(Math.max(0, 1 - heroOutP * 1.18), 1.35);
       engine.setTransition(0, acts[0].shapeIdx, heroOutP, {
         shiftX: dirShift * heroOutP,
         rotY: heroOutP * 0.35,
-        scale: 1.0 - 0.1 * heroOutP,
+        scale: 1.0 - 0.10 * heroOutP,
         fade: 1.0,
         heroBg: jeddahAlpha
       });
@@ -612,30 +674,39 @@
         activeActIdx = 0;
         applyActContent(0);
       }
-      if (reelWrapEl) reelWrapEl.classList.remove('is-live');
+      if (reelWrapEl) {
+        reelWrapEl.style.opacity = '0';
+        reelWrapEl.style.transform = 'scale(0.90)';
+        reelWrapEl.style.filter = 'blur(12px)';
+      }
+      if (actCopyEl) {
+        var cIn = smoothstep(0.45, 0.95, heroOutP);
+        actCopyEl.style.opacity = cIn.toFixed(3);
+        actCopyEl.style.transform = 'translate3d(0,' + ((1 - cIn) * 26).toFixed(1) + 'px,0)';
+      }
       segEls.forEach(function (s) { s.style.setProperty('--v', '0'); });
       return;
     }
 
-    // Phase 3: Past runway -> Clean 0% opacity on WebGL2 over pure #000 band
+    // Phase 3: Past runway -> Clean 0% opacity over solid #000 band
     if (rRect.bottom < vh) {
       runwayInView = rRect.bottom > 100;
-      var exitFade = clamp01(rRect.bottom / Math.max(1, vh * 0.7));
+      var exitFade = smoothstep(0, vh * 0.65, rRect.bottom);
       var lastShape = acts[acts.length - 1].shapeIdx;
       var dirEnd = isMob ? 0 : (isAr() ? -0.52 : 0.52);
       engine.setTransition(lastShape, lastShape, 0, {
-        shiftX: dirEnd, rotY: 0.35, scale: 0.9, fade: exitFade, heroBg: 0
+        shiftX: dirEnd, rotY: 0.35, scale: 0.90, fade: exitFade, heroBg: 0
       });
       segEls.forEach(function (s) { s.style.setProperty('--v', '1'); });
       return;
     }
 
-    // Phase 2: CLEAN ALTERNATION — 100% Crisp 4K Cinema OR 100% Luminous 3D Drone Vortex Morph (NEVER overlapping!)
+    // Phase 2: CONTINUOUS SCROLL CRYSTALLIZATION (3D Drone Vortex <-> Crisp 4K Cinema!)
     runwayInView = true;
     var scaled = runP * acts.length;
     var actIdx = Math.min(acts.length - 1, Math.floor(scaled));
     var localP = scaled - actIdx;
-    activeLocalP = localP;
+    targetLocalP = localP;
 
     if (actIdx !== activeActIdx) {
       activeActIdx = actIdx;
@@ -647,21 +718,47 @@
       s.style.setProperty('--v', fill.toFixed(3));
     });
 
+    var isLast = actIdx === acts.length - 1;
     var nextIdx = Math.min(acts.length - 1, actIdx + 1);
-    var morphT = actIdx < acts.length - 1 ? clamp01((localP - 0.72) / 0.28) : 0;
+
+    // Continuous crystallization envelope:
+    // 0.00..0.18 -> 3D Drone Sculpture converges & crystallizes into 4K Cinema
+    // 0.18..0.72 -> 100% Pure Crystal-Clear 4K Cinema (zero particle overlap!)
+    // 0.72..1.00 -> 4K Cinema dissolves upward while 28,000 Drones erupt in 3D Helical Vortex into Next Sculpture!
+    var crystallizeIn = smoothstep(0.06, 0.22, localP);
+    var dissolveOut = isLast ? 1.0 : (1.0 - smoothstep(0.70, 0.86, localP));
+    var reelVis = crystallizeIn * dissolveOut;
+    var droneVis = 1.0 - smoothstep(0.14, 0.28, localP) + (isLast ? 0 : smoothstep(0.66, 0.82, localP));
+    droneVis = clamp01(droneVis);
+
+    var morphT = isLast ? 0 : smoothstep(0.72, 0.98, localP);
     var dirShiftX = isMob ? 0 : (isAr() ? -0.52 : 0.52);
 
-    // During localP 0.20..0.72: 4K Reel is 100% crisp, Drone Particles cleanly fade OUT to 0.0 (zero messy double-exposure!)
-    // During localP 0.72..1.00 (and 0.00..0.20): 4K Reel dissolves OUT, 3D Drone Vortex bursts to 100% brilliance!
-    var showReel = localP > 0.20 && localP < 0.72;
-    if (reelWrapEl) reelWrapEl.classList.toggle('is-live', showReel);
+    if (reelWrapEl) {
+      var rScale = 0.92 + crystallizeIn * 0.08 + (1 - dissolveOut) * 0.06;
+      var rBlur = (1 - reelVis) * 14;
+      reelWrapEl.style.opacity = reelVis.toFixed(3);
+      reelWrapEl.style.transform = 'scale(' + rScale.toFixed(4) + ')';
+      reelWrapEl.style.filter = rBlur > 0.2 ? ('blur(' + rBlur.toFixed(1) + 'px)') : 'none';
+      reelWrapEl.style.pointerEvents = reelVis > 0.35 ? 'auto' : 'none';
+    }
 
-    var pFade = showReel ? 0.0 : 1.0;
+    // Left Act Copy silky vertical glide + blur crossfade between acts!
+    if (actCopyEl) {
+      var copyIn = smoothstep(0.0, 0.14, localP);
+      var copyOut = isLast ? 1.0 : (1.0 - smoothstep(0.84, 0.98, localP));
+      var cVis = copyIn * copyOut;
+      var cY = (1 - copyIn) * 24 - (1 - copyOut) * 24;
+      actCopyEl.style.opacity = cVis.toFixed(3);
+      actCopyEl.style.transform = 'translate3d(0,' + cY.toFixed(1) + 'px,0)';
+      actCopyEl.style.filter = cVis < 0.96 ? ('blur(' + ((1 - cVis) * 6).toFixed(1) + 'px)') : 'none';
+    }
+
     engine.setTransition(acts[actIdx].shapeIdx, acts[nextIdx].shapeIdx, morphT, {
       shiftX: dirShiftX,
-      rotY: 0.25 + localP * 0.45,
-      scale: isMob ? 0.76 : 0.88,
-      fade: pFade,
+      rotY: 0.24 + localP * 0.52,
+      scale: isMob ? 0.78 : 0.90,
+      fade: droneVis,
       heroBg: 0
     });
   }
@@ -686,7 +783,7 @@
   updateMorphOnScroll();
 
   /* ------------------------------------------------------------------------
-     3. VELVET-SMOOTH FULL-BLEED 4K CINEMA STRIPS (100% CRISP, ZERO MUD!)
+     3. VELVET-SMOOTH FULL-BLEED 4K CINEMA STRIPS (MAGNETIC FOCUS ON HOVER)
      ------------------------------------------------------------------------ */
   var packEl = document.getElementById('st-pack-list');
   var stripControllers = [];
@@ -709,7 +806,7 @@
       }).join('');
 
       return (
-        '<div class="st-pack-row" style="--spec-c:' + st.color + ';">' +
+        '<div class="st-pack-row st-reveal" style="--spec-c:' + st.color + ';">' +
           '<div class="bj-container">' +
             '<div class="st-row-head">' +
               '<div class="st-row-title-wrap">' +
@@ -735,6 +832,32 @@
       outer.addEventListener('pointerleave', function () { ctrl.paused = false; });
       stripControllers.push(ctrl);
     });
+
+    observeReveals();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. INTERSECTION OBSERVER (.st-dia LIGHT SWEEPS · .st-reveal · .st-step)
+     ------------------------------------------------------------------------ */
+  var revealObserver = null;
+  function observeReveals() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.st-dia').forEach(function (el) { el.classList.add('is-lit'); });
+      document.querySelectorAll('.st-reveal, .st-step').forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add(e.target.classList.contains('st-dia') ? 'is-lit' : 'is-in');
+          }
+        });
+      }, { threshold: 0.16 });
+    }
+    document.querySelectorAll('.st-dia, .st-reveal, .st-step').forEach(function (el) {
+      revealObserver.observe(el);
+    });
   }
 
   renderFilmstrips();
@@ -750,7 +873,7 @@
         var half = c.track.scrollWidth * 0.5;
         if (half > 40) {
           var dir = c.speed >= 0 ? 1 : -1;
-          c.x -= (c.speed + scrollVel * 1.4 * dir) * dt;
+          c.x -= (c.speed + scrollVel * 1.6 * dir) * dt;
           if (c.x <= -half) c.x += half;
           if (c.x > 0) c.x -= half;
           c.track.style.transform = 'translate3d(' + c.x.toFixed(1) + 'px,0,0)';
@@ -762,19 +885,8 @@
   requestAnimationFrame(animateFilmstrips);
 
   /* ------------------------------------------------------------------------
-     4. SCROLL-TRIGGERED .st-dia LIGHT SWEEPS + FAQ ACCORDION + LANG SYNC
+     5. FAQ ACCORDION + LANG SYNC
      ------------------------------------------------------------------------ */
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('is-lit');
-      });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.st-dia').forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('.st-dia').forEach(function (el) { el.classList.add('is-lit'); });
-  }
-
   document.querySelectorAll('.st-faq-q').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var item = btn.closest('.st-faq-item');
